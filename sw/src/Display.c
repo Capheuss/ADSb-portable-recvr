@@ -19,11 +19,17 @@ void ClearScreen(void);
 void FlightPage(int index /*add with array of flight information*/){
 	ST7735_SetCursor(0,0);
 	ST7735_OutString("Flight #" /*concatenate with flightnumber from array*/);
-	ST7735_SetCursor(0,3);
+	ST7735_SetCursor(0,1);
 	ST7735_OutString("To: ");
+	ST7735_SetCursor(0,2);
+	ST7735_OutString("Ground Speed: MPH");
+	ST7735_SetCursor(0,3);
+	ST7735_OutString("Vertical Speed: MPH");
+	ST7735_SetCursor(0,4);
+	ST7735_OutString("Longitude: °");
+	ST7735_SetCursor(0,5);
+	ST7735_OutString("Latitude: °");
 	ST7735_SetCursor(0,6);
-	ST7735_OutString("Speed: MPH");
-	ST7735_SetCursor(0,9);
 	ST7735_OutString("Altitude: Miles");
 
 	ST7735_SetCursor(0,15);
@@ -37,7 +43,7 @@ void LoadingPage(int i){
     int centerX = SCREEN_WIDTH / 2;
     int centerY = SCREEN_HEIGHT / 2;
     double theta, x, y, oldTheta, oldX, oldY;
-    
+
     theta = 2 * M_PI * i / 100;
 	if(i > 0){
 		oldTheta = 2 * M_PI * (i-1) / 100;

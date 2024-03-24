@@ -1,9 +1,9 @@
 Screen:
-PA2 ->
-PA3 ->
-PA5 ->
-PA6 ->
-PA7 ->
+PA2 -> SCK
+PA3 -> TFT_CS
+PA5 -> MOSI
+PA6 -> Data/Command
+PA7 -> RESET
 
 RCV:
 

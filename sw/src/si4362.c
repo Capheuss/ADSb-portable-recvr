@@ -10,16 +10,17 @@
 #define si4362_RXS	 PE2
 #define si4362_SDN 	 PE4
 #define si4362_nIRQ  PE5
+#define si4362_nSel	 PD1
 
 void si4362_SendData(uint8_t data){
-
-			while((SSI1_SR_R&0x00000002)==0){}// wait until room in FIFO
-			SSI1_DR_R = data;
+		
+		while((SSI1_SR_R&0x00000002)==0){} // wait until room in FIFO
+		SSI1_DR_R = data;
 }
 
 uint8_t si4362_ReceiveData(void){
 	
-	while ((SSI1_SR_R & SSI_SR_RNE) == 0){}		
+	while ((SSI1_SR_R & SSI_SR_RNE) == 0){}
 	return (uint8_t)(SSI1_DR_R & 0xFF);	
 }
 
@@ -53,7 +54,7 @@ void si4362_StartRx(void){
 	si4362_WaitForCTS();
 }
 
-void si4236_Standby(void){
+void si4362_Standby(void){
 
 	uint8_t cmd[] = {RF_CHANGE_STATE_STANDBY};
 	si4362_SendCMD(cmd,2);
@@ -91,17 +92,14 @@ void si4362_Reset(void){
 
 void si4362_Configuration_Init(void){
 		
-		uint8_t configCommands[][8] = RADIO_CONFIGURATION_DATA_ARRAY;
-		uint8_t configArraySize = sizeof(configCommands)/sizeof(configCommands[0]);
+		uint8_t configCommands[] = RADIO_CONFIGURATION_DATA_ARRAY;
+		uint8_t commandSize;
 			
-		for (uint8_t i = 0; configCommands[i] != 0; i++){
-			uint8_t commandSize = sizeof(configCommands[i])/sizeof(configCommands[i][0]);
-			for (uint8_t j = 0; j < commandSize; j++){;
-				uint8_t cmd[] = {configCommands[i][j]};
-				si4362_SendCMD(cmd, commandSize);
-				si4362_WaitForCTS();
-			}
-		}			
+		for (uint8_t i = 0; configCommands[i] != 0; i = i + commandSize + 1){
+			commandSize = configCommands[i];
+			si4362_SendCMD(&configCommands[i+1], commandSize);
+			si4362_WaitForCTS();
+		}		
 }
 
 void si4362_init(void){
@@ -116,7 +114,7 @@ void si4362_init(void){
                      & 0xFFFF0F00)
                      + 0x00002022;
   GPIO_PORTD_AMSEL_R &= ~0x0B;    // disable analog functionality on PD3,1,0
-  SSI1_CPSR_R = 0x08;             // 80MHz/8 = 10 MHz SSIClk (should work up to 20 MHz)
+  SSI1_CPSR_R = 0x08;             // 80MHz/8 = 10 MHz SSIClk
   SSI1_CR0_R &= ~(0x0000FFF0);    // SCR = 0, SPH = 0, SPO = 1 Freescale
   SSI1_CR0_R += 0x40;             // SPO = 1
   SSI1_CR0_R |= SSI_CR0_DSS_8;    // DSS = 8-bit data

@@ -1,4 +1,5 @@
 
+#include <stdint.h>
 
 //------------SI4362_init------------
 // Initializes the SI4362 Receiver Chip and SSI1

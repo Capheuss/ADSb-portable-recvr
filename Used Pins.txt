@@ -1,10 +1,10 @@
 Screen:
-PA2 -> CLK
-PA3 -> CS
+PA2 -> SCLK
+PA3 -> TFT_CS
 PA4 -> MISO
 PA5 -> MOSI
-PA6 -> D/C
-PA7 -> RST
+PA6 -> Data/Command
+PA7 -> Reset
 PB0 -> SD_CS
 
 RCV:

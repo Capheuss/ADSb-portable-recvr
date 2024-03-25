@@ -5,9 +5,104 @@
 #include <stdio.h>
 #include <stdint.h>
 
-#define CTS PE0
-#define RXS PE1
-#define POR PE2
+#define si4362_CTS	 PE0
+#define si4362_POR	 PE1
+#define si4362_RXS	 PE2
+#define si4362_SDN 	 PE4
+#define si4362_nIRQ  PE5
+
+void si4362_SendData(uint8_t data){
+
+			while((SSI1_SR_R&0x00000002)==0){}// wait until room in FIFO
+			SSI1_DR_R = data;
+}
+
+uint8_t si4362_ReceiveData(void){
+	
+	while ((SSI1_SR_R & SSI_SR_RNE) == 0){}		
+	return (uint8_t)(SSI1_DR_R & 0xFF);	
+}
+
+void si4362_SendCMD(uint8_t *data, uint8_t len){
+	
+	for (uint8_t i = 0; i < len; i++){
+		si4362_SendData(data[i]);		
+	}
+}
+
+void si4362_WaitForCTS(void){
+	
+	uint8_t pingCTS[] = {0x44};
+	
+	while (si4362_ReceiveData() != 0xFF){
+		si4362_SendCMD(pingCTS, 1);
+	}	
+}
+
+void si4362_InitializeRx(void){
+	
+	uint8_t cmd[] = {RF_RX_INIT};
+	si4362_SendCMD(cmd,sizeof(cmd)/sizeof(cmd[0]));
+	si4362_WaitForCTS();
+}
+
+void si4362_StartRx(void){
+	
+	uint8_t cmd[] = {RF_RX_ACTIVATE};
+	si4362_SendCMD(cmd,2);
+	si4362_WaitForCTS();
+}
+
+void si4236_Standby(void){
+
+	uint8_t cmd[] = {RF_CHANGE_STATE_STANDBY};
+	si4362_SendCMD(cmd,2);
+	si4362_WaitForCTS();
+
+}
+
+void si4362_Wake(void){
+
+	uint8_t cmd[] = {RF_CHANGE_STATE_READY};
+	si4362_SendCMD(cmd,2);
+	si4362_WaitForCTS();
+}
+
+void si4362_CheckCurState(void){
+
+	uint8_t cmd[] = {0x50};
+	si4362_SendCMD(cmd,1);
+	si4362_WaitForCTS();
+
+}
+
+void si4362_Reset(void){
+	
+		si4362_SDN |= 0x10;
+
+		volatile uint32_t delay = RADIO_CONFIGURATION_DATA_RADIO_DELAY_CNT_AFTER_RESET_DEFAULT;
+		while(delay--);
+	
+		si4362_SDN &= ~0x10;
+	
+		while((si4362_POR&0x02) == 0){}   //wait for receiver to finish internal config
+
+}
+
+void si4362_Configuration_Init(void){
+		
+		uint8_t configCommands[][8] = RADIO_CONFIGURATION_DATA_ARRAY;
+		uint8_t configArraySize = sizeof(configCommands)/sizeof(configCommands[0]);
+			
+		for (uint8_t i = 0; configCommands[i] != 0; i++){
+			uint8_t commandSize = sizeof(configCommands[i])/sizeof(configCommands[i][0]);
+			for (uint8_t j = 0; j < commandSize; j++){;
+				uint8_t cmd[] = {configCommands[i][j]};
+				si4362_SendCMD(cmd, commandSize);
+				si4362_WaitForCTS();
+			}
+		}			
+}
 
 void si4362_init(void){
 	//initialize SSI1
@@ -28,16 +123,8 @@ void si4362_init(void){
   SSI1_CR1_R |= 0x00000002;       // enable SSI
 	
 	//Initialize SI4362
-	si4362_powerup();
-}
-
-void si4362_powerup(void){
-		while((SSI1_SR_R&0x00000002)==0){}// wait until room in FIFO
-		while((POR&0x00000004)==0){}	//waits for POR to set high (power-on reset complete)
-		SSI1_DR_R = RF_POWER_UP; //sends powerup command to chip
-		while(CTS&0x00000001){} //wait for Clear to Send	
-}
-
-void si4362_start(void){
-
+		
+		si4362_Reset();
+		si4362_Configuration_Init();
+		si4362_InitializeRx();
 }

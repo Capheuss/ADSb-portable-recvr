@@ -15,8 +15,8 @@
 // ---------------------------------------------------------------------------
 
 
-#include "inc/tm4c123gh6pm.h"
-#include "inc/Unified_Port_Init.h"
+#include "../inc/tm4c123gh6pm.h"
+#include "../inc/Unified_Port_Init.h"
 
 // ---------------------------    Port_Init     ------------------------------
 
@@ -257,31 +257,31 @@ void Port_E_Init(void){
 
  // ---------------  Initialize PE5 as U5TX, PE4 as U5RX  -----------------------  
 
-  GPIO_PORTE_AFSEL_R    |= 0x30;            // enable alt funct on PE5-4
-  GPIO_PORTE_DEN_R      |= 0x30;            // enable digital I/O on PE5-4
-                                            // configure PE5-4 as UART
-  GPIO_PORTE_PCTL_R      = (GPIO_PORTE_PCTL_R
-                         & 0xFF00FFFF)
-                         + 0x00110000;
-  GPIO_PORTE_AMSEL_R    &= ~0x30;           // disable analog functionality on PE
+//  GPIO_PORTE_AFSEL_R    |= 0x30;            // enable alt funct on PE5-4
+//  GPIO_PORTE_DEN_R      |= 0x30;            // enable digital I/O on PE5-4
+//                                            // configure PE5-4 as UART
+//  GPIO_PORTE_PCTL_R      = (GPIO_PORTE_PCTL_R
+//                         & 0xFF00FFFF)
+//                         + 0x00110000;
+//  GPIO_PORTE_AMSEL_R    &= ~0x30;           // disable analog functionality on PE
 
- // ---------------  Initialize PE3,1,0 as GPIO  ---------------------------------  
+ // ---------------  Initialize PE0-5 as GPIO  ---------------------------------  
 
-  GPIO_PORTE_DIR_R      |=  0x0A;           // output digital I/O on PE3,1
+  GPIO_PORTE_DIR_R      |=  0x3E;           // output digital I/O on PE3,1
   GPIO_PORTE_DIR_R      &= ~0x01;           // input digital I/O on PE0
-  GPIO_PORTE_AMSEL_R    &= ~0x0B;           // disable analog functionality on PE3,1,0
-  GPIO_PORTE_AFSEL_R    &= ~0x0B;           // disable alt funct on PE3,1,0
-  GPIO_PORTE_DEN_R      |=  0x0B;           // enable digital I/O on PE3,1,0
+  GPIO_PORTE_AMSEL_R    &= ~0x3F;           // disable analog functionality on PE3,1,0
+  GPIO_PORTE_AFSEL_R    &= ~0x3F;           // disable alt funct on PE3,1,0
+  GPIO_PORTE_DEN_R      |=  0x3F;           // enable digital I/O on PE3,1,0
   
   GPIO_PORTE_PCTL_R      = (GPIO_PORTE_PCTL_R 
-                         & 0xFFFF0F00);
+                         & 0xFF000000);
   
 // ---------------  Initialize PE2 as AIN1  ---------------------------------  
   
-  GPIO_PORTE_DIR_R      &= ~0x04;           // make PE2 input
-  GPIO_PORTE_AFSEL_R    |=  0x04;           // enable alternate function on PE2
-  GPIO_PORTE_DEN_R      &= ~0x04;           // disable digital I/O on PE2
-  GPIO_PORTE_AMSEL_R    |=  0x04;           // enable analog functionality on PE2
+//  GPIO_PORTE_DIR_R      &= ~0x04;           // make PE2 input
+//  GPIO_PORTE_AFSEL_R    |=  0x04;           // enable alternate function on PE2
+//  GPIO_PORTE_DEN_R      &= ~0x04;           // disable digital I/O on PE2
+//  GPIO_PORTE_AMSEL_R    |=  0x04;           // enable analog functionality on PE2
 }
   
 // ----------------------------------------------------------------------------
@@ -292,7 +292,7 @@ void Port_E_Init(void){
 void Port_F_Init(void){
   
   SYSCTL_RCGCGPIO_R     |= 0x00000020;      // activate clock for Port F
-  while((SYSCTL_PRGPIO_R & 0x20)==0){};     // allow time for clock to stabilize
+  while((SYSCTL_PRGPIO_R & 0x20)==0){}   	  // allow time for clock to stabilize
     
   GPIO_PORTF_LOCK_R     = 0x4C4F434B;       // unlock GPIO Port F
   GPIO_PORTF_CR_R       = 0x1F;             // allow changes to PF4-0

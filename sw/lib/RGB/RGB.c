@@ -1,4 +1,4 @@
-/**
+ /**
  * @file RGB.c
  * @author Matthew Yu (matthewjkyu@gmail.com)
  * @brief Flashes the onboard TM4C RGB (PF1-3) many colors, using a state machine.

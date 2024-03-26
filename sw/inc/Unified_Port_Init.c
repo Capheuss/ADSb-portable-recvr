@@ -224,7 +224,7 @@ void Port_D_Init(void){
  
    // ---------------  Initialize PD2 as AIN5  ----------------------------------  
    
-  GPIO_PORTD_DIR_R      &= ~0x04;           // make PD2 input
+  GPIO_PORTD_DIR_R      &= ~0x04;            // make PD2 input
   GPIO_PORTD_AFSEL_R    |=  0x04;           // enable alternate function on PD2
   GPIO_PORTD_DEN_R      &= ~0x04;           // disable digital I/O on PD2
   GPIO_PORTD_AMSEL_R    |=  0x04;           // enable analog functionality on PD2

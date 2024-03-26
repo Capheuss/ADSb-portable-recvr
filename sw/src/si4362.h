@@ -4,7 +4,7 @@
 // Initializes the SI4362 Receiver Chip and SSI1
 // Input: none
 // Output: none
-void si4362_init(void);
+void si4362_Init(void);
 
 
 #define RF_CHANGE_STATE_STANDBY 0x34, 0x01

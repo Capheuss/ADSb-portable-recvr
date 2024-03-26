@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include "./inc/ST7735.h"
 #include "Display.h"
-
+#include "math.h"
 #define SCREEN_WIDTH 127
 #define SCREEN_HEIGHT 63
 #define RADIUS 10
@@ -33,7 +33,7 @@ void FlightPage(int index /*add with array of flight information*/){
 	ST7735_OutString("Altitude: Miles");
 
 	ST7735_SetCursor(0,15);
-	ST7735_OutString("Page: " + index + "/10"); //what index of array we are at
+//	ST7735_OutString("Page: " + index + "/10"); //what index of array we are at
 }
 
 //displays one section of the loading circle
@@ -62,5 +62,5 @@ void LoadingPage(int i){
 }
 
 void ClearScreen(void){
-	ST7735_Fill(0);
+	//ST7735_Fill(0);
 }

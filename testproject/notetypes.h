@@ -1,0 +1,11 @@
+enum noteType{
+	WHOLE = 16,
+	HALF = 8,
+	QUARTER = 4,
+	EIGHTH = 2,
+	DOTWHOLE = 24,
+	DOTHALF = 12,
+	DOTQUARTER = 6,
+	DOTEIGHTH = 3
+};
+

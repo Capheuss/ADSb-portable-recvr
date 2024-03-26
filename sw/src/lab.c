@@ -30,31 +30,34 @@
 #include <stdint.h>
 
 /* Register definitions. */
-#include "./inc/tm4c123gh6pm.h"
+#include "../inc/tm4c123gh6pm.h"
 /* Clocking. */
-#include "./inc/PLL.h"
+#include "../inc/PLL.h"
 /* Clock delay and interrupt control. */
-#include "./inc/CortexM.h"
+#include "../inc/CortexM.h"
 /* Initialization of all the pins. */
-#include "./inc/Unified_Port_Init.h"
+#include "../inc/Unified_Port_Init.h"
 /* Talking to PC via UART. */
-#include "./inc/UART.h"
+#include "../inc/UART.h"
 /* ST7735 display. */
-#include "./inc/ST7735.h"
+#include "../inc/ST7735.h"
+#include "si4362.h"
 
 /* Add whatever else you need here! */
-#include "./lib/RGB/RGB.h"
+#include "../lib/RGB/RGB.h"
+void Pause(void);
+void DelayWait10ms(uint32_t n);
 
 int main(void) {
     /* Disable interrupts for initialization. */
     DisableInterrupts();
 
     /* Initialize clocking. */
-    PLL_Init(Bus80Mhz);
+    PLL_Init(Bus80MHz);
 
     /* Allow us to talk to the PC via PuTTy! Check device manager to see which
        COM serial port we are on. The baud rate is 115200 chars/s. */
-    UART_Init(7);
+    UART_Init();
 
     /* Initialize all ports. */
     Unified_Port_Init();
@@ -88,10 +91,11 @@ int main(void) {
     ST7735_OutString("Starting...\n");
     UART_OutString("Starting...\r\n");
 
-    while (1) {
-        /* TODO: Write your code here! */
-        WaitForInterrupt();
-    }
+//    while (1) {
+//        /* TODO: Write your code here! */ 
+//        WaitForInterrupt();
+//    }
+		si4362_init();
     return 1;
 }
 
@@ -106,6 +110,7 @@ void DelayWait10ms(uint32_t n) {
         --n;
     }
 }
+
 
 void Pause(void) {
     while (PF4 == 0x00) {

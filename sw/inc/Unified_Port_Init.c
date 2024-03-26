@@ -224,19 +224,21 @@ void Port_D_Init(void){
  
    // ---------------  Initialize PD2 as AIN5  ----------------------------------  
    
-  GPIO_PORTD_DIR_R      &= ~0x04;            // make PD2 input
-  GPIO_PORTD_AFSEL_R    |=  0x04;           // enable alternate function on PD2
-  GPIO_PORTD_DEN_R      &= ~0x04;           // disable digital I/O on PD2
-  GPIO_PORTD_AMSEL_R    |=  0x04;           // enable analog functionality on PD2
+//  GPIO_PORTD_DIR_R      &= ~0x04;            // make PD2 input
+//  GPIO_PORTD_AFSEL_R    |=  0x04;           // enable alternate function on PD2
+//  GPIO_PORTD_DEN_R      &= ~0x04;           // disable digital I/O on PD2
+//  GPIO_PORTD_AMSEL_R    |=  0x04;           // enable analog functionality on PD2
 
-  // ---------------  Initialize PD3,1,0 as SSI1 MOSI, FS & SCK  ---------------- 
+  // ---------------  Initialize PD3,2,1,0 as SSI1 MOSI, MISO, FS & SCK  ---------------- 
     
-  GPIO_PORTD_AMSEL_R    &= ~0x0B;           // disable analog functionality on PD
-  GPIO_PORTD_AFSEL_R    |=  0x0B;           // enable alt funct on PD3,1,0
-  GPIO_PORTD_DEN_R      |=  0x0B;           // enable digital I/O on PD3,1,0
+  GPIO_PORTD_DIR_R      &= ~0x04;           // make PD2 input
+	GPIO_PORTD_DIR_R      |= 0x0B;            // make PD3,1,0 output
+	GPIO_PORTD_AMSEL_R    &= ~0x0F;           // disable analog functionality on PD
+  GPIO_PORTD_AFSEL_R    |=  0x0F;           // enable alt funct on PD3,2,1,0
+  GPIO_PORTD_DEN_R      |=  0x0F;           // enable digital I/O on PD3,2,1,0
   GPIO_PORTD_PCTL_R      = (GPIO_PORTD_PCTL_R
-                          & 0xFFFF0F00)
-                          + 0x00002022;
+                          & 0xFFFF0000)
+                          + 0x00002222;
 }
 
 // ----------------------------------------------------------------------------

@@ -1,3 +1,35 @@
 Screen:
+PA2 -> SCLK
+PA3 -> TFT_CS
+PA4 -> MISO
+PA5 -> MOSI
+PA6 -> Data/Command
+PA7 -> Reset
+PB0 -> SD_CS
+
+RCV:
+PD0 -> CLK
+PD1 -> nSEL
+PD2 -> SDO
+PD3 -> SDI
+
+PE0 -> GPIO0
+PE1 -> GPIO1
+PE2 -> GPIO2
+PE3 -> GPIO3
+PE4 -> Shutdown
+PE5 -> nIRQ
+
+Buttons:
+PC4 -> Increment page
+PC5 -> Decrement page
+PC6 -> Refresh
+PC7 -> Do nothing
+
+LEDs:
+PF1 -> DEBUG_LED1
+PF2 -> DEBUG_LED2
+PF3 -> DEBUG_LED3
+
 PA2,3,5,6,7 + 3.3V + GND
 PD0-3 : SSI1 communication with SI4362

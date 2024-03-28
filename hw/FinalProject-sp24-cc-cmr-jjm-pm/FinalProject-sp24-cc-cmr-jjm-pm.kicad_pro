@@ -71,9 +71,7 @@
         "clearance|78325000|44480000|dca523f3-2a16-4706-81f6-83df0117dae6|1db1ad63-cf2e-4297-b5c9-4c1e5ce5c72c",
         "clearance|78325000|44980000|3720fbf9-be4e-48c1-bf48-7d965232ddce|dca523f3-2a16-4706-81f6-83df0117dae6",
         "clearance|78325000|45480000|be7e3543-03c4-4e7f-992a-578be64dd82c|3720fbf9-be4e-48c1-bf48-7d965232ddce",
-        "clearance|78325000|45980000|92aed8a4-c42a-45a0-8494-f54fc4187ce1|be7e3543-03c4-4e7f-992a-578be64dd82c",
-        "npth_inside_courtyard|116205000|107950000|5482e1e2-e910-4924-85aa-b681172d6289|bf847137-c99b-4b7f-829b-566361ce0b98",
-        "npth_inside_courtyard|86995000|107950000|5e410465-82c4-4a89-8a88-98e510fc97bf|bf847137-c99b-4b7f-829b-566361ce0b98"
+        "clearance|78325000|45980000|92aed8a4-c42a-45a0-8494-f54fc4187ce1|be7e3543-03c4-4e7f-992a-578be64dd82c"
       ],
       "meta": {
         "version": 2
@@ -106,7 +104,7 @@
         "missing_courtyard": "ignore",
         "missing_footprint": "error",
         "net_conflict": "error",
-        "npth_inside_courtyard": "error",
+        "npth_inside_courtyard": "ignore",
         "padstack": "error",
         "pth_inside_courtyard": "ignore",
         "shorting_items": "error",
@@ -117,7 +115,7 @@
         "solder_mask_bridge": "error",
         "starved_thermal": "error",
         "text_height": "error",
-        "text_thickness": "ignore",
+        "text_thickness": "warning",
         "through_hole_pad_without_hole": "error",
         "too_many_vias": "error",
         "track_dangling": "error",

@@ -5,7 +5,7 @@
 // Initializes the SI4362 Receiver Chip and SSI1
 // Input: none
 // Output: none
-void si4362_init(void);
+void si4362_Init(void);
 
 
 #define RF_CHANGE_STATE_STANDBY 0x34, 0x01
@@ -18,6 +18,10 @@ void si4362_init(void);
 void si4362_Standby(void);
 
 void si4362_StartRx(void);
+
+void si4362_CheckCurState(void);
+
+uint8_t si4362_ReceiveData(void);
 
 //------------SI4362_wake------------
 // Shifts SI4362 out of standby mode 

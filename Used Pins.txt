@@ -9,7 +9,7 @@ PB0 -> SD_CS
 
 RCV:
 PD0 -> CLK
-PD1 -> nSEL
+PB3 -> nSEL
 PD2 -> SDO
 PD3 -> SDI
 

@@ -1784,11 +1784,11 @@
       )
     )
     (symbol "ti_EKTM4C123GXL:EK-TM4C123GXL" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
-      (property "Reference" "U?" (at -12.7367 34.3099 0)
-        (effects (font (size 1.27 1.27)) (justify left bottom))
+      (property "Reference" "U2" (at 0 38.1 0)
+        (effects (font (size 1.27 1.27)))
       )
-      (property "Value" "EK-TM4C123GXL" (at -12.7129 -38.1075 0)
-        (effects (font (size 1.27 1.27)) (justify left bottom))
+      (property "Value" "EK-TM4C123GXL" (at 0 35.56 0)
+        (effects (font (size 1.27 1.27)))
       )
       (property "Footprint" "ECE445L:ti_EKTM4C123GXL" (at 0 0 0)
         (effects (font (size 1.27 1.27)) (justify bottom) hide)
@@ -1856,7 +1856,7 @@
           (name "PA6" (effects (font (size 1.016 1.016))))
           (number "J1_9" (effects (font (size 1.016 1.016))))
         )
-        (pin power_in line (at 17.78 -33.02 180) (length 5.08)
+        (pin power_in line (at 17.78 -30.48 180) (length 5.08)
           (name "GND" (effects (font (size 1.016 1.016))))
           (number "J2_1" (effects (font (size 1.016 1.016))))
         )
@@ -2055,6 +2055,9 @@
   (junction (at 208.28 157.48) (diameter 0) (color 0 0 0 0)
     (uuid 60208ef0-81f5-4140-a86d-47b1a6722d1c)
   )
+  (junction (at 20.828 93.218) (diameter 0) (color 0 0 0 0)
+    (uuid 60f536b2-adad-4193-abe9-1183646b2fd6)
+  )
   (junction (at 169.4305 169.672) (diameter 0) (color 0 0 0 0)
     (uuid 638021f1-dce7-43c2-bc8c-b33adc63cb73)
   )
@@ -2085,9 +2088,6 @@
   (junction (at 51.816 180.34) (diameter 0) (color 0 0 0 0)
     (uuid 852aa332-a3f2-4918-84a4-dc38211c497c)
   )
-  (junction (at 168.148 91.44) (diameter 0) (color 0 0 0 0)
-    (uuid 86e2aa6d-4e68-4ac2-b29b-8a25d7e94b17)
-  )
   (junction (at 250.825 112.395) (diameter 0) (color 0 0 0 0)
     (uuid 91cab184-a32b-42ea-b9fa-62bcfe6127c4)
   )
@@ -2109,7 +2109,7 @@
   (junction (at 140.97 172.72) (diameter 0) (color 0 0 0 0)
     (uuid ac0dc2fe-64f0-4c63-a83e-2bfa6a16adfe)
   )
-  (junction (at 30.226 93.853) (diameter 0) (color 0 0 0 0)
+  (junction (at 39.37 93.726) (diameter 0) (color 0 0 0 0)
     (uuid ac8f8062-7489-4e0c-b930-50aaf0f3d3a2)
   )
   (junction (at 161.29 91.44) (diameter 0) (color 0 0 0 0)
@@ -2173,7 +2173,6 @@
     (uuid fd984553-5904-440b-80c4-a2bdcc9b3969)
   )
 
-  (no_connect (at 63.754 115.316) (uuid 01c5e906-c3b9-4894-a6e9-bcaee72c48e5))
   (no_connect (at 184.15 66.04) (uuid 24f77081-e391-4000-91f0-c1ae356a779a))
   (no_connect (at 99.314 125.476) (uuid 3125ec27-b70d-4bd9-bee8-057181620013))
   (no_connect (at 99.314 135.636) (uuid 441367e6-a187-4549-9c03-fba26c6c34c2))
@@ -2336,6 +2335,10 @@
   (wire (pts (xy 33.782 163.576) (xy 33.782 158.75))
     (stroke (width 0) (type default))
     (uuid 234bbb13-03eb-41e6-8e1c-ac1a5a77b507)
+  )
+  (wire (pts (xy 99.314 138.176) (xy 99.314 140.716))
+    (stroke (width 0) (type default))
+    (uuid 235a6fee-9eb6-4eee-9547-61df8a90d795)
   )
   (wire (pts (xy 167.132 174.244) (xy 169.4305 174.244))
     (stroke (width 0) (type default))
@@ -2529,10 +2532,6 @@
     (stroke (width 0) (type default))
     (uuid 487ff8d3-3ac8-4c62-9d1e-e2723c51fbff)
   )
-  (wire (pts (xy 175.514 96.52) (xy 184.15 96.52))
-    (stroke (width 0) (type default))
-    (uuid 496125b0-ab49-4071-abd5-f39cb00ccc67)
-  )
   (wire (pts (xy 201.295 15.24) (xy 208.28 15.24))
     (stroke (width 0) (type default))
     (uuid 49ae1973-73b8-4bbd-a50a-3d0b7a3ea932)
@@ -2665,10 +2664,6 @@
     (stroke (width 0) (type default))
     (uuid 68a363ce-556f-4d61-9497-f10eb80a8b0b)
   )
-  (wire (pts (xy 168.148 91.44) (xy 168.148 96.52))
-    (stroke (width 0) (type default))
-    (uuid 68bc80e6-a066-4006-908d-480a978a4bc2)
-  )
   (wire (pts (xy 85.09 45.72) (xy 85.09 49.784))
     (stroke (width 0) (type default))
     (uuid 68d10f0a-9ceb-446f-a045-b3288d2f4c13)
@@ -2701,6 +2696,10 @@
     (stroke (width 0) (type default))
     (uuid 7018938a-f690-456f-b99b-ffdfc2e5efe3)
   )
+  (wire (pts (xy 20.828 91.313) (xy 20.828 93.218))
+    (stroke (width 0) (type default))
+    (uuid 71035abf-a2d2-461e-b38d-dfa265ffd11a)
+  )
   (wire (pts (xy 224.79 23.393) (xy 224.79 22.86))
     (stroke (width 0) (type default))
     (uuid 71498eef-6d8b-44e5-90e8-064db7abf6ea)
@@ -2720,6 +2719,10 @@
   (wire (pts (xy 224.79 38.1) (xy 224.79 31.75))
     (stroke (width 0) (type default))
     (uuid 72e303b8-1d72-41fb-8f66-3932cbbc0d5e)
+  )
+  (wire (pts (xy 20.828 104.013) (xy 20.828 107.188))
+    (stroke (width 0) (type default))
+    (uuid 73581118-6d77-4d8c-b24d-2c62a8b963ed)
   )
   (wire (pts (xy 39.37 122.428) (xy 39.37 124.333))
     (stroke (width 0) (type default))
@@ -2793,11 +2796,15 @@
     (stroke (width 0) (type default))
     (uuid 862ba695-4a34-4103-bd57-1b98b688a200)
   )
-  (wire (pts (xy 30.226 104.648) (xy 30.226 107.823))
+  (wire (pts (xy 20.828 93.218) (xy 23.368 93.218))
+    (stroke (width 0) (type default))
+    (uuid 86447cf8-6ec9-4dc4-942f-cb92b03c61e7)
+  )
+  (wire (pts (xy 39.37 104.521) (xy 39.37 107.696))
     (stroke (width 0) (type default))
     (uuid 86675eff-3b50-4667-866b-469e449fdb38)
   )
-  (wire (pts (xy 30.226 93.853) (xy 32.766 93.853))
+  (wire (pts (xy 39.37 93.726) (xy 41.91 93.726))
     (stroke (width 0) (type default))
     (uuid 86c2712f-fecf-452e-8495-b3cb3f62a742)
   )
@@ -2849,7 +2856,7 @@
     (stroke (width 0) (type default))
     (uuid 9774593a-cab2-45e3-be35-2089973f0fd6)
   )
-  (wire (pts (xy 30.226 86.233) (xy 30.226 86.868))
+  (wire (pts (xy 39.37 86.106) (xy 39.37 86.741))
     (stroke (width 0) (type default))
     (uuid 97c36831-d120-4917-a23b-02c34ad2ded6)
   )
@@ -2876,10 +2883,6 @@
   (wire (pts (xy 26.67 38.354) (xy 28.702 38.354))
     (stroke (width 0) (type default))
     (uuid 9a797e61-a1f2-47f8-8c93-695faf255c46)
-  )
-  (wire (pts (xy 168.148 91.44) (xy 184.15 91.44))
-    (stroke (width 0) (type default))
-    (uuid 9b901daf-2a2e-41f2-af91-21f91e7ae230)
   )
   (wire (pts (xy 229.87 129.54) (xy 235.585 129.54))
     (stroke (width 0) (type default))
@@ -2969,7 +2972,7 @@
     (stroke (width 0) (type default))
     (uuid b37f4357-8bc1-49ea-8cb9-27de356febda)
   )
-  (wire (pts (xy 168.148 91.44) (xy 161.29 91.44))
+  (wire (pts (xy 161.29 91.44) (xy 184.15 91.44))
     (stroke (width 0) (type default))
     (uuid b405e4e0-ce17-41ec-8066-c7e28d76998b)
   )
@@ -3001,6 +3004,10 @@
     (stroke (width 0) (type default))
     (uuid ba0fd918-32ec-480c-91ed-cc4b3e024e4b)
   )
+  (wire (pts (xy 20.828 93.218) (xy 20.828 93.853))
+    (stroke (width 0) (type default))
+    (uuid bb48b56d-8552-4956-8301-3073fdaf3099)
+  )
   (wire (pts (xy 254.635 80.01) (xy 259.08 80.01))
     (stroke (width 0) (type default))
     (uuid bd7d63c7-d64a-4b06-94bd-6798deadee91)
@@ -3017,7 +3024,7 @@
     (stroke (width 0) (type default))
     (uuid bfb42108-4da8-437b-9398-bc0b5f74dffc)
   )
-  (wire (pts (xy 30.226 93.853) (xy 30.226 94.488))
+  (wire (pts (xy 39.37 93.726) (xy 39.37 94.361))
     (stroke (width 0) (type default))
     (uuid c1919491-8ea6-4a77-b420-bf8efbca2ea0)
   )
@@ -3121,7 +3128,7 @@
     (stroke (width 0) (type default))
     (uuid de909f8c-6de5-4a83-9879-d98e4762c9e7)
   )
-  (wire (pts (xy 30.226 91.948) (xy 30.226 93.853))
+  (wire (pts (xy 39.37 91.821) (xy 39.37 93.726))
     (stroke (width 0) (type default))
     (uuid dea42734-ef57-4ae6-ab84-4d1717b32b92)
   )
@@ -3169,6 +3176,10 @@
     (stroke (width 0) (type default))
     (uuid e6fee15c-c42c-4ffb-8d69-1a36d17e66e2)
   )
+  (wire (pts (xy 20.828 85.598) (xy 20.828 86.233))
+    (stroke (width 0) (type default))
+    (uuid e7843dd6-a67a-4242-8032-776f3cee32ee)
+  )
   (wire (pts (xy 101.854 29.972) (xy 103.759 29.972))
     (stroke (width 0) (type default))
     (uuid e84d2788-0b5c-4c9c-befe-1a709478873a)
@@ -3192,10 +3203,6 @@
   (wire (pts (xy 120.65 177.8) (xy 131.064 177.8))
     (stroke (width 0) (type default))
     (uuid ed23a299-7d69-499c-a987-0d9773a38c33)
-  )
-  (wire (pts (xy 170.434 96.52) (xy 168.148 96.52))
-    (stroke (width 0) (type default))
-    (uuid ed2468c9-7422-4c43-825d-2c511cc64856)
   )
   (wire (pts (xy 120.65 175.26) (xy 131.064 175.26))
     (stroke (width 0) (type default))
@@ -3443,6 +3450,10 @@
     (effects (font (size 1.27 1.27) (thickness 0.254) bold) (justify right bottom))
     (uuid 8e4a16d7-9b8f-4244-ada9-d6d3b01c4271)
   )
+  (label "SW_DOWN" (at 23.368 93.218 0) (fields_autoplaced)
+    (effects (font (size 1.27 1.27) bold) (justify left bottom))
+    (uuid 98489ea1-aea2-4be3-9fac-71ec9b3c07b9)
+  )
   (label "TCK" (at 238.6843 29.21 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27) (thickness 0.254) bold) (justify left bottom))
     (uuid 9c5e02dd-3670-4eb0-9b37-fc15c627ebfc)
@@ -3475,6 +3486,10 @@
     (effects (font (size 1.27 1.27) bold) (justify left bottom))
     (uuid b6711950-d48e-4d09-b588-9f37dabada6a)
   )
+  (label "SW_DOWN" (at 184.15 96.52 180) (fields_autoplaced)
+    (effects (font (size 1.27 1.27) bold) (justify right bottom))
+    (uuid b68cf173-76d2-4885-9931-2d94f901ff48)
+  )
   (label "DEBUD_LED2" (at 168.148 34.544 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27) (thickness 0.254) bold) (justify left bottom))
     (uuid b6c4268f-ed8c-4b55-9c12-d7468192035c)
@@ -3495,7 +3510,7 @@
     (effects (font (size 1.27 1.27) bold) (justify right bottom))
     (uuid e0458cb3-02d0-4a82-aa36-0541b9f934e4)
   )
-  (label "SW_LEFT" (at 32.766 93.853 0) (fields_autoplaced)
+  (label "SW_LEFT" (at 41.91 93.726 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27) bold) (justify left bottom))
     (uuid f9303fef-4a3b-4c9d-8f26-6728bbf3df0d)
   )
@@ -4032,7 +4047,7 @@
   (symbol (lib_id "power:GND") (at 218.44 24.13 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 00b0a6a4-b7f3-475a-a036-8555309d81ee)
-    (property "Reference" "#PWR028" (at 218.44 30.48 0)
+    (property "Reference" "#PWR030" (at 218.44 30.48 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 218.44 27.94 0)
@@ -4048,7 +4063,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR028") (unit 1)
+          (reference "#PWR030") (unit 1)
         )
       )
     )
@@ -4108,7 +4123,7 @@
   (symbol (lib_id "power:GND") (at 211.455 160.02 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 091d277b-f8be-4dd1-b70b-34877b92bd12)
-    (property "Reference" "#PWR027" (at 211.455 166.37 0)
+    (property "Reference" "#PWR029" (at 211.455 166.37 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 213.868 160.02 0)
@@ -4124,7 +4139,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR027") (unit 1)
+          (reference "#PWR029") (unit 1)
         )
       )
     )
@@ -4159,7 +4174,7 @@
   (symbol (lib_id "ECE445L:R_0.125W") (at 152.908 34.544 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 0d4afb80-07da-40ed-9394-268f188e8c41)
-    (property "Reference" "R6" (at 151.638 35.814 90)
+    (property "Reference" "R7" (at 151.638 35.814 90)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1K" (at 157.988 35.814 90)
@@ -4176,7 +4191,33 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R6") (unit 1)
+          (reference "R7") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "Switch:SW_Push") (at 20.828 98.933 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 0f11cde5-21ba-4b76-93a2-19f1c25b1283)
+    (property "Reference" "SW2" (at 13.5475 99.0516 90)
+      (effects (font (size 1.27 1.27)) (justify right))
+    )
+    (property "Value" "Down" (at 22.098 100.203 90)
+      (effects (font (size 1.27 1.27)) (justify right) hide)
+    )
+    (property "Footprint" "ECE445L:SW_PUSH_6mm" (at 15.748 98.933 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 15.748 98.933 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid 1580e5b0-8e6c-4a78-9db3-dbbd3f969d41))
+    (pin "2" (uuid a3dcfd79-425d-485a-b576-58c3b876b42c))
+    (instances
+      (project "Lab6"
+        (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
+          (reference "SW2") (unit 1)
         )
       )
     )
@@ -4185,7 +4226,7 @@
   (symbol (lib_id "power:+3V3") (at 44.196 179.07 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 1034a924-abe7-479b-9fb5-f033d5381bb2)
-    (property "Reference" "#PWR09" (at 44.196 182.88 0)
+    (property "Reference" "#PWR011" (at 44.196 182.88 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 44.196 175.26 0)
@@ -4201,7 +4242,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR09") (unit 1)
+          (reference "#PWR011") (unit 1)
         )
       )
     )
@@ -4210,7 +4251,7 @@
   (symbol (lib_id "power:VBUS") (at 41.656 29.972 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 1212ed0f-d79e-4d39-93c3-d40bae0b5ef8)
-    (property "Reference" "#PWR07" (at 41.656 33.782 0)
+    (property "Reference" "#PWR09" (at 41.656 33.782 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "VBUS" (at 41.656 25.4 0)
@@ -4226,7 +4267,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR07") (unit 1)
+          (reference "#PWR09") (unit 1)
         )
       )
     )
@@ -4235,7 +4276,7 @@
   (symbol (lib_id "ECE445L:LED") (at 163.068 38.354 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 125fcec5-201f-42ec-af73-36548d156d68)
-    (property "Reference" "D5" (at 160.782 37.846 90)
+    (property "Reference" "D4" (at 160.782 37.846 90)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "LED3" (at 163.068 37.846 0)
@@ -4252,7 +4293,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "D5") (unit 1)
+          (reference "D4") (unit 1)
         )
       )
     )
@@ -4261,7 +4302,7 @@
   (symbol (lib_id "ECE445L:R_0.125W") (at 268.986 107.95 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 148bfe90-5924-4c2b-9d89-ac27fb4e2674)
-    (property "Reference" "R11" (at 271.526 106.68 0)
+    (property "Reference" "R10" (at 271.526 106.68 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "10k" (at 271.526 109.22 0)
@@ -4278,7 +4319,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R11") (unit 1)
+          (reference "R10") (unit 1)
         )
       )
     )
@@ -4287,7 +4328,7 @@
   (symbol (lib_id "power:+3V3") (at 256.54 49.53 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 18845680-fa40-41e5-9424-859003919b02)
-    (property "Reference" "#PWR041" (at 256.54 53.34 0)
+    (property "Reference" "#PWR036" (at 256.54 53.34 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 256.54 45.72 0)
@@ -4303,7 +4344,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR041") (unit 1)
+          (reference "#PWR036") (unit 1)
         )
       )
     )
@@ -4338,7 +4379,7 @@
   (symbol (lib_id "power:+3V3") (at 235.585 121.285 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 2156346e-7f93-4a45-835d-50a58f89ff47)
-    (property "Reference" "#PWR031" (at 235.585 125.095 0)
+    (property "Reference" "#PWR033" (at 235.585 125.095 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 235.585 117.475 0)
@@ -4354,25 +4395,25 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR031") (unit 1)
+          (reference "#PWR033") (unit 1)
         )
       )
     )
   )
 
-  (symbol (lib_id "Switch:SW_Push") (at 30.226 99.568 90) (unit 1)
+  (symbol (lib_id "Switch:SW_Push") (at 39.37 99.441 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 2bae52a6-2f1b-4ed5-90dc-17075020894f)
-    (property "Reference" "SW2" (at 22.9455 99.6866 90)
+    (property "Reference" "SW3" (at 32.0895 99.5596 90)
       (effects (font (size 1.27 1.27)) (justify right))
     )
-    (property "Value" "Left" (at 31.496 100.838 90)
+    (property "Value" "Left" (at 40.64 100.711 90)
       (effects (font (size 1.27 1.27)) (justify right) hide)
     )
-    (property "Footprint" "ECE445L:SW_PUSH_6mm" (at 25.146 99.568 0)
+    (property "Footprint" "ECE445L:SW_PUSH_6mm" (at 34.29 99.441 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Datasheet" "~" (at 25.146 99.568 0)
+    (property "Datasheet" "~" (at 34.29 99.441 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (pin "1" (uuid 4e22d4c7-8cca-4b99-acd1-011240b4875c))
@@ -4380,7 +4421,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "SW2") (unit 1)
+          (reference "SW3") (unit 1)
         )
       )
     )
@@ -4389,7 +4430,7 @@
   (symbol (lib_id "power:GND") (at 39.37 138.303 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 310f2555-8ace-4361-b1d4-7668f1fed81e)
-    (property "Reference" "#PWR06" (at 39.37 144.653 0)
+    (property "Reference" "#PWR08" (at 39.37 144.653 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 42.545 141.478 0)
@@ -4405,7 +4446,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR06") (unit 1)
+          (reference "#PWR08") (unit 1)
         )
       )
     )
@@ -4440,7 +4481,7 @@
   (symbol (lib_id "power:+3V3") (at 268.986 104.775 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 34d55206-9408-4cf2-8e74-0fe846909aed)
-    (property "Reference" "#PWR034" (at 268.986 108.585 0)
+    (property "Reference" "#PWR038" (at 268.986 108.585 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 268.986 100.965 0)
@@ -4456,7 +4497,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR034") (unit 1)
+          (reference "#PWR038") (unit 1)
         )
       )
     )
@@ -4465,7 +4506,7 @@
   (symbol (lib_id "power:GND") (at 271.145 80.01 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 35cf52db-d9a2-4079-8f61-b652acc3ff9b)
-    (property "Reference" "#PWR036" (at 271.145 86.36 0)
+    (property "Reference" "#PWR040" (at 271.145 86.36 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 273.685 83.185 0)
@@ -4481,7 +4522,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR036") (unit 1)
+          (reference "#PWR040") (unit 1)
         )
       )
     )
@@ -4532,7 +4573,7 @@
   (symbol (lib_id "ECE445L:Header_5") (at 274.32 53.34 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 388b37f6-7049-44d0-8f3e-d2a6f4ad4fac)
-    (property "Reference" "J3" (at 274.32 57.15 0)
+    (property "Reference" "J6" (at 274.32 57.15 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "HC-12" (at 274.32 54.61 0)
@@ -4552,7 +4593,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "J3") (unit 1)
+          (reference "J6") (unit 1)
         )
       )
     )
@@ -4561,7 +4602,7 @@
   (symbol (lib_id "Switch:SW_Push") (at 39.37 130.048 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 39574de3-44d5-476f-a6c3-b1e318f850c0)
-    (property "Reference" "SW3" (at 31.7399 130.0417 90)
+    (property "Reference" "SW4" (at 31.7399 130.0417 90)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "Up" (at 40.64 131.318 90)
@@ -4578,7 +4619,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "SW3") (unit 1)
+          (reference "SW4") (unit 1)
         )
       )
     )
@@ -4587,7 +4628,7 @@
   (symbol (lib_id "ECE445L:LED") (at 124.206 39.37 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 39ed690e-42e2-42f9-9bd7-f7e8a98c3e87)
-    (property "Reference" "D2" (at 124.714 37.084 0)
+    (property "Reference" "D1" (at 124.714 37.084 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "Power Indicator" (at 124.714 39.37 0)
@@ -4604,7 +4645,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "D2") (unit 1)
+          (reference "D1") (unit 1)
         )
       )
     )
@@ -4665,7 +4706,7 @@
   (symbol (lib_id "power:GND") (at 268.986 126.365 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 3b0e4e3b-4d3a-45a9-a5a7-8c126217fc8e)
-    (property "Reference" "#PWR035" (at 268.986 132.715 0)
+    (property "Reference" "#PWR039" (at 268.986 132.715 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 272.161 129.54 0)
@@ -4681,7 +4722,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR035") (unit 1)
+          (reference "#PWR039") (unit 1)
         )
       )
     )
@@ -4716,7 +4757,7 @@
   (symbol (lib_id "Switch:SW_Push") (at 268.986 118.11 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 42a5ffbb-0801-40a2-a075-e2eb82e466e3)
-    (property "Reference" "SW5" (at 261.366 118.11 90)
+    (property "Reference" "SW6" (at 261.366 118.11 90)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "Reset" (at 270.256 119.38 90)
@@ -4733,7 +4774,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "SW5") (unit 1)
+          (reference "SW6") (unit 1)
         )
       )
     )
@@ -4742,7 +4783,7 @@
   (symbol (lib_id "power:+3V3") (at 39.37 116.713 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 43ae0d6b-b380-4872-9168-26c0189f325f)
-    (property "Reference" "#PWR05" (at 39.37 120.523 0)
+    (property "Reference" "#PWR07" (at 39.37 120.523 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 39.37 112.903 0)
@@ -4758,7 +4799,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR05") (unit 1)
+          (reference "#PWR07") (unit 1)
         )
       )
     )
@@ -4821,10 +4862,10 @@
   (symbol (lib_id "Switch:SW_DPDT_x2") (at 49.53 34.29 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 48f56c12-67d7-4505-a52c-d71106c14195)
-    (property "Reference" "SW4" (at 49.53 25.4 0)
+    (property "Reference" "SW5" (at 49.53 25.4 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Value" "BAT/VBUS" (at 49.53 27.94 0)
+    (property "Value" "Power Switch" (at 49.53 27.94 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Footprint" "Lab7-8-11:DIP6_200X445P200_SW" (at 49.53 34.29 0)
@@ -4842,7 +4883,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "SW4") (unit 1)
+          (reference "SW5") (unit 1)
         )
       )
     )
@@ -4851,7 +4892,7 @@
   (symbol (lib_id "power:GND") (at 161.29 76.2 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 4a0146eb-d57c-44b2-95b6-e1edd886acd0)
-    (property "Reference" "#PWR020" (at 161.29 82.55 0)
+    (property "Reference" "#PWR023" (at 161.29 82.55 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 164.465 79.375 0)
@@ -4867,7 +4908,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR020") (unit 1)
+          (reference "#PWR023") (unit 1)
         )
       )
     )
@@ -4876,7 +4917,7 @@
   (symbol (lib_id "power:GND1") (at 42.418 49.022 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 4bd5bd26-4f67-4e87-b1be-e4a5a0061a3c)
-    (property "Reference" "#PWR08" (at 42.418 55.372 0)
+    (property "Reference" "#PWR010" (at 42.418 55.372 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND1" (at 42.418 53.848 0)
@@ -4892,7 +4933,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR08") (unit 1)
+          (reference "#PWR010") (unit 1)
         )
       )
     )
@@ -4965,6 +5006,32 @@
     )
   )
 
+  (symbol (lib_id "ECE445L:R_0.125W") (at 20.828 88.773 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (uuid 50e5745b-f3fc-4eac-baa0-6066404eb0c8)
+    (property "Reference" "R2" (at 23.368 87.503 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Value" "10k" (at 23.368 90.043 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property "Footprint" "ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal" (at 20.828 88.773 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf" (at 20.828 88.773 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid c916c61d-0f12-48f9-a776-694e305143f0))
+    (pin "2" (uuid 1f2a55b3-ec3a-4239-b893-e152fa0c0b2e))
+    (instances
+      (project "Lab6"
+        (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
+          (reference "R2") (unit 1)
+        )
+      )
+    )
+  )
+
   (symbol (lib_id "ECE445L:Testpoint") (at 33.782 163.576 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 58302441-8c32-4615-8144-990e643ee317)
@@ -4994,7 +5061,7 @@
   (symbol (lib_id "power:+3V3") (at 220.98 149.225 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 5b97a4b6-6878-450b-a649-ec81f71017e3)
-    (property "Reference" "#PWR029" (at 220.98 153.035 0)
+    (property "Reference" "#PWR031" (at 220.98 153.035 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 220.98 145.415 0)
@@ -5010,7 +5077,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR029") (unit 1)
+          (reference "#PWR031") (unit 1)
         )
       )
     )
@@ -5019,7 +5086,7 @@
   (symbol (lib_id "power:GND") (at 54.61 170.18 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 5d712abf-5dc4-4e54-b2eb-e4975178f2c7)
-    (property "Reference" "#PWR011" (at 54.61 176.53 0)
+    (property "Reference" "#PWR013" (at 54.61 176.53 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 54.61 173.99 0)
@@ -5035,7 +5102,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR011") (unit 1)
+          (reference "#PWR013") (unit 1)
         )
       )
     )
@@ -5044,7 +5111,7 @@
   (symbol (lib_id "power:PWR_FLAG") (at 101.854 49.784 180) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 5ee86bae-e2e4-4e1c-999c-dae0b9f7b4ab)
-    (property "Reference" "#FLG03" (at 101.854 51.689 0)
+    (property "Reference" "#FLG02" (at 101.854 51.689 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "PWR_FLAG" (at 101.854 53.594 90)
@@ -5060,7 +5127,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#FLG03") (unit 1)
+          (reference "#FLG02") (unit 1)
         )
       )
     )
@@ -5192,6 +5259,31 @@
     )
   )
 
+  (symbol (lib_id "power:GND") (at 20.828 107.188 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 694f4893-443f-4b2c-b9cf-407f2632e22f)
+    (property "Reference" "#PWR04" (at 20.828 113.538 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Value" "GND" (at 24.003 110.363 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Footprint" "" (at 20.828 107.188 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 20.828 107.188 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid fb86db51-0e30-4f7f-b654-e1c8ed4f73e9))
+    (instances
+      (project "Lab6"
+        (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
+          (reference "#PWR04") (unit 1)
+        )
+      )
+    )
+  )
+
   (symbol (lib_id "ECE445L:C") (at 44.196 185.42 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 6acc1706-ac0c-4655-a2cc-892d7b011767)
@@ -5247,7 +5339,7 @@
   (symbol (lib_id "ECE445L:R_0.125W") (at 152.908 29.464 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 6c54985b-9fe5-4a41-8f85-e2134805ceba)
-    (property "Reference" "R5" (at 151.638 30.734 90)
+    (property "Reference" "R6" (at 151.638 30.734 90)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1K" (at 157.988 30.734 90)
@@ -5264,7 +5356,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R5") (unit 1)
+          (reference "R6") (unit 1)
         )
       )
     )
@@ -5273,7 +5365,7 @@
   (symbol (lib_id "ECE445L:R_0.125W") (at 235.585 125.73 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 6d860e7c-f5af-45c6-8fd7-231590e86ac6)
-    (property "Reference" "R10" (at 238.125 124.46 0)
+    (property "Reference" "R9" (at 238.125 124.46 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1M" (at 238.125 127 0)
@@ -5290,7 +5382,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R10") (unit 1)
+          (reference "R9") (unit 1)
         )
       )
     )
@@ -5324,7 +5416,7 @@
   (symbol (lib_id "power:GND") (at 140.97 181.61 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 6eb5b004-643c-4846-b397-18afd981dde1)
-    (property "Reference" "#PWR017" (at 140.97 187.96 0)
+    (property "Reference" "#PWR020" (at 140.97 187.96 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 140.97 185.42 0)
@@ -5340,7 +5432,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR017") (unit 1)
+          (reference "#PWR020") (unit 1)
         )
       )
     )
@@ -5375,7 +5467,7 @@
   (symbol (lib_id "power:GND1") (at 99.314 140.716 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 72b0671e-bc99-4505-8969-aaec46026bf9)
-    (property "Reference" "#PWR013" (at 99.314 147.066 0)
+    (property "Reference" "#PWR015" (at 99.314 147.066 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND1" (at 99.314 145.796 0)
@@ -5391,7 +5483,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR013") (unit 1)
+          (reference "#PWR015") (unit 1)
         )
       )
     )
@@ -5400,7 +5492,7 @@
   (symbol (lib_id "power:GND") (at 242.57 104.775 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 78653384-1e6f-45bb-839e-b23846093dd8)
-    (property "Reference" "#PWR033" (at 242.57 111.125 0)
+    (property "Reference" "#PWR035" (at 242.57 111.125 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 245.745 107.95 0)
@@ -5416,7 +5508,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR033") (unit 1)
+          (reference "#PWR035") (unit 1)
         )
       )
     )
@@ -5425,7 +5517,7 @@
   (symbol (lib_id "power:GND") (at 85.09 50.8 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 7cf832d0-b28b-444f-a95a-c5c3d8144f9a)
-    (property "Reference" "#PWR012" (at 85.09 57.15 0)
+    (property "Reference" "#PWR014" (at 85.09 57.15 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 85.09 54.356 0)
@@ -5441,7 +5533,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR012") (unit 1)
+          (reference "#PWR014") (unit 1)
         )
       )
     )
@@ -5476,7 +5568,7 @@
   (symbol (lib_id "power:GND") (at 169.4305 182.0026 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 8154c26a-92d0-4bc2-bff7-19da11d5b2fd)
-    (property "Reference" "#PWR023" (at 169.4305 188.3526 0)
+    (property "Reference" "#PWR026" (at 169.4305 188.3526 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 169.4305 187.0826 0)
@@ -5492,7 +5584,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR023") (unit 1)
+          (reference "#PWR026") (unit 1)
         )
       )
     )
@@ -5501,7 +5593,7 @@
   (symbol (lib_id "ECE445L:LED") (at 163.068 33.274 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 8592ba57-5b8a-4ab4-b849-5a222a2eab06)
-    (property "Reference" "D4" (at 160.782 32.766 90)
+    (property "Reference" "D3" (at 160.782 32.766 90)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "LED2" (at 163.068 32.766 0)
@@ -5518,7 +5610,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "D4") (unit 1)
+          (reference "D3") (unit 1)
         )
       )
     )
@@ -5527,7 +5619,7 @@
   (symbol (lib_id "power:+3V3") (at 276.86 74.93 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 88e3f211-2ceb-43d9-8975-758d3ec6158f)
-    (property "Reference" "#PWR038" (at 276.86 78.74 0)
+    (property "Reference" "#PWR042" (at 276.86 78.74 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 276.86 71.12 0)
@@ -5543,7 +5635,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR038") (unit 1)
+          (reference "#PWR042") (unit 1)
         )
       )
     )
@@ -5552,7 +5644,7 @@
   (symbol (lib_id "dk_Rectangular-Connectors-Headers-Male-Pins:302-S101") (at 133.858 97.536 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 8b10e5b2-8d8c-4249-a4f5-345d7ec76040)
-    (property "Reference" "J6" (at 129.794 88.9 0)
+    (property "Reference" "J4" (at 129.794 88.9 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "LCD" (at 137.922 89.154 0)
@@ -5604,7 +5696,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "J6") (unit 1)
+          (reference "J4") (unit 1)
         )
       )
     )
@@ -5613,7 +5705,7 @@
   (symbol (lib_id "power:GND") (at 236.22 39.37 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 8d5db85a-e343-450d-815d-ea9929c544cf)
-    (property "Reference" "#PWR032" (at 236.22 45.72 0)
+    (property "Reference" "#PWR034" (at 236.22 45.72 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 238.76 40.005 0)
@@ -5629,7 +5721,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR032") (unit 1)
+          (reference "#PWR034") (unit 1)
         )
       )
     )
@@ -5638,7 +5730,7 @@
   (symbol (lib_id "power:GND") (at 139.7 76.2 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 92d816a4-e1d6-48d3-85f6-0da3b607ce19)
-    (property "Reference" "#PWR026" (at 139.7 82.55 0)
+    (property "Reference" "#PWR019" (at 139.7 82.55 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 142.875 79.375 0)
@@ -5654,7 +5746,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR026") (unit 1)
+          (reference "#PWR019") (unit 1)
         )
       )
     )
@@ -5689,7 +5781,7 @@
   (symbol (lib_id "power:GND") (at 271.145 90.17 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 93479348-7ae5-40bd-9a6d-a6a516e38576)
-    (property "Reference" "#PWR037" (at 271.145 96.52 0)
+    (property "Reference" "#PWR041" (at 271.145 96.52 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 274.32 93.345 0)
@@ -5705,7 +5797,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR037") (unit 1)
+          (reference "#PWR041") (unit 1)
         )
       )
     )
@@ -5791,7 +5883,7 @@
   (symbol (lib_id "power:PWR_FLAG") (at 102.108 79.756 270) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 969faaa4-1604-4867-a440-49bd3cbf100c)
-    (property "Reference" "#FLG02" (at 104.013 79.756 0)
+    (property "Reference" "#FLG03" (at 104.013 79.756 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "PWR_FLAG" (at 105.918 79.756 90)
@@ -5807,7 +5899,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#FLG02") (unit 1)
+          (reference "#FLG03") (unit 1)
         )
       )
     )
@@ -5842,7 +5934,7 @@
   (symbol (lib_id "ECE445L:LED") (at 163.068 28.194 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 981d31fa-a2fc-4ebe-b080-d59b8e7d858d)
-    (property "Reference" "D3" (at 160.782 27.686 90)
+    (property "Reference" "D2" (at 160.782 27.686 90)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "LED1" (at 163.068 27.686 0)
@@ -5859,7 +5951,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "D3") (unit 1)
+          (reference "D2") (unit 1)
         )
       )
     )
@@ -5893,7 +5985,7 @@
   (symbol (lib_id "power:+3V3") (at 107.315 26.67 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 9d0a2dbe-ebde-4d04-ab09-f65d33157b06)
-    (property "Reference" "#PWR015" (at 107.315 30.48 0)
+    (property "Reference" "#PWR017" (at 107.315 30.48 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 109.855 26.67 0)
@@ -5909,7 +6001,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR015") (unit 1)
+          (reference "#PWR017") (unit 1)
         )
       )
     )
@@ -5944,7 +6036,7 @@
   (symbol (lib_id "ECE445L:C_Polarized") (at 101.854 39.878 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 9d796b3f-d054-4b78-aade-6c76d971765b)
-    (property "Reference" "C7" (at 102.489 37.973 0)
+    (property "Reference" "C8" (at 102.489 37.973 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "4.7uF" (at 102.489 43.053 0)
@@ -5961,7 +6053,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "C7") (unit 1)
+          (reference "C8") (unit 1)
         )
       )
     )
@@ -5970,7 +6062,7 @@
   (symbol (lib_id "power:+3V3") (at 161.29 90.805 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 9e66ea36-5e7f-4998-86ca-4d0fe8a4581b)
-    (property "Reference" "#PWR021" (at 161.29 94.615 0)
+    (property "Reference" "#PWR024" (at 161.29 94.615 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 161.29 86.995 0)
@@ -5986,7 +6078,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR021") (unit 1)
+          (reference "#PWR024") (unit 1)
         )
       )
     )
@@ -5995,7 +6087,7 @@
   (symbol (lib_id "power:GND") (at 172.974 147.828 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid a510bfc1-417d-4678-aab5-e352016d82af)
-    (property "Reference" "#PWR024" (at 172.974 154.178 0)
+    (property "Reference" "#PWR027" (at 172.974 154.178 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 172.974 152.908 0)
@@ -6011,25 +6103,25 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR024") (unit 1)
+          (reference "#PWR027") (unit 1)
         )
       )
     )
   )
 
-  (symbol (lib_id "ECE445L:R_0.125W") (at 30.226 89.408 0) (unit 1)
+  (symbol (lib_id "ECE445L:R_0.125W") (at 39.37 89.281 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid a62a6d05-95aa-4b0a-8d48-59cb2dcd709e)
-    (property "Reference" "R2" (at 32.766 88.138 0)
+    (property "Reference" "R3" (at 41.91 88.011 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Value" "10k" (at 32.766 90.678 0)
+    (property "Value" "10k" (at 41.91 90.551 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Footprint" "ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal" (at 30.226 89.408 0)
+    (property "Footprint" "ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal" (at 39.37 89.281 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Datasheet" "https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf" (at 30.226 89.408 0)
+    (property "Datasheet" "https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf" (at 39.37 89.281 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (pin "1" (uuid 1cfcf022-98b7-4e2d-938b-cda67c6c4f9a))
@@ -6037,7 +6129,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R2") (unit 1)
+          (reference "R3") (unit 1)
         )
       )
     )
@@ -6046,7 +6138,7 @@
   (symbol (lib_id "ECE445L:Header_5") (at 247.65 29.21 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid a8bc5f47-e77d-4551-a79c-65a87e5a7978)
-    (property "Reference" "J4" (at 247.65 33.02 0)
+    (property "Reference" "J5" (at 247.65 33.02 0)
       (effects (font (size 1.27 1.27)) (justify right))
     )
     (property "Value" "JTAG" (at 247.65 30.48 0)
@@ -6066,33 +6158,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "J4") (unit 1)
-        )
-      )
-    )
-  )
-
-  (symbol (lib_id "ECE445L:R_0.125W") (at 172.974 96.52 90) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no)
-    (uuid ab0f2cfc-b628-4f8b-b09b-42458a43cc78)
-    (property "Reference" "R8" (at 169.926 95.758 90)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Value" "10k" (at 176.022 95.758 90)
-      (effects (font (size 1.27 1.27)))
-    )
-    (property "Footprint" "ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal" (at 172.974 96.52 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "Datasheet" "https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf" (at 172.974 96.52 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (pin "1" (uuid 05c8a079-8d9f-4c51-b5bd-e6eef6c98fed))
-    (pin "2" (uuid ada32acc-52f1-4fb3-b838-ccdd58fcc593))
-    (instances
-      (project "Lab6"
-        (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R8") (unit 1)
+          (reference "J5") (unit 1)
         )
       )
     )
@@ -6101,7 +6167,7 @@
   (symbol (lib_id "power:+3V3") (at 161.29 62.865 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid b0075640-599d-4167-844a-f6ea06e812c1)
-    (property "Reference" "#PWR019" (at 161.29 66.675 0)
+    (property "Reference" "#PWR022" (at 161.29 66.675 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 161.29 59.055 0)
@@ -6117,7 +6183,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR019") (unit 1)
+          (reference "#PWR022") (unit 1)
         )
       )
     )
@@ -6205,10 +6271,10 @@
   (symbol (lib_id "Switch:SW_DPDT_x2") (at 49.53 49.784 180) (unit 2)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid b2f35e10-4758-490d-870d-b18380593c4e)
-    (property "Reference" "SW4" (at 49.53 40.894 0)
+    (property "Reference" "SW5" (at 49.53 40.64 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Value" "BAT/VBUS" (at 49.53 43.434 0)
+    (property "Value" "Power Switch" (at 49.53 43.18 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Footprint" "Lab7-8-11:DIP6_200X445P200_SW" (at 49.53 49.784 0)
@@ -6226,7 +6292,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "SW4") (unit 2)
+          (reference "SW5") (unit 2)
         )
       )
     )
@@ -6305,7 +6371,7 @@
   (symbol (lib_id "ECE445L:R_0.125W") (at 152.908 39.624 90) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid c01b7caf-7c4c-499a-97ad-29c4489a271e)
-    (property "Reference" "R7" (at 151.892 40.64 90)
+    (property "Reference" "R8" (at 151.892 40.64 90)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "1K" (at 158.242 40.64 90)
@@ -6322,7 +6388,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R7") (unit 1)
+          (reference "R8") (unit 1)
         )
       )
     )
@@ -6331,7 +6397,7 @@
   (symbol (lib_id "power:GND") (at 51.816 191.77 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid c4f08a47-6db1-4344-a8da-34f8a179e006)
-    (property "Reference" "#PWR010" (at 51.816 198.12 0)
+    (property "Reference" "#PWR012" (at 51.816 198.12 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 51.816 195.58 0)
@@ -6347,7 +6413,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR010") (unit 1)
+          (reference "#PWR012") (unit 1)
         )
       )
     )
@@ -6382,7 +6448,7 @@
   (symbol (lib_id "power:GND") (at 138.938 104.0715 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid cd21b349-0679-4dd8-b560-d15a9415ebf8)
-    (property "Reference" "#PWR016" (at 138.938 110.4215 0)
+    (property "Reference" "#PWR018" (at 138.938 110.4215 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 138.938 108.5165 0)
@@ -6398,7 +6464,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR016") (unit 1)
+          (reference "#PWR018") (unit 1)
         )
       )
     )
@@ -6407,7 +6473,7 @@
   (symbol (lib_id "power:VBUS") (at 102.108 77.47 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid cd5ff1f5-ed3e-46cf-9309-bc30a10a1d16)
-    (property "Reference" "#PWR014" (at 102.108 81.28 0)
+    (property "Reference" "#PWR016" (at 102.108 81.28 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "VBUS" (at 102.108 72.898 0)
@@ -6423,7 +6489,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR014") (unit 1)
+          (reference "#PWR016") (unit 1)
         )
       )
     )
@@ -6432,10 +6498,10 @@
   (symbol (lib_id "ECE445L:R_0.125W") (at 122.936 45.974 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid d277c7d3-ad13-4231-9bbf-4cb134c04594)
-    (property "Reference" "R4" (at 124.714 45.466 0)
+    (property "Reference" "R5" (at 124.714 45.466 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
-    (property "Value" "330" (at 124.714 47.752 0)
+    (property "Value" "1k" (at 124.714 47.752 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Footprint" "ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal" (at 122.936 45.974 0)
@@ -6449,7 +6515,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R4") (unit 1)
+          (reference "R5") (unit 1)
         )
       )
     )
@@ -6480,26 +6546,51 @@
     )
   )
 
-  (symbol (lib_id "power:GND") (at 30.226 107.823 0) (unit 1)
+  (symbol (lib_id "power:+3V3") (at 20.828 85.598 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid d5bdc8bf-270e-4ac5-b109-5b0086d1cef0)
+    (property "Reference" "#PWR03" (at 20.828 89.408 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Value" "+3V3" (at 20.828 81.788 0)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "Footprint" "" (at 20.828 85.598 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 20.828 85.598 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid af58468a-1ce3-44ee-83f2-9d7e7fb53b3f))
+    (instances
+      (project "Lab6"
+        (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
+          (reference "#PWR03") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "power:GND") (at 39.37 107.696 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid ddc2cc82-2d22-48c9-8f36-69187421d31e)
-    (property "Reference" "#PWR04" (at 30.226 114.173 0)
+    (property "Reference" "#PWR06" (at 39.37 114.046 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Value" "GND" (at 33.401 110.998 0)
+    (property "Value" "GND" (at 42.545 110.871 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Footprint" "" (at 30.226 107.823 0)
+    (property "Footprint" "" (at 39.37 107.696 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Datasheet" "" (at 30.226 107.823 0)
+    (property "Datasheet" "" (at 39.37 107.696 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (pin "1" (uuid 47ffad95-a71a-465e-a27a-2182d76139e9))
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR04") (unit 1)
+          (reference "#PWR06") (unit 1)
         )
       )
     )
@@ -6534,7 +6625,7 @@
   (symbol (lib_id "power:GND") (at 161.29 102.87 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid ded55122-7040-452b-a83f-db85eec209d1)
-    (property "Reference" "#PWR022" (at 161.29 109.22 0)
+    (property "Reference" "#PWR025" (at 161.29 109.22 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 161.29 107.315 0)
@@ -6550,7 +6641,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR022") (unit 1)
+          (reference "#PWR025") (unit 1)
         )
       )
     )
@@ -6662,7 +6753,7 @@
   (symbol (lib_id "power:GND") (at 256.54 54.61 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid e267902d-5074-406f-b3c8-65075a93dc09)
-    (property "Reference" "#PWR042" (at 256.54 60.96 0)
+    (property "Reference" "#PWR037" (at 256.54 60.96 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 259.08 55.245 0)
@@ -6678,7 +6769,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR042") (unit 1)
+          (reference "#PWR037") (unit 1)
         )
       )
     )
@@ -6687,7 +6778,7 @@
   (symbol (lib_id "power:+3V3") (at 224.79 22.86 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid e38940fa-5f75-40ab-a9cf-02e62f2d6901)
-    (property "Reference" "#PWR030" (at 224.79 26.67 0)
+    (property "Reference" "#PWR032" (at 224.79 26.67 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 224.79 19.05 0)
@@ -6703,7 +6794,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR030") (unit 1)
+          (reference "#PWR032") (unit 1)
         )
       )
     )
@@ -6712,7 +6803,7 @@
   (symbol (lib_id "dk_Rectangular-Connectors-Headers-Male-Pins:302-S101") (at 133.35 70.104 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid e4d3655b-5ed5-4968-a091-6518a5cd0b34)
-    (property "Reference" "J5" (at 129.54 62.23 0)
+    (property "Reference" "J3" (at 129.54 62.23 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "RF" (at 137.16 61.976 0)
@@ -6764,7 +6855,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "J5") (unit 1)
+          (reference "J3") (unit 1)
         )
       )
     )
@@ -6773,7 +6864,7 @@
   (symbol (lib_id "ECE445L:R_0.125W") (at 39.37 119.888 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid e5f91954-d64b-4189-95b3-badaa1e6a745)
-    (property "Reference" "R3" (at 41.91 118.618 0)
+    (property "Reference" "R4" (at 41.91 118.618 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "10k" (at 41.91 121.158 0)
@@ -6790,7 +6881,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "R3") (unit 1)
+          (reference "R4") (unit 1)
         )
       )
     )
@@ -6799,7 +6890,7 @@
   (symbol (lib_id "ECE445L:C_Polarized") (at 68.58 40.005 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid e88a11ed-910e-404c-850c-fbfb0d4f495b)
-    (property "Reference" "C8" (at 69.215 38.1 0)
+    (property "Reference" "C7" (at 69.215 38.1 0)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "4.7uF" (at 69.215 43.18 0)
@@ -6816,7 +6907,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "C8") (unit 1)
+          (reference "C7") (unit 1)
         )
       )
     )
@@ -6825,7 +6916,7 @@
   (symbol (lib_id "power:GND") (at 276.86 90.17 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid e9e8e8ee-784d-43d9-af9c-9f8f7a37f191)
-    (property "Reference" "#PWR039" (at 276.86 96.52 0)
+    (property "Reference" "#PWR043" (at 276.86 96.52 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "GND" (at 280.035 93.345 0)
@@ -6841,32 +6932,32 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR039") (unit 1)
+          (reference "#PWR043") (unit 1)
         )
       )
     )
   )
 
-  (symbol (lib_id "power:+3V3") (at 30.226 86.233 0) (unit 1)
+  (symbol (lib_id "power:+3V3") (at 39.37 86.106 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid ebe4fafb-6756-433c-a129-771a5e35d146)
-    (property "Reference" "#PWR03" (at 30.226 90.043 0)
+    (property "Reference" "#PWR05" (at 39.37 89.916 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Value" "+3V3" (at 30.226 82.423 0)
+    (property "Value" "+3V3" (at 39.37 82.296 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "" (at 30.226 86.233 0)
+    (property "Footprint" "" (at 39.37 86.106 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "Datasheet" "" (at 30.226 86.233 0)
+    (property "Datasheet" "" (at 39.37 86.106 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (pin "1" (uuid ba58033c-2ccf-49a8-a311-9c0ff6dfd8be))
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR03") (unit 1)
+          (reference "#PWR05") (unit 1)
         )
       )
     )
@@ -6953,7 +7044,7 @@
   (symbol (lib_id "power:+3V3") (at 174.244 118.618 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid f86f663d-020d-4838-9e06-b99db2a7d7b6)
-    (property "Reference" "#PWR025" (at 174.244 122.428 0)
+    (property "Reference" "#PWR028" (at 174.244 122.428 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 174.244 114.808 0)
@@ -6969,7 +7060,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR025") (unit 1)
+          (reference "#PWR028") (unit 1)
         )
       )
     )
@@ -7029,7 +7120,7 @@
   (symbol (lib_id "power:+3V3") (at 145.288 26.924 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid fee23140-48f5-48ea-9d42-8a438aa151d6)
-    (property "Reference" "#PWR018" (at 145.288 30.734 0)
+    (property "Reference" "#PWR021" (at 145.288 30.734 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Value" "+3V3" (at 145.288 23.114 0)
@@ -7045,7 +7136,7 @@
     (instances
       (project "Lab6"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
-          (reference "#PWR018") (unit 1)
+          (reference "#PWR021") (unit 1)
         )
       )
     )

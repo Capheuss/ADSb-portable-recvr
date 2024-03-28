@@ -1,6 +1,6 @@
 {
   "board": {
-    "active_layer": 0,
+    "active_layer": 38,
     "active_layer_preset": "",
     "auto_track_width": true,
     "hidden_netclasses": [
@@ -13,7 +13,8 @@
       "/+5V_BAT",
       "/GND_BAT",
       "VBUS",
-      "GND1"
+      "GND1",
+      "/RF_IN"
     ],
     "high_contrast_mode": 0,
     "net_color_mode": 1,
@@ -73,7 +74,7 @@
       39,
       40
     ],
-    "visible_layers": "0009020_ffffffff",
+    "visible_layers": "0009060_ffffffff",
     "zone_display_mode": 0
   },
   "meta": {

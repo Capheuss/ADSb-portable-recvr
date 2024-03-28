@@ -16,24 +16,50 @@ void ClearScreen(void);
 
 //Shows Flight#, Destination, Speed, and Altitude for the specified index
 //Call again with a new index to cycle through pages
-void FlightPage(int index /*add with array of flight information*/){
+
+/*
+	Struct FlightInformation
+		int num
+		String destination
+		int gSpeed
+		int vSpeed
+		
+		//these need to be in the format of 1234 = 12.34 (fixed point with 2 decimals)
+		int longitutde
+		int latitude
+		int altitude
+*/
+void FlightPage(int index, FlightInformation flight){
 	ST7735_SetCursor(0,0);
-	ST7735_OutString("Flight #" /*concatenate with flightnumber from array*/);
+	ST7735_OutString("Flight #");
+	ST7735_OutUDec(flight.num);
 	ST7735_SetCursor(0,1);
 	ST7735_OutString("To: ");
+	ST7735_OutString(flight.destination);
 	ST7735_SetCursor(0,2);
-	ST7735_OutString("Ground Speed: MPH");
+	ST7735_OutString("Ground Speed: ");
+	ST7735_OutUDec(flight.gSpeed);
+	ST7735_OutString("MPH");
 	ST7735_SetCursor(0,3);
-	ST7735_OutString("Vertical Speed: MPH");
+	ST7735_OutString("Vertical Speed: ");
+	ST7735_OutUDec(flight.vSpeed);
+	ST7735_OutString("MPH");
 	ST7735_SetCursor(0,4);
-	ST7735_OutString("Longitude: °");
+	ST7735_OutString("Longitude: ");
+	ST7735_uBinOut6(flight.longitude);
+	ST7735_OutString("°");
 	ST7735_SetCursor(0,5);
-	ST7735_OutString("Latitude: °");
+	ST7735_OutString("Latitude: ");
+	ST7735_uBinOut6(flight.latitude);
+	ST7735_OutString("°");
 	ST7735_SetCursor(0,6);
-	ST7735_OutString("Altitude: Miles");
-
+	ST7735_OutString("Altitude: ");
+	ST7735_uBinOut6(flight.altitude);
+	ST7735_OutString("Miles");
 	ST7735_SetCursor(0,15);
-//	ST7735_OutString("Page: " + index + "/10"); //what index of array we are at
+	ST7735_OutString("Page: ");
+	ST7735_OutUDec(index);
+	ST7735_OutString("/10");
 }
 
 //displays one section of the loading circle
@@ -62,5 +88,5 @@ void LoadingPage(int i){
 }
 
 void ClearScreen(void){
-	//ST7735_Fill(0);
+	ST7735_FillScreen(0);
 }

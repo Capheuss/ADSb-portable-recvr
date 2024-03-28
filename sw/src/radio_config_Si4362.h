@@ -563,9 +563,10 @@
 // --------------------------------------------
 
 //SI446X_PATCH_CMDS
+//SI446X_PATCH_CMDS, \
+        
 #ifndef FIRMWARE_LOAD_COMPILE
 #define RADIO_CONFIGURATION_DATA_ARRAY { \
-				SI446X_PATCH_CMDS, \
         0x07, RF_POWER_UP, \
         0x08, RF_GPIO_PIN_CFG, \
         0x06, RF_GLOBAL_XO_TUNE_2, \

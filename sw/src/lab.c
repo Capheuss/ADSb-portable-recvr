@@ -91,11 +91,20 @@ int main(void) {
     ST7735_OutString("Starting...\n");
     UART_OutString("Starting...\r\n");
 
-//    while (1) {
-//        /* TODO: Write your code here! */ 
-//        WaitForInterrupt();
-//    }
-		si4362_init();
+		DisableInterrupts();
+		si4362_Init();
+		EnableInterrupts();
+		
+		si4362_CheckCurState();
+		uint8_t curState = si4362_ReceiveData();
+		UART_OutString("Current State: ");
+		UART_OutUHex(curState);
+		UART_OutString("\r\n");
+		
+		
+		while(1){
+			WaitForInterrupt();
+		}
     return 1;
 }
 

@@ -210,7 +210,7 @@ void Port_D_Init(void){
   SYSCTL_RCGCGPIO_R     |= 0x08;            // activate port D
   while((SYSCTL_PRGPIO_R & 0x08)==0){};     // allow time for clock to stabilize
 
-  // ---------------  Initialize PB7 as U2TX, PB6 as U2RX  -----------------------  
+  // ---------------  Initialize PD7 as U2TX, PD6 as U2RX  -----------------------  
     
   GPIO_PORTD_LOCK_R      = 0x4C4F434B;      // unlock REQUIRED for PD7
   GPIO_PORTD_CR_R       |= 0xC0;            // commit PD6, PD7

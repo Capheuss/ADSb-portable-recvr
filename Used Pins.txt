@@ -9,7 +9,7 @@ PB0 -> SD_CS
 
 RCV:
 PD0 -> CLK
-PD1 -> nSEL
+PB3 -> nSEL
 PD2 -> SDO
 PD3 -> SDI
 
@@ -30,6 +30,3 @@ LEDs:
 PF1 -> DEBUG_LED1
 PF2 -> DEBUG_LED2
 PF3 -> DEBUG_LED3
-
-PA2,3,5,6,7 + 3.3V + GND
-PD0-3 : SSI1 communication with SI4362

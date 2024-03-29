@@ -95,6 +95,13 @@ int main(void) {
 		si4362_Init();
 		EnableInterrupts();
 		
+		si4362_CheckCurState();
+		uint8_t curState = si4362_ReceiveData();
+		UART_OutString("Current State: ");
+		UART_OutUHex(curState);
+		UART_OutString("\r\n");
+		
+		
 		while(1){
 			WaitForInterrupt();
 		}

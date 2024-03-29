@@ -561,6 +561,8 @@
 // AUTOMATICALLY GENERATED CODE! 
 // DO NOT EDIT/MODIFY BELOW THIS LINE!
 // --------------------------------------------
+
+//SI446X_PATCH_CMDS
 //SI446X_PATCH_CMDS, \
         
 #ifndef FIRMWARE_LOAD_COMPILE

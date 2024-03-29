@@ -1,4 +1,5 @@
 
+#include <stdint.h>
 
 //------------SI4362_init------------
 // Initializes the SI4362 Receiver Chip and SSI1
@@ -17,6 +18,10 @@ void si4362_Init(void);
 void si4362_Standby(void);
 
 void si4362_StartRx(void);
+
+void si4362_CheckCurState(void);
+
+uint8_t si4362_ReceiveData(void);
 
 //------------SI4362_wake------------
 // Shifts SI4362 out of standby mode 

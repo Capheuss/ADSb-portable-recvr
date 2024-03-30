@@ -1,0 +1,1758 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\Users\jmaho\OneDrive\Desktop\EE445L Labs\Lab7\ece-445l-lab-7-8-11-sp24-cmr-cc-jjm-pm\hw\adsb_receiver\adsb_receiver.kicad_sch</source>
+    <date>3/29/2024 5:49:28 PM</date>
+    <tool>Eeschema 7.0.10</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>ECE 445L Lab6 Project</title>
+        <company>The University of Texas at Austin</company>
+        <rev>v1.0.1</rev>
+        <date>2024-02-27</date>
+        <source>adsb_receiver.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>56pF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a00a3e1-da69-4b45-9713-76f5900113c3</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100 pF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6acc1706-ac0c-4655-a2cc-892d7b011767</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>1.0pF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d45959c-6f1c-4f0c-afb9-47fdd212f9c4</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>100 nF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>65df4cce-7b27-470b-8c1a-72a501493311</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>3.0pF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fd518ae8-5a39-46b4-b89a-b0d8e54d06cc</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>1 uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c043361-ed4e-4ee7-acaf-1838f668d313</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>4.7uF</value>
+      <footprint>ECE445L:CP_Radial_Tantal200mil</footprint>
+      <libsource lib="ECE445L" part="C_Polarized" description="Polarized capacitor, US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor, US symbol"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e88a11ed-910e-404c-850c-fbfb0d4f495b</tstamps>
+    </comp>
+    <comp ref="C8">
+      <value>4.7uF</value>
+      <footprint>ECE445L:CP_Radial_Tantal200mil</footprint>
+      <libsource lib="ECE445L" part="C_Polarized" description="Polarized capacitor, US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor, US symbol"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d796b3f-d054-4b78-aade-6c76d971765b</tstamps>
+    </comp>
+    <comp ref="C9">
+      <value>0.01uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a523a05-725c-4fff-b58d-319650c63058</tstamps>
+    </comp>
+    <comp ref="C10">
+      <value>0.1uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>01e1611c-e9e3-4c6b-b630-8acb3a158699</tstamps>
+    </comp>
+    <comp ref="C11">
+      <value>1uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>326f62ce-1b19-4e59-8012-42208b4584d7</tstamps>
+    </comp>
+    <comp ref="C12">
+      <value>2.2uF</value>
+      <footprint>ECE445L:CP_Radial_Tantal200mil</footprint>
+      <libsource lib="ECE445L" part="C_Polarized" description="Polarized capacitor, US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Polarized capacitor, US symbol"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95add478-89f2-4849-b9f8-45cac358bc4d</tstamps>
+    </comp>
+    <comp ref="C13">
+      <value>0.1uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>717c2ffe-cb2d-425e-8449-53d63db23bd0</tstamps>
+    </comp>
+    <comp ref="C14">
+      <value>0.1uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64335339-18e4-4897-b3ac-29d3c8240702</tstamps>
+    </comp>
+    <comp ref="C15">
+      <value>0.1uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0c03e832-0848-4ebc-9160-9879a8fcda2f</tstamps>
+    </comp>
+    <comp ref="C16">
+      <value>0.01uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94886bb8-89ee-40a2-a693-166c42f4c975</tstamps>
+    </comp>
+    <comp ref="C17">
+      <value>10pF C0G</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1809b2c-6598-49e8-b3cb-24bd8981aa8f</tstamps>
+    </comp>
+    <comp ref="C18">
+      <value>10pF C0G</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f1f2ba0-879a-4b17-9cb8-596b89de9ea6</tstamps>
+    </comp>
+    <comp ref="C19">
+      <value>1uF</value>
+      <footprint>ECE445L:C_Axial_200mil</footprint>
+      <libsource lib="ECE445L" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Unpolarized capacitor"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c722d7d5-c615-4224-892d-0ef2a89bd714</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>Power Indicator</value>
+      <footprint>ECE445L:LED_D5.0mm</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf</datasheet>
+      <libsource lib="ECE445L" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Light emitting diode"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39ed690e-42e2-42f9-9bd7-f7e8a98c3e87</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>LED1</value>
+      <footprint>ECE445L:LED_D5.0mm</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf</datasheet>
+      <libsource lib="ECE445L" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Light emitting diode"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>981d31fa-a2fc-4ebe-b080-d59b8e7d858d</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>LED2</value>
+      <footprint>ECE445L:LED_D5.0mm</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf</datasheet>
+      <libsource lib="ECE445L" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Light emitting diode"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8592ba57-5b8a-4ab4-b849-5a222a2eab06</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>LED3</value>
+      <footprint>ECE445L:LED_D5.0mm</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf</datasheet>
+      <libsource lib="ECE445L" part="LED" description="Light emitting diode"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Light emitting diode"/>
+      <property name="ki_keywords" value="LED diode"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>125fcec5-201f-42ec-af73-36548d156d68</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>~</value>
+      <footprint>ECE445L:MountingHole_4_40</footprint>
+      <libsource lib="ECE445L" part="MountingHole" description="Drill hole for 4-40 screw"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Drill hole for 4-40 screw"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>96446682-3035-4e26-9936-0ae0d17e4c0f</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>~</value>
+      <footprint>ECE445L:MountingHole_4_40</footprint>
+      <libsource lib="ECE445L" part="MountingHole" description="Drill hole for 4-40 screw"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Drill hole for 4-40 screw"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe65ec2d-b9c1-4e82-b351-3233c1a4039e</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>~</value>
+      <footprint>ECE445L:MountingHole_4_40</footprint>
+      <libsource lib="ECE445L" part="MountingHole" description="Drill hole for 4-40 screw"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Drill hole for 4-40 screw"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>650d51bb-6e13-4821-8c9a-5f7c637ccd52</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>~</value>
+      <footprint>ECE445L:MountingHole_4_40</footprint>
+      <libsource lib="ECE445L" part="MountingHole" description="Drill hole for 4-40 screw"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Drill hole for 4-40 screw"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0787a1b7-461f-4399-93df-97fa26549ebc</tstamps>
+    </comp>
+    <comp ref="IC1">
+      <value>LM2937ET-3.3_NOPB</value>
+      <footprint>ECE445L:TO254P470X1028X1955-3P</footprint>
+      <datasheet>http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&amp;gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Flm2937</datasheet>
+      <fields>
+        <field name="Height">4.7</field>
+        <field name="Manufacturer_Name">Texas Instruments</field>
+        <field name="Manufacturer_Part_Number">LM2937ET-3.3/NOPB</field>
+        <field name="Mouser Part Number">926-LM2937ET-3.3NOPB</field>
+        <field name="Mouser Price/Stock">https://www.mouser.co.uk/ProductDetail/Texas-Instruments/LM2937ET-3.3-NOPB?qs=X1J7HmVL2ZEMUke2IfNR4w%3D%3D</field>
+      </fields>
+      <libsource lib="ECE445L" part="LM2937ET-3.3_NOPB" description="400mA and 500mA Voltage Regulator"/>
+      <property name="Height" value="4.7"/>
+      <property name="Mouser Part Number" value="926-LM2937ET-3.3NOPB"/>
+      <property name="Mouser Price/Stock" value="https://www.mouser.co.uk/ProductDetail/Texas-Instruments/LM2937ET-3.3-NOPB?qs=X1J7HmVL2ZEMUke2IfNR4w%3D%3D"/>
+      <property name="Manufacturer_Name" value="Texas Instruments"/>
+      <property name="Manufacturer_Part_Number" value="LM2937ET-3.3/NOPB"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="400mA and 500mA Voltage Regulator"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38587c15-686b-4216-9cf1-a603ed869ee4</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>USB</value>
+      <footprint>ECE445L:PinHeader_1x05_P2.54mm_Vertical</footprint>
+      <libsource lib="ECE445L" part="Header_5" description="Header, 4-pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Header, 4-pin"/>
+      <property name="ki_keywords" value="Header"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4884376c-7420-4db9-8910-82ca320c983e</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>RF_IN</value>
+      <footprint>CONN_RF2-04A-T-00-50-G_ADM</footprint>
+      <datasheet>RF2-04A-T-00-50-G</datasheet>
+      <libsource lib="2024-03-24_02-17-59" part="RF2-04A-T-00-50-G" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_keywords" value="RF2-04A-T-00-50-G"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9be883b8-da13-4628-933c-bd614d2d0c3c</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>RF</value>
+      <footprint>digikey-footprints:PinHeader_2x5_P2.54mm_Drill1.2mm</footprint>
+      <datasheet>http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf</datasheet>
+      <fields>
+        <field name="Category">Connectors, Interconnects</field>
+        <field name="DK_Datasheet_Link">http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf</field>
+        <field name="DK_Detail_Page">/product-detail/en/on-shore-technology-inc/302-S101/ED1543-ND/2178422</field>
+        <field name="Description">CONN HEADER VERT 10POS 2.54MM</field>
+        <field name="Digi-Key_PN">ED1543-ND</field>
+        <field name="Family">Rectangular Connectors - Headers, Male Pins</field>
+        <field name="MPN">302-S101</field>
+        <field name="Manufacturer">On Shore Technology Inc.</field>
+        <field name="Status">Active</field>
+      </fields>
+      <libsource lib="dk_Rectangular-Connectors-Headers-Male-Pins" part="302-S101" description="CONN HEADER VERT 10POS 2.54MM"/>
+      <property name="Digi-Key_PN" value="ED1543-ND"/>
+      <property name="MPN" value="302-S101"/>
+      <property name="Category" value="Connectors, Interconnects"/>
+      <property name="Family" value="Rectangular Connectors - Headers, Male Pins"/>
+      <property name="DK_Datasheet_Link" value="http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf"/>
+      <property name="DK_Detail_Page" value="/product-detail/en/on-shore-technology-inc/302-S101/ED1543-ND/2178422"/>
+      <property name="Description" value="CONN HEADER VERT 10POS 2.54MM"/>
+      <property name="Manufacturer" value="On Shore Technology Inc."/>
+      <property name="Status" value="Active"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="CONN HEADER VERT 10POS 2.54MM"/>
+      <property name="ki_keywords" value="ED1543-ND 302"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4d3655b-5ed5-4968-a091-6518a5cd0b34</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>LCD</value>
+      <footprint>digikey-footprints:PinHeader_2x5_P2.54mm_Drill1.2mm</footprint>
+      <datasheet>http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf</datasheet>
+      <fields>
+        <field name="Category">Connectors, Interconnects</field>
+        <field name="DK_Datasheet_Link">http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf</field>
+        <field name="DK_Detail_Page">/product-detail/en/on-shore-technology-inc/302-S101/ED1543-ND/2178422</field>
+        <field name="Description">CONN HEADER VERT 10POS 2.54MM</field>
+        <field name="Digi-Key_PN">ED1543-ND</field>
+        <field name="Family">Rectangular Connectors - Headers, Male Pins</field>
+        <field name="MPN">302-S101</field>
+        <field name="Manufacturer">On Shore Technology Inc.</field>
+        <field name="Status">Active</field>
+      </fields>
+      <libsource lib="dk_Rectangular-Connectors-Headers-Male-Pins" part="302-S101" description="CONN HEADER VERT 10POS 2.54MM"/>
+      <property name="Digi-Key_PN" value="ED1543-ND"/>
+      <property name="MPN" value="302-S101"/>
+      <property name="Category" value="Connectors, Interconnects"/>
+      <property name="Family" value="Rectangular Connectors - Headers, Male Pins"/>
+      <property name="DK_Datasheet_Link" value="http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf"/>
+      <property name="DK_Detail_Page" value="/product-detail/en/on-shore-technology-inc/302-S101/ED1543-ND/2178422"/>
+      <property name="Description" value="CONN HEADER VERT 10POS 2.54MM"/>
+      <property name="Manufacturer" value="On Shore Technology Inc."/>
+      <property name="Status" value="Active"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="CONN HEADER VERT 10POS 2.54MM"/>
+      <property name="ki_keywords" value="ED1543-ND 302"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b10e5b2-8d8c-4249-a4f5-345d7ec76040</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>JTAG</value>
+      <footprint>ECE445L:PinHeader_1x05_P2.54mm_Vertical</footprint>
+      <libsource lib="ECE445L" part="Header_5" description="Header, 4-pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Header, 4-pin"/>
+      <property name="ki_keywords" value="Header"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a8bc5f47-e77d-4551-a79c-65a87e5a7978</tstamps>
+    </comp>
+    <comp ref="J6">
+      <value>HC-12</value>
+      <footprint>ECE445L:PinHeader_1x05_P2.54mm_Vertical</footprint>
+      <libsource lib="ECE445L" part="Header_5" description="Header, 4-pin"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Header, 4-pin"/>
+      <property name="ki_keywords" value="Header"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>388b37f6-7049-44d0-8f3e-d2a6f4ad4fac</tstamps>
+    </comp>
+    <comp ref="L1">
+      <value>22nH</value>
+      <footprint>digikey-footprints:0603</footprint>
+      <libsource lib="Device" part="L_Small" description="Inductor, small symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Inductor, small symbol"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7de71dbb-afb6-4494-825a-240848a2a50d</tstamps>
+    </comp>
+    <comp ref="L2">
+      <value>18nH</value>
+      <footprint>digikey-footprints:0603</footprint>
+      <libsource lib="Device" part="L_Small" description="Inductor, small symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Inductor, small symbol"/>
+      <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>002fd2a5-4fa7-444c-9464-28512fbe25f9</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>10k</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4169544a-04ee-4f90-97d5-ef573c165e33</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>10k</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50e5745b-f3fc-4eac-baa0-6066404eb0c8</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>10k</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a62a6d05-95aa-4b0a-8d48-59cb2dcd709e</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5f91954-d64b-4189-95b3-badaa1e6a745</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>1k</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d277c7d3-ad13-4231-9bbf-4cb134c04594</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>1K</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6c54985b-9fe5-4a41-8f85-e2134805ceba</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>1K</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d4afb80-07da-40ed-9394-268f188e8c41</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>1K</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c01b7caf-7c4c-499a-97ad-29c4489a271e</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>1M</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d860e7c-f5af-45c6-8fd7-231590e86ac6</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</footprint>
+      <datasheet>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</datasheet>
+      <libsource lib="ECE445L" part="R_0.125W" description="Resistor, small US symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Resistor, small US symbol"/>
+      <property name="ki_keywords" value="r resistor"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>148bfe90-5924-4c2b-9d89-ac27fb4e2674</tstamps>
+    </comp>
+    <comp ref="SW1">
+      <value>Refresh</value>
+      <footprint>ECE445L:SW_PUSH_6mm</footprint>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f179b0c2-378b-4a67-b5d4-7dfdd3e7bfc3</tstamps>
+    </comp>
+    <comp ref="SW2">
+      <value>Prev. Page</value>
+      <footprint>ECE445L:SW_PUSH_6mm</footprint>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f11cde5-21ba-4b76-93a2-19f1c25b1283</tstamps>
+    </comp>
+    <comp ref="SW3">
+      <value>Next Page</value>
+      <footprint>ECE445L:SW_PUSH_6mm</footprint>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2bae52a6-2f1b-4ed5-90dc-17075020894f</tstamps>
+    </comp>
+    <comp ref="SW4">
+      <value>Change Frequency</value>
+      <footprint>ECE445L:SW_PUSH_6mm</footprint>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39574de3-44d5-476f-a6c3-b1e318f850c0</tstamps>
+    </comp>
+    <comp ref="SW5">
+      <value>Power Switch</value>
+      <footprint>Lab7-8-11:DIP6_200X445P200_SW</footprint>
+      <libsource lib="Switch" part="SW_DPDT_x2" description="Switch, dual pole double throw, separate symbols"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Switch, dual pole double throw, separate symbols"/>
+      <property name="ki_keywords" value="switch dual-pole double-throw DPDT spdt ON-ON"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b2f35e10-4758-490d-870d-b18380593c4e 48f56c12-67d7-4505-a52c-d71106c14195</tstamps>
+    </comp>
+    <comp ref="SW6">
+      <value>Reset</value>
+      <footprint>ECE445L:SW_PUSH_6mm</footprint>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Push button switch, generic, two pins"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>42a5ffbb-0801-40a2-a075-e2eb82e466e3</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>RF_IN</value>
+      <footprint>ECE445L:Testpoint_1x02_P2.54mm</footprint>
+      <libsource lib="ECE445L" part="Testpoint" description="Testpoint"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Testpoint"/>
+      <property name="ki_keywords" value="Testpoint"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>58302441-8c32-4615-8144-990e643ee317</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>+5V</value>
+      <footprint>ECE445L:Testpoint_1x02_P2.54mm</footprint>
+      <libsource lib="ECE445L" part="Testpoint" description="Testpoint"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Testpoint"/>
+      <property name="ki_keywords" value="Testpoint"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97926e9a-850f-4e74-afcb-2728d86f80b8</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>GND</value>
+      <footprint>ECE445L:Testpoint_1x02_P2.54mm</footprint>
+      <libsource lib="ECE445L" part="Testpoint" description="Testpoint"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Testpoint"/>
+      <property name="ki_keywords" value="Testpoint"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93473976-c2d6-49ba-a029-6da1440cc446</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>+3.3V</value>
+      <footprint>ECE445L:Testpoint_1x02_P2.54mm</footprint>
+      <libsource lib="ECE445L" part="Testpoint" description="Testpoint"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Testpoint"/>
+      <property name="ki_keywords" value="Testpoint"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed12f71b-99b1-4c0e-aa1d-7130e883d2b4</tstamps>
+    </comp>
+    <comp ref="TP5">
+      <value>Reset</value>
+      <footprint>ECE445L:Testpoint_1x02_P2.54mm</footprint>
+      <libsource lib="ECE445L" part="Testpoint" description="Testpoint"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Testpoint"/>
+      <property name="ki_keywords" value="Testpoint"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dde31487-e74e-4247-8990-afdb18ecf7ce</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>SI4362-C2A-GMR</value>
+      <footprint>Lab7-8-11:QFN-20_EP_4.75x4.75_Pitch0.5mm</footprint>
+      <datasheet>SI4362-C2A-GMR</datasheet>
+      <libsource lib="2024-03-24_02-14-47" part="SI4362-C2A-GMR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_keywords" value="SI4362-C2A-GMR"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd948d86-b41f-4b98-beaa-450e8c6b60e1</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>EK-TM4C123GXL</value>
+      <footprint>ECE445L:ti_EKTM4C123GXL</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tm4c123gh6pm.pdf?ts=1693244962384&amp;ref_url=https%253A%252F%252Fwww.google.com%252F</datasheet>
+      <fields>
+        <field name="Cost">22.60</field>
+        <field name="Distributor">Mouser</field>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="P/N">EK-TM4C123GXL</field>
+      </fields>
+      <libsource lib="ti_EKTM4C123GXL" part="EK-TM4C123GXL" description=""/>
+      <property name="Distributor" value="Mouser"/>
+      <property name="Manufacturer" value="Texas Instruments"/>
+      <property name="P/N" value="EK-TM4C123GXL"/>
+      <property name="LCSC Part #" value=""/>
+      <property name="Cost" value="22.60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b08752ed-1173-40ef-9ae0-78f312242e32</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>Adafruit ST7735R</value>
+      <footprint>ECE445L:adafruit_st7735r2</footprint>
+      <datasheet>https://www.mouser.com/datasheet/2/737/ST7735R_V0_2-2489618.pdf</datasheet>
+      <fields>
+        <field name="Cost">19.95</field>
+        <field name="Distributor">Mouser</field>
+        <field name="Manufacturer">Adafruit</field>
+        <field name="P/N">358</field>
+      </fields>
+      <libsource lib="ECE445L" part="Adafruit_ST7735R" description=""/>
+      <property name="Distributor" value="Mouser"/>
+      <property name="Manufacturer" value="Adafruit"/>
+      <property name="P/N" value="358"/>
+      <property name="LCSC Part #" value=""/>
+      <property name="Cost" value="19.95"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66428456-b083-40a1-8313-b2503d5b5c62</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>TM4C123GH6PMIR</value>
+      <footprint>ECE445L:QFP50P1200X1200X160-64N</footprint>
+      <datasheet>http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&amp;gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftm4c123gh6pm</datasheet>
+      <fields>
+        <field name="Height">1.6</field>
+        <field name="Manufacturer_Name">Texas Instruments</field>
+        <field name="Manufacturer_Part_Number">TM4C123GH6PMIR</field>
+        <field name="Mouser Part Number">595-TM4C123GH6PMIR</field>
+        <field name="Mouser Price/Stock">https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TM4C123GH6PMIR?qs=9Y9qB%2FCsC3k3Wi%252BBS4c4WA%3D%3D</field>
+      </fields>
+      <libsource lib="TM4C123GH6PMIR" part="TM4C123GH6PMIR" description="High performance 32-bit ARM&amp;#174; Cortex&amp;#174;-M4F based MCU"/>
+      <property name="Height" value="1.6"/>
+      <property name="Mouser Part Number" value="595-TM4C123GH6PMIR"/>
+      <property name="Mouser Price/Stock" value="https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TM4C123GH6PMIR?qs=9Y9qB%2FCsC3k3Wi%252BBS4c4WA%3D%3D"/>
+      <property name="Manufacturer_Name" value="Texas Instruments"/>
+      <property name="Manufacturer_Part_Number" value="TM4C123GH6PMIR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="High performance 32-bit ARM&amp;#174; Cortex&amp;#174;-M4F based MCU"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e1bccc9a-8ae2-40a6-8782-51b68ac4e3d0</tstamps>
+    </comp>
+    <comp ref="Y1">
+      <value>30MHz</value>
+      <footprint>Lab7-8-11:XTAL_ECS-300-20-46X</footprint>
+      <libsource lib="Device" part="Crystal_Small" description="Two pin crystal, small symbol"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="Two pin crystal, small symbol"/>
+      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6b7cc761-f1dd-4c9e-8c71-6f83cf653706</tstamps>
+    </comp>
+    <comp ref="Y2">
+      <value>16.000MHZ</value>
+      <footprint>ECE445L:ABM3</footprint>
+      <datasheet>https://abracon.com/Resonators/abm3.pdf</datasheet>
+      <fields>
+        <field name="Height">1.3</field>
+        <field name="Manufacturer_Name">ABRACON</field>
+        <field name="Manufacturer_Part_Number">ABM3-16.000MHZ-B2-T</field>
+        <field name="Mouser Part Number">815-ABM3-16-B2-T</field>
+        <field name="Mouser Price/Stock">https://www.mouser.co.uk/ProductDetail/ABRACON/ABM3-16.000MHZ-B2-T?qs=H8AWquzS%2FlOF%252BStKHcxcSw%3D%3D</field>
+      </fields>
+      <libsource lib="ABM3-16_000MHZ-B2-T" part="ABM3-16.000MHZ-B2-T" description="16 MHz +/-20ppm Crystal 18pF 40 Ohms 2-SMD, No Lead"/>
+      <property name="Height" value="1.3"/>
+      <property name="Mouser Part Number" value="815-ABM3-16-B2-T"/>
+      <property name="Mouser Price/Stock" value="https://www.mouser.co.uk/ProductDetail/ABRACON/ABM3-16.000MHZ-B2-T?qs=H8AWquzS%2FlOF%252BStKHcxcSw%3D%3D"/>
+      <property name="Manufacturer_Name" value="ABRACON"/>
+      <property name="Manufacturer_Part_Number" value="ABM3-16.000MHZ-B2-T"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="adsb_receiver.kicad_sch"/>
+      <property name="ki_description" value="16 MHz +/-20ppm Crystal 18pF 40 Ohms 2-SMD, No Lead"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f514a2f-0c84-4374-8bcb-2b918da2e30b</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="2024-03-24_02-14-47" part="SI4362-C2A-GMR">
+      <docs>SI4362-C2A-GMR</docs>
+      <footprints>
+        <fp>QFN20_4X4_SIL</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SI4362-C2A-GMR</field>
+        <field name="Footprint">QFN20_4X4_SIL</field>
+        <field name="Datasheet">SI4362-C2A-GMR</field>
+      </fields>
+      <pins>
+        <pin num="1" name="SDN" type="input"/>
+        <pin num="2" name="RXP" type="input"/>
+        <pin num="3" name="RXN" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="NC" type="no_connect"/>
+        <pin num="6" name="VDD" type="power_in"/>
+        <pin num="7" name="NC" type="no_connect"/>
+        <pin num="8" name="VDD" type="power_in"/>
+        <pin num="9" name="GPIO0" type="bidirectional"/>
+        <pin num="10" name="GPIO1" type="bidirectional"/>
+        <pin num="11" name="NIRQ" type="output"/>
+        <pin num="12" name="SCLK" type="input"/>
+        <pin num="13" name="SDO" type="output"/>
+        <pin num="14" name="SDI" type="input"/>
+        <pin num="15" name="NSEL" type="input"/>
+        <pin num="16" name="XOUT" type="output"/>
+        <pin num="17" name="XIN" type="input"/>
+        <pin num="18" name="GND" type="power_in"/>
+        <pin num="19" name="GPIO2" type="bidirectional"/>
+        <pin num="20" name="GPIO3" type="bidirectional"/>
+        <pin num="21" name="EPAD" type="unspecified"/>
+      </pins>
+    </libpart>
+    <libpart lib="2024-03-24_02-17-59" part="RF2-04A-T-00-50-G">
+      <docs>RF2-04A-T-00-50-G</docs>
+      <footprints>
+        <fp>CONN_RF2-04A-T-00-50-G_ADM</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">RF2-04A-T-00-50-G</field>
+        <field name="Footprint">CONN_RF2-04A-T-00-50-G_ADM</field>
+        <field name="Datasheet">RF2-04A-T-00-50-G</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="unspecified"/>
+      </pins>
+    </libpart>
+    <libpart lib="ABM3-16_000MHZ-B2-T" part="ABM3-16.000MHZ-B2-T">
+      <description>16 MHz +/-20ppm Crystal 18pF 40 Ohms 2-SMD, No Lead</description>
+      <docs>https://abracon.com/Resonators/abm3.pdf</docs>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">ABM3-16.000MHZ-B2-T</field>
+        <field name="Footprint">ECE445L:ABM3</field>
+        <field name="Datasheet">https://abracon.com/Resonators/abm3.pdf</field>
+        <field name="Height">1.3</field>
+        <field name="Mouser Part Number">815-ABM3-16-B2-T</field>
+        <field name="Mouser Price/Stock">https://www.mouser.co.uk/ProductDetail/ABRACON/ABM3-16.000MHZ-B2-T?qs=H8AWquzS%2FlOF%252BStKHcxcSw%3D%3D</field>
+        <field name="Manufacturer_Name">ABRACON</field>
+        <field name="Manufacturer_Part_Number">ABM3-16.000MHZ-B2-T</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Crystal_Small">
+      <description>Two pin crystal, small symbol</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Crystal*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal_Small</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="L_Small">
+      <description>Inductor, small symbol</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Choke_*</fp>
+        <fp>*Coil*</fp>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L_Small</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="Adafruit_ST7735R">
+      <docs>https://www.mouser.com/datasheet/2/737/ST7735R_V0_2-2489618.pdf</docs>
+      <fields>
+        <field name="Reference">U?</field>
+        <field name="Value">Adafruit ST7735R</field>
+        <field name="Footprint">ECE445L:adafruit_st7735r2</field>
+        <field name="Datasheet">https://www.mouser.com/datasheet/2/737/ST7735R_V0_2-2489618.pdf</field>
+        <field name="Distributor">Mouser</field>
+        <field name="Manufacturer">Adafruit</field>
+        <field name="P/N">358</field>
+        <field name="Cost">19.95</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VCC" type="power_in"/>
+        <pin num="3" name="RESET" type="input"/>
+        <pin num="4" name="D/C" type="input"/>
+        <pin num="5" name="CARD_CS" type="input"/>
+        <pin num="6" name="TFT_CS" type="input"/>
+        <pin num="7" name="MOSI" type="input"/>
+        <pin num="8" name="SCK" type="input"/>
+        <pin num="9" name="MISO" type="output"/>
+        <pin num="10" name="LITE" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint">ECE445L:C_Axial_200mil</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="C_Polarized">
+      <description>Polarized capacitor, US symbol</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint">ECE445L:CP_Radial_Tantal200mil</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="Header_5">
+      <description>Header, 4-pin</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Jumper*</fp>
+        <fp>TestPoint*2Pads*</fp>
+        <fp>TestPoint*Bridge*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Header_5</field>
+        <field name="Footprint">ECE445L:PinHeader_1x05_P2.54mm_Vertical</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+        <pin num="4" name="C" type="passive"/>
+        <pin num="5" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="LED">
+      <description>Light emitting diode</description>
+      <docs>https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf</docs>
+      <footprints>
+        <fp>LED*</fp>
+        <fp>LED_SMD:*</fp>
+        <fp>LED_THT:*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint">ECE445L:LED_D5.0mm</field>
+        <field name="Datasheet">https://users.ece.utexas.edu/~valvano/mspm0/HLMP-4700.pdf</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="LM2937ET-3.3_NOPB">
+      <description>400mA and 500mA Voltage Regulator</description>
+      <docs>http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&amp;gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Flm2937</docs>
+      <fields>
+        <field name="Reference">IC</field>
+        <field name="Value">LM2937ET-3.3_NOPB</field>
+        <field name="Footprint">ECE445L:TO254P470X1028X1955-3P</field>
+        <field name="Datasheet">http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&amp;gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Flm2937</field>
+        <field name="Height">4.7</field>
+        <field name="Mouser Part Number">926-LM2937ET-3.3NOPB</field>
+        <field name="Mouser Price/Stock">https://www.mouser.co.uk/ProductDetail/Texas-Instruments/LM2937ET-3.3-NOPB?qs=X1J7HmVL2ZEMUke2IfNR4w%3D%3D</field>
+        <field name="Manufacturer_Name">Texas Instruments</field>
+        <field name="Manufacturer_Part_Number">LM2937ET-3.3/NOPB</field>
+      </fields>
+      <pins>
+        <pin num="1" name="INPUT" type="power_in"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="OUTPUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="MountingHole">
+      <description>Drill hole for 4-40 screw</description>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Footprint">ECE445L:MountingHole_4_40</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Hole" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="R_0.125W">
+      <description>Resistor, small US symbol</description>
+      <docs>https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R_0.125W</field>
+        <field name="Footprint">ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet">https://users.ece.utexas.edu/~valvano/mspm0/CarbonFilmresistors.pdf</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="ECE445L" part="Testpoint">
+      <description>Testpoint</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Jumper*</fp>
+        <fp>TestPoint*2Pads*</fp>
+        <fp>TestPoint*Bridge*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TP</field>
+        <field name="Footprint">ECE445L:Testpoint_1x02_P2.54mm</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_DPDT_x2">
+      <description>Switch, dual pole double throw, separate symbols</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>SW*DPDT*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_DPDT_x2</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+        <pin num="4" name="A" type="passive"/>
+        <pin num="5" name="B" type="passive"/>
+        <pin num="6" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Datasheet">~</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TM4C123GH6PMIR" part="TM4C123GH6PMIR">
+      <description>High performance 32-bit ARM&amp;#174; Cortex&amp;#174;-M4F based MCU</description>
+      <docs>http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&amp;gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftm4c123gh6pm</docs>
+      <fields>
+        <field name="Reference">IC</field>
+        <field name="Value">TM4C123GH6PMIR</field>
+        <field name="Footprint">ECE445L:QFP50P1200X1200X160-64N</field>
+        <field name="Datasheet">http://www.ti.com/general/docs/suppproductinfo.tsp?distId=10&amp;gotoUrl=http%3A%2F%2Fwww.ti.com%2Flit%2Fgpn%2Ftm4c123gh6pm</field>
+        <field name="Height">1.6</field>
+        <field name="Mouser Part Number">595-TM4C123GH6PMIR</field>
+        <field name="Mouser Price/Stock">https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TM4C123GH6PMIR?qs=9Y9qB%2FCsC3k3Wi%252BBS4c4WA%3D%3D</field>
+        <field name="Manufacturer_Name">Texas Instruments</field>
+        <field name="Manufacturer_Part_Number">TM4C123GH6PMIR</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PB6" type="passive"/>
+        <pin num="2" name="VDDA" type="passive"/>
+        <pin num="3" name="GNDA" type="passive"/>
+        <pin num="4" name="PB7" type="passive"/>
+        <pin num="5" name="PF4" type="passive"/>
+        <pin num="6" name="PE3" type="passive"/>
+        <pin num="7" name="PE2" type="passive"/>
+        <pin num="8" name="PE1" type="passive"/>
+        <pin num="9" name="PE0" type="passive"/>
+        <pin num="10" name="PD7" type="passive"/>
+        <pin num="11" name="VDD_1" type="passive"/>
+        <pin num="12" name="GND_1" type="passive"/>
+        <pin num="13" name="PC7" type="passive"/>
+        <pin num="14" name="PC6" type="passive"/>
+        <pin num="15" name="PC5" type="passive"/>
+        <pin num="16" name="PC4" type="passive"/>
+        <pin num="17" name="PA0/U0RX" type="passive"/>
+        <pin num="18" name="PA1/U0TX" type="passive"/>
+        <pin num="19" name="PA2/SSI0C1K" type="passive"/>
+        <pin num="20" name="PA3/SSI0FSS" type="passive"/>
+        <pin num="21" name="PA4/SSI0RX" type="passive"/>
+        <pin num="22" name="PA5/SSI0TX" type="passive"/>
+        <pin num="23" name="PA6" type="passive"/>
+        <pin num="24" name="PA7" type="passive"/>
+        <pin num="25" name="VDDC_1" type="passive"/>
+        <pin num="26" name="VDD_2" type="passive"/>
+        <pin num="27" name="GND_2" type="passive"/>
+        <pin num="28" name="PF0" type="passive"/>
+        <pin num="29" name="PF1" type="passive"/>
+        <pin num="30" name="PF2" type="passive"/>
+        <pin num="31" name="PF3" type="passive"/>
+        <pin num="32" name="~{WAKE}" type="passive"/>
+        <pin num="33" name="~{HIB}" type="passive"/>
+        <pin num="34" name="XOSC0" type="passive"/>
+        <pin num="35" name="GNDX" type="passive"/>
+        <pin num="36" name="XOSC1" type="passive"/>
+        <pin num="37" name="VBAT" type="passive"/>
+        <pin num="38" name="~{RST}" type="passive"/>
+        <pin num="39" name="GND_3" type="passive"/>
+        <pin num="40" name="OSC0" type="passive"/>
+        <pin num="41" name="OSC1" type="passive"/>
+        <pin num="42" name="VDD_3" type="passive"/>
+        <pin num="43" name="PD4" type="passive"/>
+        <pin num="44" name="PD5" type="passive"/>
+        <pin num="45" name="PB0/USB0ID" type="passive"/>
+        <pin num="46" name="PB1/USB0VBUS" type="passive"/>
+        <pin num="47" name="PB2/I2C0SCL" type="passive"/>
+        <pin num="48" name="PB3/I2C0SDA" type="passive"/>
+        <pin num="49" name="PC3/TDO/SWO" type="passive"/>
+        <pin num="50" name="PC2/TDI" type="passive"/>
+        <pin num="51" name="PC1/TMS/SWDIO" type="passive"/>
+        <pin num="52" name="PC0/TCK/SWCLK" type="passive"/>
+        <pin num="53" name="PD6" type="passive"/>
+        <pin num="54" name="VDD_4" type="passive"/>
+        <pin num="55" name="GND_4" type="passive"/>
+        <pin num="56" name="VDDC_2" type="passive"/>
+        <pin num="57" name="PB5" type="passive"/>
+        <pin num="58" name="PB4" type="passive"/>
+        <pin num="59" name="PE4" type="passive"/>
+        <pin num="60" name="PE5" type="passive"/>
+        <pin num="61" name="PD0" type="passive"/>
+        <pin num="62" name="PD1" type="passive"/>
+        <pin num="63" name="PD2" type="passive"/>
+        <pin num="64" name="PD3" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="dk_Rectangular-Connectors-Headers-Male-Pins" part="302-S101">
+      <description>CONN HEADER VERT 10POS 2.54MM</description>
+      <docs>http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">302-S101</field>
+        <field name="Footprint">digikey-footprints:PinHeader_2x5_P2.54mm_Drill1.2mm</field>
+        <field name="Datasheet">http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf</field>
+        <field name="Digi-Key_PN">ED1543-ND</field>
+        <field name="MPN">302-S101</field>
+        <field name="Category">Connectors, Interconnects</field>
+        <field name="Family">Rectangular Connectors - Headers, Male Pins</field>
+        <field name="DK_Datasheet_Link">http://www.on-shore.com/wp-content/uploads/2018/04/302-SXX1.pdf</field>
+        <field name="DK_Detail_Page">/product-detail/en/on-shore-technology-inc/302-S101/ED1543-ND/2178422</field>
+        <field name="Description">CONN HEADER VERT 10POS 2.54MM</field>
+        <field name="Manufacturer">On Shore Technology Inc.</field>
+        <field name="Status">Active</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="passive"/>
+        <pin num="6" name="" type="passive"/>
+        <pin num="7" name="" type="passive"/>
+        <pin num="8" name="" type="passive"/>
+        <pin num="9" name="" type="passive"/>
+        <pin num="10" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="ti_EKTM4C123GXL" part="EK-TM4C123GXL">
+      <docs>https://www.ti.com/lit/ds/symlink/tm4c123gh6pm.pdf?ts=1693244962384&amp;ref_url=https%253A%252F%252Fwww.google.com%252F</docs>
+      <fields>
+        <field name="Reference">U2</field>
+        <field name="Value">EK-TM4C123GXL</field>
+        <field name="Footprint">ECE445L:ti_EKTM4C123GXL</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tm4c123gh6pm.pdf?ts=1693244962384&amp;ref_url=https%253A%252F%252Fwww.google.com%252F</field>
+        <field name="Distributor">Mouser</field>
+        <field name="Manufacturer">Texas Instruments</field>
+        <field name="P/N">EK-TM4C123GXL</field>
+        <field name="Cost">22.60</field>
+      </fields>
+      <pins>
+        <pin num="J1_1" name="+3.3V" type="power_in"/>
+        <pin num="J1_2" name="PB5" type="bidirectional"/>
+        <pin num="J1_3" name="PB0" type="bidirectional"/>
+        <pin num="J1_4" name="PB1" type="bidirectional"/>
+        <pin num="J1_5" name="PE4" type="bidirectional"/>
+        <pin num="J1_6" name="PE5" type="bidirectional"/>
+        <pin num="J1_7" name="PB4" type="bidirectional"/>
+        <pin num="J1_8" name="PA5" type="bidirectional"/>
+        <pin num="J1_9" name="PA6" type="bidirectional"/>
+        <pin num="J1_10" name="PA7" type="bidirectional"/>
+        <pin num="J2_1" name="GND" type="power_in"/>
+        <pin num="J2_2" name="PB2" type="bidirectional"/>
+        <pin num="J2_3" name="PE0" type="bidirectional"/>
+        <pin num="J2_4" name="PF0" type="bidirectional"/>
+        <pin num="J2_5" name="~{TARGETRST}" type="input"/>
+        <pin num="J2_6" name="PB7" type="bidirectional"/>
+        <pin num="J2_7" name="PB6" type="bidirectional"/>
+        <pin num="J2_8" name="PA4" type="bidirectional"/>
+        <pin num="J2_9" name="PA3" type="bidirectional"/>
+        <pin num="J2_10" name="PA2" type="bidirectional"/>
+        <pin num="J3_1" name="+VBUS" type="power_in"/>
+        <pin num="J3_2" name="GND" type="power_in"/>
+        <pin num="J3_3" name="PD0" type="bidirectional"/>
+        <pin num="J3_4" name="PD1" type="bidirectional"/>
+        <pin num="J3_5" name="PD2" type="bidirectional"/>
+        <pin num="J3_6" name="PD3" type="bidirectional"/>
+        <pin num="J3_7" name="PE1" type="bidirectional"/>
+        <pin num="J3_8" name="PE2" type="bidirectional"/>
+        <pin num="J3_9" name="PE3" type="bidirectional"/>
+        <pin num="J3_10" name="PF1" type="bidirectional"/>
+        <pin num="J4_1" name="PF2" type="bidirectional"/>
+        <pin num="J4_2" name="PF3" type="bidirectional"/>
+        <pin num="J4_3" name="PB3" type="bidirectional"/>
+        <pin num="J4_4" name="PC4" type="bidirectional"/>
+        <pin num="J4_5" name="PC5" type="bidirectional"/>
+        <pin num="J4_6" name="PC6" type="bidirectional"/>
+        <pin num="J4_7" name="PC7" type="bidirectional"/>
+        <pin num="J4_8" name="PD6" type="bidirectional"/>
+        <pin num="J4_9" name="PD7" type="bidirectional"/>
+        <pin num="J4_10" name="PF4" type="bidirectional"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>C:\Program Files\KiCad\7.0\share\kicad\symbols\/Device.kicad_sym</uri>
+    </library>
+    <library logical="Switch">
+      <uri>C:\Program Files\KiCad\7.0\share\kicad\symbols\/Switch.kicad_sym</uri>
+    </library>
+    <library logical="ti_EKTM4C123GXL">
+      <uri>C:\Users\jmaho\OneDrive\Desktop\EE445L Labs\Lab7\ece-445l-lab-7-8-11-sp24-cmr-cc-jjm-pm\hw\adsb_receiver/symbols/ti_EKTM4C123GXL.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="IC1" pin="3" pinfunction="OUTPUT" pintype="power_out"/>
+      <node ref="J6" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="TP4" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U1" pin="8" pinfunction="VDD" pintype="power_in"/>
+      <node ref="U3" pin="10" pinfunction="LITE" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="VCC" pintype="power_in"/>
+      <node ref="U4" pin="11" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="VDDA" pintype="passive"/>
+      <node ref="U4" pin="26" pinfunction="VDD_2" pintype="passive"/>
+      <node ref="U4" pin="37" pinfunction="VBAT" pintype="passive"/>
+      <node ref="U4" pin="42" pinfunction="VDD_3" pintype="passive"/>
+      <node ref="U4" pin="54" pinfunction="VDD_4" pintype="passive"/>
+    </net>
+    <net code="2" name="/+5V0_SW">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="IC1" pin="1" pinfunction="INPUT" pintype="power_in"/>
+      <node ref="SW5" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="TP2" pin="2" pinfunction="B" pintype="passive"/>
+    </net>
+    <net code="3" name="/+5V_BAT">
+      <node ref="J1" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="SW5" pin="1" pinfunction="A" pintype="passive"/>
+    </net>
+    <net code="4" name="/DEBUD_LED2">
+      <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U2" pin="J4_1" pinfunction="PF2" pintype="bidirectional"/>
+      <node ref="U4" pin="30" pinfunction="PF2" pintype="passive"/>
+    </net>
+    <net code="5" name="/DEBUG_LED1">
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U2" pin="J3_10" pinfunction="PF1" pintype="bidirectional"/>
+      <node ref="U4" pin="29" pinfunction="PF1" pintype="passive"/>
+    </net>
+    <net code="6" name="/DEBUG_LED3">
+      <node ref="D4" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U2" pin="J4_2" pinfunction="PF3" pintype="bidirectional"/>
+      <node ref="U4" pin="31" pinfunction="PF3" pintype="passive"/>
+    </net>
+    <net code="7" name="/GND_BAT">
+      <node ref="J1" pin="5" pinfunction="C" pintype="passive"/>
+      <node ref="SW5" pin="4" pinfunction="A" pintype="passive"/>
+    </net>
+    <net code="8" name="/LDO">
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="U4" pin="25" pinfunction="VDDC_1" pintype="passive"/>
+      <node ref="U4" pin="56" pinfunction="VDDC_2" pintype="passive"/>
+    </net>
+    <net code="9" name="/OSC1">
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="U4" pin="41" pinfunction="OSC1" pintype="passive"/>
+      <node ref="Y2" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="10" name="/OSC2">
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="U4" pin="40" pinfunction="OSC0" pintype="passive"/>
+      <node ref="Y2" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="11" name="/RF_IN">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="1" pintype="unspecified"/>
+      <node ref="TP1" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="TP1" pin="2" pinfunction="B" pintype="passive"/>
+    </net>
+    <net code="12" name="/RF_RXN">
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="L2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="RXN" pintype="input"/>
+    </net>
+    <net code="13" name="/RF_RXP">
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="L1" pin="2" pintype="passive"/>
+      <node ref="L2" pin="2" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="RXP" pintype="input"/>
+    </net>
+    <net code="14" name="/Reset">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="SW6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP5" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="TP5" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="U2" pin="J2_5" pinfunction="~{TARGETRST}" pintype="input"/>
+      <node ref="U4" pin="38" pinfunction="~{RST}" pintype="passive"/>
+    </net>
+    <net code="15" name="/SW_DOWN">
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U4" pin="13" pinfunction="PC7" pintype="passive"/>
+    </net>
+    <net code="16" name="/SW_LEFT">
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="SW3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U2" pin="J4_6" pinfunction="PC6" pintype="bidirectional"/>
+      <node ref="U4" pin="14" pinfunction="PC6" pintype="passive"/>
+    </net>
+    <net code="17" name="/SW_RIGHT">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U2" pin="J4_5" pinfunction="PC5" pintype="bidirectional"/>
+      <node ref="U4" pin="15" pinfunction="PC5" pintype="passive"/>
+    </net>
+    <net code="18" name="/SW_UP">
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="SW4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U2" pin="J4_4" pinfunction="PC4" pintype="bidirectional"/>
+      <node ref="U4" pin="16" pinfunction="PC4" pintype="passive"/>
+    </net>
+    <net code="19" name="/TCK">
+      <node ref="J5" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="U4" pin="52" pinfunction="PC0/TCK/SWCLK" pintype="passive"/>
+    </net>
+    <net code="20" name="/TDI">
+      <node ref="J5" pin="4" pinfunction="C" pintype="passive"/>
+      <node ref="U4" pin="50" pinfunction="PC2/TDI" pintype="passive"/>
+    </net>
+    <net code="21" name="/TDO">
+      <node ref="J5" pin="5" pinfunction="C" pintype="passive"/>
+      <node ref="U4" pin="49" pinfunction="PC3/TDO/SWO" pintype="passive"/>
+    </net>
+    <net code="22" name="/TMS">
+      <node ref="J5" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="U4" pin="51" pinfunction="PC1/TMS/SWDIO" pintype="passive"/>
+    </net>
+    <net code="23" name="GND">
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="H1" pin="1" pinfunction="Hole" pintype="power_in"/>
+      <node ref="H2" pin="1" pinfunction="Hole" pintype="power_in"/>
+      <node ref="H3" pin="1" pinfunction="Hole" pintype="power_in"/>
+      <node ref="H4" pin="1" pinfunction="Hole" pintype="power_in"/>
+      <node ref="IC1" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J3" pin="10" pintype="passive"/>
+      <node ref="J4" pin="10" pintype="passive"/>
+      <node ref="J4" pin="2" pintype="passive"/>
+      <node ref="J4" pin="4" pintype="passive"/>
+      <node ref="J4" pin="6" pintype="passive"/>
+      <node ref="J4" pin="8" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="SW3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="SW4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="SW5" pin="5" pinfunction="B" pintype="passive"/>
+      <node ref="SW6" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="A" pintype="passive"/>
+      <node ref="TP3" pin="2" pinfunction="B" pintype="passive"/>
+      <node ref="U1" pin="18" pinfunction="GND" pintype="power_in"/>
+      <node ref="U1" pin="21" pinfunction="EPAD" pintype="unspecified"/>
+      <node ref="U3" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="12" pinfunction="GND_1" pintype="passive"/>
+      <node ref="U4" pin="27" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="GNDA" pintype="passive"/>
+      <node ref="U4" pin="34" pinfunction="XOSC0" pintype="passive"/>
+      <node ref="U4" pin="35" pinfunction="GNDX" pintype="passive"/>
+      <node ref="U4" pin="39" pinfunction="GND_3" pintype="passive"/>
+      <node ref="U4" pin="55" pinfunction="GND_4" pintype="passive"/>
+    </net>
+    <net code="24" name="GND1">
+      <node ref="SW5" pin="6" pinfunction="C" pintype="passive"/>
+      <node ref="U2" pin="J2_1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U2" pin="J3_2" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="25" name="HC12_RX">
+      <node ref="J6" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="U2" pin="J4_9" pinfunction="PD7" pintype="bidirectional"/>
+      <node ref="U4" pin="10" pinfunction="PD7" pintype="passive"/>
+    </net>
+    <net code="26" name="HC12_SET">
+      <node ref="J6" pin="5" pinfunction="C" pintype="passive"/>
+      <node ref="U2" pin="J2_2" pinfunction="PB2" pintype="bidirectional"/>
+      <node ref="U4" pin="47" pinfunction="PB2/I2C0SCL" pintype="passive"/>
+    </net>
+    <net code="27" name="HC12_TX">
+      <node ref="J6" pin="4" pinfunction="C" pintype="passive"/>
+      <node ref="U2" pin="J4_8" pinfunction="PD6" pintype="bidirectional"/>
+      <node ref="U4" pin="53" pinfunction="PD6" pintype="passive"/>
+    </net>
+    <net code="28" name="Net-(C1-Pad1)">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="L1" pin="1" pintype="passive"/>
+    </net>
+    <net code="29" name="Net-(D1-K)">
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="Net-(D2-A)">
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="31" name="Net-(D3-A)">
+      <node ref="D3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+    </net>
+    <net code="32" name="Net-(D4-A)">
+      <node ref="D4" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="33" name="Net-(U1-XIN)">
+      <node ref="U1" pin="17" pinfunction="XIN" pintype="input"/>
+      <node ref="Y1" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="34" name="Net-(U1-XOUT)">
+      <node ref="U1" pin="16" pinfunction="XOUT" pintype="output"/>
+      <node ref="Y1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="35" name="Net-(U4-~{WAKE})">
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U4" pin="32" pinfunction="~{WAKE}" pintype="passive"/>
+    </net>
+    <net code="36" name="RF_GPIO0">
+      <node ref="J3" pin="8" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="GPIO0" pintype="bidirectional"/>
+      <node ref="U2" pin="J2_3" pinfunction="PE0" pintype="bidirectional"/>
+      <node ref="U4" pin="9" pinfunction="PE0" pintype="passive"/>
+    </net>
+    <net code="37" name="RF_GPIO1">
+      <node ref="J3" pin="6" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GPIO1" pintype="bidirectional"/>
+      <node ref="U2" pin="J3_7" pinfunction="PE1" pintype="bidirectional"/>
+      <node ref="U4" pin="8" pinfunction="PE1" pintype="passive"/>
+    </net>
+    <net code="38" name="RF_GPIO2">
+      <node ref="J3" pin="7" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="GPIO2" pintype="bidirectional"/>
+      <node ref="U2" pin="J3_8" pinfunction="PE2" pintype="bidirectional"/>
+      <node ref="U4" pin="7" pinfunction="PE2" pintype="passive"/>
+    </net>
+    <net code="39" name="RF_GPIO3">
+      <node ref="J3" pin="9" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="GPIO3" pintype="bidirectional"/>
+      <node ref="U2" pin="J3_9" pinfunction="PE3" pintype="bidirectional"/>
+      <node ref="U4" pin="6" pinfunction="PE3" pintype="passive"/>
+    </net>
+    <net code="40" name="RF_MISO">
+      <node ref="J3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="SDO" pintype="output"/>
+      <node ref="U2" pin="J3_5" pinfunction="PD2" pintype="bidirectional"/>
+      <node ref="U4" pin="63" pinfunction="PD2" pintype="passive"/>
+    </net>
+    <net code="41" name="RF_MOSI">
+      <node ref="J3" pin="3" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="SDI" pintype="input"/>
+      <node ref="U2" pin="J3_6" pinfunction="PD3" pintype="bidirectional"/>
+      <node ref="U4" pin="64" pinfunction="PD3" pintype="passive"/>
+    </net>
+    <net code="42" name="RF_SCLK">
+      <node ref="J3" pin="2" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="SCLK" pintype="input"/>
+      <node ref="U2" pin="J3_3" pinfunction="PD0" pintype="bidirectional"/>
+      <node ref="U4" pin="61" pinfunction="PD0" pintype="passive"/>
+    </net>
+    <net code="43" name="RF_SDN">
+      <node ref="U1" pin="1" pinfunction="SDN" pintype="input"/>
+      <node ref="U2" pin="J1_5" pinfunction="PE4" pintype="bidirectional"/>
+      <node ref="U4" pin="59" pinfunction="PE4" pintype="passive"/>
+    </net>
+    <net code="44" name="RF_nIRQ">
+      <node ref="J3" pin="4" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="NIRQ" pintype="output"/>
+      <node ref="U2" pin="J1_6" pinfunction="PE5" pintype="bidirectional"/>
+      <node ref="U4" pin="60" pinfunction="PE5" pintype="passive"/>
+    </net>
+    <net code="45" name="RF_nSEL">
+      <node ref="J3" pin="5" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="NSEL" pintype="input"/>
+      <node ref="U2" pin="J4_3" pinfunction="PB3" pintype="bidirectional"/>
+      <node ref="U4" pin="48" pinfunction="PB3/I2C0SDA" pintype="passive"/>
+    </net>
+    <net code="46" name="SD_CS">
+      <node ref="U2" pin="J1_3" pinfunction="PB0" pintype="bidirectional"/>
+      <node ref="U3" pin="5" pinfunction="CARD_CS" pintype="input"/>
+      <node ref="U4" pin="45" pinfunction="PB0/USB0ID" pintype="passive"/>
+    </net>
+    <net code="47" name="TFT_CS">
+      <node ref="J4" pin="5" pintype="passive"/>
+      <node ref="U2" pin="J2_9" pinfunction="PA3" pintype="bidirectional"/>
+      <node ref="U3" pin="6" pinfunction="TFT_CS" pintype="input"/>
+      <node ref="U4" pin="20" pinfunction="PA3/SSI0FSS" pintype="passive"/>
+    </net>
+    <net code="48" name="TFT_D{slash}C">
+      <node ref="J4" pin="7" pintype="passive"/>
+      <node ref="U2" pin="J1_9" pinfunction="PA6" pintype="bidirectional"/>
+      <node ref="U3" pin="4" pinfunction="D/C" pintype="input"/>
+      <node ref="U4" pin="23" pinfunction="PA6" pintype="passive"/>
+    </net>
+    <net code="49" name="TFT_MISO">
+      <node ref="U2" pin="J2_8" pinfunction="PA4" pintype="bidirectional"/>
+      <node ref="U3" pin="9" pinfunction="MISO" pintype="output"/>
+      <node ref="U4" pin="21" pinfunction="PA4/SSI0RX" pintype="passive"/>
+    </net>
+    <net code="50" name="TFT_MOSI">
+      <node ref="J4" pin="3" pintype="passive"/>
+      <node ref="U2" pin="J1_8" pinfunction="PA5" pintype="bidirectional"/>
+      <node ref="U3" pin="7" pinfunction="MOSI" pintype="input"/>
+      <node ref="U4" pin="22" pinfunction="PA5/SSI0TX" pintype="passive"/>
+    </net>
+    <net code="51" name="TFT_RST">
+      <node ref="J4" pin="9" pintype="passive"/>
+      <node ref="U2" pin="J1_10" pinfunction="PA7" pintype="bidirectional"/>
+      <node ref="U3" pin="3" pinfunction="RESET" pintype="input"/>
+      <node ref="U4" pin="24" pinfunction="PA7" pintype="passive"/>
+    </net>
+    <net code="52" name="TFT_SCK">
+      <node ref="J4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="J2_10" pinfunction="PA2" pintype="bidirectional"/>
+      <node ref="U3" pin="8" pinfunction="SCK" pintype="input"/>
+      <node ref="U4" pin="19" pinfunction="PA2/SSI0C1K" pintype="passive"/>
+    </net>
+    <net code="53" name="VBUS">
+      <node ref="SW5" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="U2" pin="J3_1" pinfunction="+VBUS" pintype="power_in"/>
+    </net>
+    <net code="54" name="unconnected-(J1-B-Pad2)">
+      <node ref="J1" pin="2" pinfunction="B" pintype="passive+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(J1-C-Pad3)">
+      <node ref="J1" pin="3" pinfunction="C" pintype="passive+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(J1-C-Pad4)">
+      <node ref="J1" pin="4" pinfunction="C" pintype="passive+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U1-NC-Pad4)">
+      <node ref="U1" pin="4" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U1-NC-Pad5)">
+      <node ref="U1" pin="5" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U1-NC-Pad7)">
+      <node ref="U1" pin="7" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U2-+3.3V-PadJ1_1)">
+      <node ref="U2" pin="J1_1" pinfunction="+3.3V" pintype="power_in+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U2-PB1-PadJ1_4)">
+      <node ref="U2" pin="J1_4" pinfunction="PB1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U2-PB4-PadJ1_7)">
+      <node ref="U2" pin="J1_7" pinfunction="PB4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U2-PB5-PadJ1_2)">
+      <node ref="U2" pin="J1_2" pinfunction="PB5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U2-PB6-PadJ2_7)">
+      <node ref="U2" pin="J2_7" pinfunction="PB6" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U2-PB7-PadJ2_6)">
+      <node ref="U2" pin="J2_6" pinfunction="PB7" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U2-PC7-PadJ4_7)">
+      <node ref="U2" pin="J4_7" pinfunction="PC7" pintype="bidirectional"/>
+    </net>
+    <net code="67" name="unconnected-(U2-PD1-PadJ3_4)">
+      <node ref="U2" pin="J3_4" pinfunction="PD1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U2-PF0-PadJ2_4)">
+      <node ref="U2" pin="J2_4" pinfunction="PF0" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U2-PF4-PadJ4_10)">
+      <node ref="U2" pin="J4_10" pinfunction="PF4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U4-PA0{slash}U0RX-Pad17)">
+      <node ref="U4" pin="17" pinfunction="PA0/U0RX" pintype="passive+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U4-PA1{slash}U0TX-Pad18)">
+      <node ref="U4" pin="18" pinfunction="PA1/U0TX" pintype="passive+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U4-PB1{slash}USB0VBUS-Pad46)">
+      <node ref="U4" pin="46" pinfunction="PB1/USB0VBUS" pintype="passive+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U4-PB4-Pad58)">
+      <node ref="U4" pin="58" pinfunction="PB4" pintype="passive+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U4-PB5-Pad57)">
+      <node ref="U4" pin="57" pinfunction="PB5" pintype="passive+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U4-PB6-Pad1)">
+      <node ref="U4" pin="1" pinfunction="PB6" pintype="passive+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U4-PB7-Pad4)">
+      <node ref="U4" pin="4" pinfunction="PB7" pintype="passive+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U4-PD1-Pad62)">
+      <node ref="U4" pin="62" pinfunction="PD1" pintype="passive+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U4-PD4-Pad43)">
+      <node ref="U4" pin="43" pinfunction="PD4" pintype="passive+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U4-PD5-Pad44)">
+      <node ref="U4" pin="44" pinfunction="PD5" pintype="passive+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U4-PF0-Pad28)">
+      <node ref="U4" pin="28" pinfunction="PF0" pintype="passive+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U4-PF4-Pad5)">
+      <node ref="U4" pin="5" pinfunction="PF4" pintype="passive+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U4-XOSC1-Pad36)">
+      <node ref="U4" pin="36" pinfunction="XOSC1" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U4-~{HIB}-Pad33)">
+      <node ref="U4" pin="33" pinfunction="~{HIB}" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

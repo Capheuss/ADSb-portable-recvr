@@ -1,0 +1,49 @@
+#,Reference,Qty,Component,Footprint,Cost,Source,Current Usage (mA),Datasheet
+1,C1,1,56pF,ECE445L:C_Axial_200mil,$0.10 , Checkout ,0,
+2,C2,1,100 pF,ECE445L:C_Axial_200mil,$0.10 , Checkout ,0,
+3,C3,1,1.0pF,ECE445L:C_Axial_200mil,$0.18 , Checkout ,0,
+4,C4,1,100 nF,ECE445L:C_Axial_200mil,$0.50 , Checkout ,0,
+5,C5,1,3.0pF,ECE445L:C_Axial_200mil,$0.17 , Checkout ,0,
+6,C6,1,1 uF,ECE445L:C_Axial_200mil,$0.17 , Checkout ,0,
+7,"C7, C8",2,4.7uF,ECE445L:CP_Radial_Tantal200mil,$0.27 , Checkout ,0,
+8,"C9, C16",2,0.01uF,ECE445L:C_Axial_200mil,$1.07 , Checkout ,0,
+9,"C10, C13, C14, C15",4,0.1uF,ECE445L:C_Axial_200mil,$0.31 , Checkout ,0,
+10,"C11, C19",2,1uF,ECE445L:C_Axial_200mil,$0.17 , Checkout ,0,
+11,C12,1,2.2uF,ECE445L:CP_Radial_Tantal200mil,$0.79 , Checkout ,0,
+12,"C17, C18",2,10pF C0G,ECE445L:C_Axial_200mil,$0.10 , Checkout ,0,
+13,D1,1,Power Indicator,ECE445L:LED_D5.0mm,$0.51 , Checkout ,3.3,
+14,D2,1,LED1,ECE445L:LED_D5.0mm,$0.51 , Checkout ,3.3,
+15,D3,1,LED2,ECE445L:LED_D5.0mm,$0.51 , Checkout ,3.3,
+16,D4,1,LED3,ECE445L:LED_D5.0mm,$0.51 , Checkout ,3.3,
+17,"H1, H2, H3, H4",4,~,ECE445L:MountingHole_4_40, $-   , On PCB ,0,
+18,IC1,1,LM2937ET-3.3_NOPB,ECE445L:TO254P470X1028X1955-3P,$1.96 , Checkout ,10,
+19,J1,1,USB,ECE445L:PinHeader_1x05_P2.54mm_Vertical, $-   , On PCB ,0,
+20,J2,1,RF_IN,CONN_RF2-04A-T-00-50-G_ADM, $-   , On PCB ,0,
+21,J3,1,RF,digikey-footprints:PinHeader_2x5_P2.54mm_Drill1.2mm, $-   , On PCB ,0,
+22,J4,1,LCD,digikey-footprints:PinHeader_2x5_P2.54mm_Drill1.2mm, $-   , On PCB ,0,
+23,J5,1,JTAG,ECE445L:PinHeader_1x05_P2.54mm_Vertical, $-   , On PCB ,0,
+24,J6,1,HC-12,ECE445L:PinHeader_1x05_P2.54mm_Vertical,$9.49 , Amazon ,100,
+25,L1,1,22nH,digikey-footprints:0603,$0.21 , Checkout ,0,
+26,L2,1,18nH,digikey-footprints:0603,$0.68 , Checkout ,0,
+27,"R1, R2, R3, R4, R10",5,10k,ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,$0.10 , Checkout ,0,
+28,R5,1,1k,ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,$0.12 , Checkout ,0,
+29,"R6, R7, R8",3,1K,ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,$0.12 , Checkout ,0,
+30,R9,1,1M,ECE445L:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal,$0.10 , Checkout ,0,
+31,SW1,1,Refresh,ECE445L:SW_PUSH_6mm,$0.50 , Lab Kit ,0,
+32,SW2,1,Prev. Page,ECE445L:SW_PUSH_6mm,$0.50 , Lab Kit ,0,
+33,SW3,1,Next Page,ECE445L:SW_PUSH_6mm,$0.50 , Lab Kit ,0,
+34,SW4,1,Change Frequency,ECE445L:SW_PUSH_6mm,$0.50 , Lab Kit ,0,
+35,SW5,1,Power Switch,Lab7-8-11:DIP6_200X445P200_SW,$0.50 , Lab Kit ,0,
+36,SW6,1,Reset,ECE445L:SW_PUSH_6mm,$0.50 , Lab Kit ,0,
+37,TP1,1,RF_IN,ECE445L:Testpoint_1x02_P2.54mm, $-   , On PCB ,0,-
+38,TP2,1,+5V,ECE445L:Testpoint_1x02_P2.54mm, $-   , On PCB ,0,-
+39,TP3,1,GND,ECE445L:Testpoint_1x02_P2.54mm, $-   , On PCB ,0,-
+40,TP4,1,+3.3V,ECE445L:Testpoint_1x02_P2.54mm, $-   , On PCB ,0,-
+41,TP5,1,Reset,ECE445L:Testpoint_1x02_P2.54mm, $-   , On PCB ,0,-
+42,U1,1,SI4362-C2A-GMR,Lab7-8-11:QFN-20_EP_4.75x4.75_Pitch0.5mm,$4.46 , Digikey ,13,Saved
+43,U2,1,EK-TM4C123GXL,ECE445L:ti_EKTM4C123GXL,$16.99 , Lab Kit ,58.7,Saved
+44,U3,1,Adafruit ST7735R,ECE445L:adafruit_st7735r2,$19.95 , Lab Kit ,0.7,Saved
+45,U4,1,TM4C123GH6PMIR,ECE445L:QFP50P1200X1200X160-64N,$12.50 , Digikey ,58.7,Saved
+46,Y1,1,30MHz,Lab7-8-11:XTAL_ECS-300-20-46X,$0.57 , Digikey ,45,Saved
+47,Y2,1,16.000MHZ,ECE445L:ABM3,$0.55 , Digikey ,25,Saved
+,,,,,$76.77 ,$18.08 ,324.3 mA,

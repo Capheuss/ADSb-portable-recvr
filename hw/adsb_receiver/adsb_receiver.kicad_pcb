@@ -10,10 +10,10 @@
     (date "2024-02-20")
     (rev "v1.0.0")
     (company "The University of Texas at Austin")
-    (comment 1 "")
-    (comment 2 "")
-    (comment 3 "")
-    (comment 4 "")
+    (comment 1 "Chieh-An Chen")
+    (comment 2 "Christopher Rodolph")
+    (comment 3 "Jimmy Mahone")
+    (comment 4 "Pierce Mannikarote")
   )
 
   (layers
@@ -5598,7 +5598,6 @@
         (xy 101.73 27.87)
         (xy 101.75 36.84)
         (xy 92.72 36.87)
-        (xy 92.67 27.87)
       )
     )
     (filled_polygon

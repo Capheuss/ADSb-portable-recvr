@@ -5,10 +5,14 @@
   (paper "A4")
 
   (title_block
-    (title "ECE 445L Lab6 Project")
+    (title "ECE 445L Final Project- UAT ADS-B Receiver/RF Sniffer")
     (date "2024-02-27")
     (rev "v1.0.1")
     (company "The University of Texas at Austin")
+    (comment 1 "Chieh-An Chen")
+    (comment 2 "Christopher Rodolph")
+    (comment 3 "Jimmy Mahon")
+    (comment 4 "Pierce Mannikarote")
   )
 
   (lib_symbols
@@ -3352,7 +3356,7 @@
     (uuid f93be947-b91f-44cc-b3c3-5fc9a6749cd7)
   )
 
-  (text "Jimmy Mahon\njm\n\nPierce Mannikarote\n" (at 30.48 21.59 0)
+  (text "Jimmy Mahon\n\nPierce Mannikarote\n" (at 30.48 21.59 0)
     (effects (font (size 1 1) (thickness 0.6) bold) (justify left bottom))
     (uuid 32d3fd12-0094-4f78-ad17-367182f61976)
   )

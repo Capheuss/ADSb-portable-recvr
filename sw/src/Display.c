@@ -18,6 +18,7 @@ void ClearScreen(void);
 //Call again with a new index to cycle through pages
 
 /*
+	//this needs to be a global struct or somehow accessible in the reciever handler
 	Struct FlightInformation
 		int num
 		String destination
@@ -29,32 +30,32 @@ void ClearScreen(void);
 		int latitude
 		int altitude
 */
-void FlightPage(int index, FlightInformation flight){
+void FlightPage(int index, FlightInformation[] flights){
 	ST7735_SetCursor(0,0);
 	ST7735_OutString("Flight #");
-	ST7735_OutUDec(flight.num);
+	ST7735_OutUDec(flights[index].num);
 	ST7735_SetCursor(0,1);
 	ST7735_OutString("To: ");
-	ST7735_OutString(flight.destination);
+	ST7735_OutString(flights[index].destination);
 	ST7735_SetCursor(0,2);
 	ST7735_OutString("Ground Speed: ");
-	ST7735_OutUDec(flight.gSpeed);
+	ST7735_OutUDec(flights[index].gSpeed);
 	ST7735_OutString("MPH");
 	ST7735_SetCursor(0,3);
 	ST7735_OutString("Vertical Speed: ");
-	ST7735_OutUDec(flight.vSpeed);
+	ST7735_OutUDec(flights[index].vSpeed);
 	ST7735_OutString("MPH");
 	ST7735_SetCursor(0,4);
 	ST7735_OutString("Longitude: ");
-	ST7735_uBinOut6(flight.longitude);
+	ST7735_uBinOut6(flights[index].longitude);
 	ST7735_OutString("°");
 	ST7735_SetCursor(0,5);
 	ST7735_OutString("Latitude: ");
-	ST7735_uBinOut6(flight.latitude);
+	ST7735_uBinOut6(flights[index].latitude);
 	ST7735_OutString("°");
 	ST7735_SetCursor(0,6);
 	ST7735_OutString("Altitude: ");
-	ST7735_uBinOut6(flight.altitude);
+	ST7735_uBinOut6(flights[index].altitude);
 	ST7735_OutString("Miles");
 	ST7735_SetCursor(0,15);
 	ST7735_OutString("Page: ");
@@ -65,13 +66,24 @@ void FlightPage(int index, FlightInformation flight){
 //displays one section of the loading circle
 //call multiple times to show a full spinning circle/loading animation
 //i can be from 1 to 100
+
+/*
+		//example call - waits until GetADSBData() returns true
+		while(GetADSBData()){
+			for (int i = 1; i<101; 1++){
+				LoadingPage(i);
+			}
+		}
+
+*/
 void LoadingPage(int i){
+	
     int centerX = SCREEN_WIDTH / 2;
     int centerY = SCREEN_HEIGHT / 2;
     double theta, x, y, oldTheta, oldX, oldY;
 
     theta = 2 * M_PI * i / 100;
-	if(i > 0){
+	if(i > 1){
 		oldTheta = 2 * M_PI * (i-1) / 100;
 	}
 	else{

@@ -1,65 +1,65 @@
-(kicad_symbol_lib (version 20211014) (generator kicad_symbol_editor)
+(kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)
   (symbol "RF2-04A-T-00-50-G" (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
-    (property "Reference" "J" (id 0) (at 8.89 6.35 0)
+    (property "Reference" "J" (at 8.89 6.35 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Value" "RF2-04A-T-00-50-G" (id 1) (at 0 0 0)
+    (property "Value" "RF2-04A-T-00-50-G" (at 8.89 3.81 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Footprint" "CONN_RF2-04A-T-00-50-G_ADM" (id 2) (at 0 0 0)
+    (property "Footprint" "CONN_RF2-04A-T-00-50-G_ADM" (at 1.27 3.81 0)
       (effects (font (size 1.27 1.27) italic) hide)
     )
-    (property "Datasheet" "RF2-04A-T-00-50-G" (id 3) (at 0 0 0)
+    (property "Datasheet" "RF2-04A-T-00-50-G" (at -3.81 6.35 0)
       (effects (font (size 1.27 1.27) italic) hide)
     )
-    (property "ki_keywords" "RF2-04A-T-00-50-G" (id 4) (at 0 0 0)
+    (property "ki_locked" "" (at 0 0 0)
+      (effects (font (size 1.27 1.27)))
+    )
+    (property "ki_keywords" "RF2-04A-T-00-50-G" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "ki_locked" "" (id 5) (at 0 0 0)
-      (effects (font (size 1.27 1.27)) hide)
-    )
-    (property "ki_fp_filters" "CONN_RF2-04A-T-00-50-G_ADM" (id 6) (at 0 0 0)
+    (property "ki_fp_filters" "CONN_RF2-04A-T-00-50-G_ADM" (at 0 0 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (symbol "RF2-04A-T-00-50-G_1_1"
       (polyline
         (pts
+          (xy 5.08 -2.54)
+          (xy 12.7 -2.54)
+        )
+        (stroke (width 0.127) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 5.08 2.54)
+          (xy 5.08 -2.54)
+        )
+        (stroke (width 0.127) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
           (xy 10.16 0)
           (xy 5.08 0)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
         (pts
           (xy 10.16 0)
-          (xy 8.89 0.846666)
+          (xy 8.89 -0.8467)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
         (pts
           (xy 10.16 0)
-          (xy 8.89 -0.846666)
+          (xy 8.89 0.8467)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 5.08 2.54)
-          (xy 5.08 -2.54)
-        )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 5.08 -2.54)
-          (xy 12.7 -2.54)
-        )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
@@ -67,7 +67,7 @@
           (xy 12.7 -2.54)
           (xy 12.7 2.54)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
@@ -75,53 +75,69 @@
           (xy 12.7 2.54)
           (xy 5.08 2.54)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (pin unspecified line (at 0 0 0) (length 5.08)
         (name "1" (effects (font (size 1.27 1.27))))
         (number "1" (effects (font (size 1.27 1.27))))
       )
+      (pin passive line (at 11.43 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27))))
+      )
+      (pin input line (at 11.43 -5.08 90) (length 2.54) hide
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27))))
+      )
+      (pin passive line (at 11.43 -5.08 90) (length 2.54) hide
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27))))
+      )
+      (pin passive line (at 11.43 -5.08 90) (length 2.54) hide
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27))))
+      )
     )
     (symbol "RF2-04A-T-00-50-G_1_2"
+      (polyline
+        (pts
+          (xy 5.08 -2.54)
+          (xy 12.7 -2.54)
+        )
+        (stroke (width 0.127) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 5.08 2.54)
+          (xy 5.08 -2.54)
+        )
+        (stroke (width 0.127) (type default))
+        (fill (type none))
+      )
       (polyline
         (pts
           (xy 7.62 0)
           (xy 5.08 0)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
         (pts
           (xy 7.62 0)
-          (xy 8.89 0.846666)
+          (xy 8.89 -0.8467)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
         (pts
           (xy 7.62 0)
-          (xy 8.89 -0.846666)
+          (xy 8.89 0.8467)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 5.08 2.54)
-          (xy 5.08 -2.54)
-        )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 5.08 -2.54)
-          (xy 12.7 -2.54)
-        )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
@@ -129,7 +145,7 @@
           (xy 12.7 -2.54)
           (xy 12.7 2.54)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (polyline
@@ -137,7 +153,7 @@
           (xy 12.7 2.54)
           (xy 5.08 2.54)
         )
-        (stroke (width 0.127) (type default) (color 0 0 0 0))
+        (stroke (width 0.127) (type default))
         (fill (type none))
       )
       (pin unspecified line (at 0 0 0) (length 5.08)
@@ -147,4 +163,3 @@
     )
   )
 )
-

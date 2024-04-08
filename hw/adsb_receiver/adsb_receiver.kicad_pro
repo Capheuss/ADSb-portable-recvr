@@ -55,24 +55,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        "clearance|74325000|44380000|3077e0ed-bb0a-4a7c-b5c5-2cb5916f6ff6|77ba2e98-5819-49fd-865b-d51af65efb23",
-        "clearance|74325000|44880000|77ba2e98-5819-49fd-865b-d51af65efb23|95adc4df-af1e-47a1-bff3-6e89f77a5aeb",
-        "clearance|74325000|45380000|95adc4df-af1e-47a1-bff3-6e89f77a5aeb|4e8ad1c7-999b-4feb-95aa-c6d9748183d9",
-        "clearance|74325000|45880000|4e8ad1c7-999b-4feb-95aa-c6d9748183d9|e9c50817-a37e-4006-8d83-af7e9e2d1749",
-        "clearance|75900000|47555000|f347d19a-93bb-4711-8f77-0546934ec21d|1bd6e52b-bff6-4431-9354-aaf187c10b2e",
-        "clearance|76000000|43555000|629b2bcc-5b68-4777-9223-9f25cf672fb3|0587597f-2225-4e44-8bc1-fb80172e2b1f",
-        "clearance|76400000|47555000|1bd6e52b-bff6-4431-9354-aaf187c10b2e|c25197bf-a9fa-4af2-968e-9ffcf739d016",
-        "clearance|76500000|43555000|f853f5e4-2853-441e-a08d-d53aef5fa2aa|629b2bcc-5b68-4777-9223-9f25cf672fb3",
-        "clearance|76900000|47555000|c25197bf-a9fa-4af2-968e-9ffcf739d016|a92b6a02-a44d-41c7-83ff-702917ae8c82",
-        "clearance|77000000|43555000|5af72a51-30b6-49b9-9fb3-6661ab76e30d|f853f5e4-2853-441e-a08d-d53aef5fa2aa",
-        "clearance|77400000|47555000|a92b6a02-a44d-41c7-83ff-702917ae8c82|c3939f4f-b90b-4960-8ad6-ee17f007562d",
-        "clearance|77500000|43555000|fc337d34-0c33-49ce-8711-647013e0970b|5af72a51-30b6-49b9-9fb3-6661ab76e30d",
-        "clearance|78325000|44480000|dca523f3-2a16-4706-81f6-83df0117dae6|1db1ad63-cf2e-4297-b5c9-4c1e5ce5c72c",
-        "clearance|78325000|44980000|3720fbf9-be4e-48c1-bf48-7d965232ddce|dca523f3-2a16-4706-81f6-83df0117dae6",
-        "clearance|78325000|45480000|be7e3543-03c4-4e7f-992a-578be64dd82c|3720fbf9-be4e-48c1-bf48-7d965232ddce",
-        "clearance|78325000|45980000|92aed8a4-c42a-45a0-8494-f54fc4187ce1|be7e3543-03c4-4e7f-992a-578be64dd82c"
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
@@ -456,7 +439,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "FinalProject-sp24-cc-cmr-jjm-pm.kicad_pro",
+    "filename": "adsb_receiver.kicad_pro",
     "version": 1
   },
   "net_settings": {

@@ -5,10 +5,14 @@
   (paper "A4")
 
   (title_block
-    (title "ECE 445L Lab6 Project")
+    (title "ECE 445L Final Project- UAT ADS-B Receiver/RF Sniffer")
     (date "2024-02-27")
     (rev "v1.0.1")
     (company "The University of Texas at Austin")
+    (comment 1 "Chieh-An Chen")
+    (comment 2 "Christopher Rodolph")
+    (comment 3 "Jimmy Mahon")
+    (comment 4 "Pierce Mannikarote")
   )
 
   (lib_symbols
@@ -157,13 +161,13 @@
       (property "Reference" "J" (at 8.89 6.35 0)
         (effects (font (size 1.524 1.524)))
       )
-      (property "Value" "RF2-04A-T-00-50-G" (at 0 0 0)
+      (property "Value" "RF2-04A-T-00-50-G" (at 8.89 3.81 0)
         (effects (font (size 1.524 1.524)))
       )
-      (property "Footprint" "CONN_RF2-04A-T-00-50-G_ADM" (at 0 0 0)
+      (property "Footprint" "CONN_RF2-04A-T-00-50-G_ADM" (at 1.27 3.81 0)
         (effects (font (size 1.27 1.27) italic) hide)
       )
-      (property "Datasheet" "RF2-04A-T-00-50-G" (at 0 0 0)
+      (property "Datasheet" "RF2-04A-T-00-50-G" (at -3.81 6.35 0)
         (effects (font (size 1.27 1.27) italic) hide)
       )
       (property "ki_locked" "" (at 0 0 0)
@@ -235,6 +239,22 @@
         (pin unspecified line (at 0 0 0) (length 5.08)
           (name "1" (effects (font (size 1.27 1.27))))
           (number "1" (effects (font (size 1.27 1.27))))
+        )
+        (pin passive line (at 11.43 -5.08 90) (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))
+        )
+        (pin input line (at 11.43 -5.08 90) (length 2.54) hide
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27))))
+        )
+        (pin passive line (at 11.43 -5.08 90) (length 2.54) hide
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27))))
+        )
+        (pin passive line (at 11.43 -5.08 90) (length 2.54) hide
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27))))
         )
       )
       (symbol "RF2-04A-T-00-50-G_1_2"
@@ -1784,11 +1804,11 @@
       )
     )
     (symbol "ti_EKTM4C123GXL:EK-TM4C123GXL" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
-      (property "Reference" "U2" (at 0 38.1 0)
-        (effects (font (size 1.27 1.27)))
+      (property "Reference" "U?" (at -12.7367 34.3099 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom))
       )
-      (property "Value" "EK-TM4C123GXL" (at 0 35.56 0)
-        (effects (font (size 1.27 1.27)))
+      (property "Value" "EK-TM4C123GXL" (at -12.7129 -38.1075 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom))
       )
       (property "Footprint" "ECE445L:ti_EKTM4C123GXL" (at 0 0 0)
         (effects (font (size 1.27 1.27)) (justify bottom) hide)
@@ -1856,7 +1876,7 @@
           (name "PA6" (effects (font (size 1.016 1.016))))
           (number "J1_9" (effects (font (size 1.016 1.016))))
         )
-        (pin power_in line (at 17.78 -30.48 180) (length 5.08)
+        (pin power_in line (at 17.78 -33.02 180) (length 5.08)
           (name "GND" (effects (font (size 1.016 1.016))))
           (number "J2_1" (effects (font (size 1.016 1.016))))
         )
@@ -2335,10 +2355,6 @@
   (wire (pts (xy 33.782 163.576) (xy 33.782 158.75))
     (stroke (width 0) (type default))
     (uuid 234bbb13-03eb-41e6-8e1c-ac1a5a77b507)
-  )
-  (wire (pts (xy 99.314 138.176) (xy 99.314 140.716))
-    (stroke (width 0) (type default))
-    (uuid 235a6fee-9eb6-4eee-9547-61df8a90d795)
   )
   (wire (pts (xy 167.132 174.244) (xy 169.4305 174.244))
     (stroke (width 0) (type default))
@@ -3340,7 +3356,7 @@
     (uuid f93be947-b91f-44cc-b3c3-5fc9a6749cd7)
   )
 
-  (text "Jimmy Mahon\njm\n\nPierce Mannikarote\n" (at 30.48 21.59 0)
+  (text "Jimmy Mahon\n\nPierce Mannikarote\n" (at 30.48 21.59 0)
     (effects (font (size 1 1) (thickness 0.6) bold) (justify left bottom))
     (uuid 32d3fd12-0094-4f78-ad17-367182f61976)
   )
@@ -3449,6 +3465,10 @@
   (label "DEBUG_LED3" (at 227.33 129.54 270) (fields_autoplaced)
     (effects (font (size 1.27 1.27) (thickness 0.254) bold) (justify right bottom))
     (uuid 8e4a16d7-9b8f-4244-ada9-d6d3b01c4271)
+  )
+  (label "SW_DOWN" (at 63.754 115.316 180) (fields_autoplaced)
+    (effects (font (size 1.27 1.27) bold) (justify right bottom))
+    (uuid 97211b2e-ab80-4c5b-a3a1-a6fd314295f5)
   )
   (label "SW_DOWN" (at 23.368 93.218 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27) bold) (justify left bottom))
@@ -4036,7 +4056,7 @@
     (pin "2" (uuid a903267c-910b-4287-9201-29edd64913d1))
     (pin "1" (uuid b0915a7e-6a45-4cf6-a635-dba7538aca06))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "L2") (unit 1)
         )
@@ -4061,7 +4081,7 @@
     )
     (pin "1" (uuid ecb746f0-1a66-4b8a-b2f7-322890e1f902))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR030") (unit 1)
         )
@@ -4087,7 +4107,7 @@
     (pin "1" (uuid 456d5062-3ae3-4378-8a12-1594dbc74a3b))
     (pin "2" (uuid 09e2e71d-d9f3-4c1e-abfc-98739af4a757))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C10") (unit 1)
         )
@@ -4112,7 +4132,7 @@
     )
     (pin "1" (uuid 66b9dddf-e352-42fb-b52b-bdd211cfdddf))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "H4") (unit 1)
         )
@@ -4137,7 +4157,7 @@
     )
     (pin "1" (uuid d1f18ee3-a7c5-47e0-8d55-ee333765c871))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR029") (unit 1)
         )
@@ -4163,7 +4183,7 @@
     (pin "1" (uuid e5491fa9-01e1-4068-974d-3cf89dd8e820))
     (pin "2" (uuid 181afed3-2619-47c7-a79b-a991e9092b1d))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C15") (unit 1)
         )
@@ -4189,7 +4209,7 @@
     (pin "1" (uuid 31112af7-42ec-4b22-8d98-466f80fc72c3))
     (pin "2" (uuid 9426affe-61e1-4594-b4bc-1580b27b4dcf))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R7") (unit 1)
         )
@@ -4215,7 +4235,7 @@
     (pin "1" (uuid 1580e5b0-8e6c-4a78-9db3-dbbd3f969d41))
     (pin "2" (uuid a3dcfd79-425d-485a-b576-58c3b876b42c))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "SW2") (unit 1)
         )
@@ -4240,7 +4260,7 @@
     )
     (pin "1" (uuid 9431077a-5ef0-4a92-8fcc-89fad222f6ba))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR011") (unit 1)
         )
@@ -4265,7 +4285,7 @@
     )
     (pin "1" (uuid e089e7b8-6bf7-426a-852a-f2cfcd5f1c57))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR09") (unit 1)
         )
@@ -4291,9 +4311,34 @@
     (pin "1" (uuid 4ef52df7-44b9-4098-a9ae-655bface18d8))
     (pin "2" (uuid 18161e9c-62d8-4850-a129-5a36782e4eab))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "D4") (unit 1)
+        )
+      )
+    )
+  )
+
+  (symbol (lib_id "power:GND") (at 21.844 163.83 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid 138ae8be-5bf2-4383-bcf2-9acc165fec60)
+    (property "Reference" "#PWR044" (at 21.844 170.18 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Value" "GND" (at 25.019 167.005 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Footprint" "" (at 21.844 163.83 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "" (at 21.844 163.83 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (pin "1" (uuid 42d471c9-edd1-4a29-9743-b0391fb4decc))
+    (instances
+      (project "adsb_receiver"
+        (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
+          (reference "#PWR044") (unit 1)
         )
       )
     )
@@ -4317,7 +4362,7 @@
     (pin "1" (uuid 004e04d7-8877-468f-9837-eb031101530b))
     (pin "2" (uuid 529f9bfb-6ef1-496b-8074-3de2f9c489bb))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R10") (unit 1)
         )
@@ -4342,7 +4387,7 @@
     )
     (pin "1" (uuid 20a1a02e-deda-4873-8ca9-08613527dca3))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR036") (unit 1)
         )
@@ -4368,7 +4413,7 @@
     (pin "1" (uuid 86857ddf-5d40-41a8-9730-088c97698c6e))
     (pin "2" (uuid 9898a2f5-831d-407e-9904-f93b847b20f6))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C6") (unit 1)
         )
@@ -4393,7 +4438,7 @@
     )
     (pin "1" (uuid 6656a478-0823-4603-96ee-e6bc83476028))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR033") (unit 1)
         )
@@ -4419,7 +4464,7 @@
     (pin "1" (uuid 4e22d4c7-8cca-4b99-acd1-011240b4875c))
     (pin "2" (uuid 72431077-6e81-4d62-a836-5b5b72e611db))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "SW3") (unit 1)
         )
@@ -4444,7 +4489,7 @@
     )
     (pin "1" (uuid c8228eb4-0514-4af2-8f8b-b1e5f203297c))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR08") (unit 1)
         )
@@ -4470,7 +4515,7 @@
     (pin "1" (uuid 17faf74f-23da-4bb4-830d-f908e7dce663))
     (pin "2" (uuid 8a0a896f-c9c7-461d-8357-fe7d3d78979c))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C11") (unit 1)
         )
@@ -4495,7 +4540,7 @@
     )
     (pin "1" (uuid 7375565f-b604-442e-9405-c5841fecdd3d))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR038") (unit 1)
         )
@@ -4520,7 +4565,7 @@
     )
     (pin "1" (uuid d6ea811c-6978-49e2-8bee-2253d6c476a4))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR040") (unit 1)
         )
@@ -4562,7 +4607,7 @@
     (pin "2" (uuid dc8b7047-77e9-431d-8f8b-b6e581bfcc46))
     (pin "3" (uuid dd648fb1-01dd-4021-900d-5aa395861d30))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "IC1") (unit 1)
         )
@@ -4591,7 +4636,7 @@
     (pin "4" (uuid 96d8a1da-f6a8-4e4c-95cf-777108c39542))
     (pin "5" (uuid 9afc5a35-9d29-469c-83b2-9a912016387e))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "J6") (unit 1)
         )
@@ -4617,7 +4662,7 @@
     (pin "1" (uuid 5add0913-05af-45fd-bb85-886dff8ebe15))
     (pin "2" (uuid 552774d3-05a7-4d63-819e-22567252103f))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "SW4") (unit 1)
         )
@@ -4643,7 +4688,7 @@
     (pin "1" (uuid 1b596307-2cc4-47f0-99f4-63c966fee7d6))
     (pin "2" (uuid e4253a2e-66ff-4592-948a-d0d5707c12ff))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "D1") (unit 1)
         )
@@ -4669,7 +4714,7 @@
     (pin "1" (uuid 911734b4-9304-44f6-b789-ca970229262f))
     (pin "2" (uuid 520b67ca-1be9-4fe5-8f7b-55d1138677f7))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C1") (unit 1)
         )
@@ -4695,7 +4740,7 @@
     (pin "1" (uuid d6f9f7b7-10f8-4550-a5ec-3ba43202e73f))
     (pin "2" (uuid f85d79ba-c8f7-4314-b52f-4959611e61b4))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C9") (unit 1)
         )
@@ -4720,7 +4765,7 @@
     )
     (pin "1" (uuid 6def2884-7752-4e15-b2a4-698d0f9e3c1d))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR039") (unit 1)
         )
@@ -4746,7 +4791,7 @@
     (pin "1" (uuid 9d6f8bf8-b480-4af5-9a53-5b85e15cabfb))
     (pin "2" (uuid 4d755cb2-2fec-4543-a818-21e42372c70e))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R1") (unit 1)
         )
@@ -4772,7 +4817,7 @@
     (pin "1" (uuid 3804b4a2-7fb7-42cd-8a08-c0bdecfd4fe8))
     (pin "2" (uuid 9499a9ca-8c1a-40b6-97f8-238d54c61c2c))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "SW6") (unit 1)
         )
@@ -4797,7 +4842,7 @@
     )
     (pin "1" (uuid e63a9728-7f29-4aae-ab60-93e90ecad7a0))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR07") (unit 1)
         )
@@ -4826,7 +4871,7 @@
     (pin "5" (uuid 5fbb07e8-2aa8-4605-830e-e522c07040f2))
     (pin "3" (uuid d573440f-2dcc-4d25-8335-fda342b47cd6))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "J1") (unit 1)
         )
@@ -4851,7 +4896,7 @@
     )
     (pin "1" (uuid 24c60eb2-6473-4d08-9e18-bf3f26efb3c0))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR02") (unit 1)
         )
@@ -4881,7 +4926,7 @@
     (pin "1" (uuid 6abe197d-90ef-4e79-b02d-72dc60b700ad))
     (pin "3" (uuid 353b491a-500a-421e-8c98-25c1d4f7f156))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "SW5") (unit 1)
         )
@@ -4906,7 +4951,7 @@
     )
     (pin "1" (uuid e87cfee6-5650-426a-a33f-740faf212d5d))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR023") (unit 1)
         )
@@ -4931,7 +4976,7 @@
     )
     (pin "1" (uuid c95b57fe-b467-4268-a65f-c85cd7db04a4))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR010") (unit 1)
         )
@@ -4957,7 +5002,7 @@
     (pin "1" (uuid e0d8d704-d281-46b8-89e7-5fdc4c89b602))
     (pin "2" (uuid 4f8116e2-e22e-478c-90e9-528e32f86f41))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C18") (unit 1)
         )
@@ -4998,7 +5043,7 @@
     (pin "1" (uuid cff1fe84-4c4a-436b-9e35-9041a6bf9db1))
     (pin "2" (uuid 9cdf0648-1351-4a36-82de-320470a0a948))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "Y2") (unit 1)
         )
@@ -5024,7 +5069,7 @@
     (pin "1" (uuid c916c61d-0f12-48f9-a776-694e305143f0))
     (pin "2" (uuid 1f2a55b3-ec3a-4239-b893-e152fa0c0b2e))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R2") (unit 1)
         )
@@ -5050,7 +5095,7 @@
     (pin "1" (uuid d32654c9-1b2a-487d-ad92-906fd7698bb5))
     (pin "2" (uuid 20169dff-a4ee-428b-ba43-9b4364b2a255))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "TP1") (unit 1)
         )
@@ -5075,7 +5120,7 @@
     )
     (pin "1" (uuid e26f1eb3-8b92-438c-a05b-dbdf40e505e8))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR031") (unit 1)
         )
@@ -5100,7 +5145,7 @@
     )
     (pin "1" (uuid d1e76bc9-7c42-4848-9406-fdd8a6e12afb))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR013") (unit 1)
         )
@@ -5125,7 +5170,7 @@
     )
     (pin "1" (uuid 4908b118-230b-46fb-a3b2-0209ab0832a4))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#FLG02") (unit 1)
         )
@@ -5151,7 +5196,7 @@
     (pin "1" (uuid 33065d73-ae34-4a5b-a1e5-28c2380d5e51))
     (pin "2" (uuid b6aa0810-7e4b-4aa1-b23f-fdcdd0469071))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C14") (unit 1)
         )
@@ -5176,7 +5221,7 @@
     )
     (pin "1" (uuid 562cc788-3647-43d6-a1d7-ccd322e29e47))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "H3") (unit 1)
         )
@@ -5202,7 +5247,7 @@
     (pin "1" (uuid 9ae053af-9b94-4534-b141-32fbaa9181af))
     (pin "2" (uuid 4e3d74b5-0537-4f01-990c-411479ec6c50))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C4") (unit 1)
         )
@@ -5251,7 +5296,7 @@
     (pin "8" (uuid ce69d5b2-87e8-4dde-9d69-c83c01f4a39c))
     (pin "9" (uuid b896fa85-ee03-43ed-95c0-d450b9324924))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "U3") (unit 1)
         )
@@ -5276,7 +5321,7 @@
     )
     (pin "1" (uuid fb86db51-0e30-4f7f-b654-e1c8ed4f73e9))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR04") (unit 1)
         )
@@ -5302,7 +5347,7 @@
     (pin "1" (uuid d9a62803-b675-40c4-84c6-caa256c554e6))
     (pin "2" (uuid 67956b8b-2adf-4eb1-ab46-a305c048bae7))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C2") (unit 1)
         )
@@ -5328,7 +5373,7 @@
     (pin "2" (uuid 6d53cfb4-4677-4bf4-90f9-b8bffe2b1421))
     (pin "1" (uuid 9e16a3f0-80af-4a2c-876a-59322d2ff370))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "Y1") (unit 1)
         )
@@ -5354,7 +5399,7 @@
     (pin "1" (uuid 1414d1a8-10a7-4c1b-9467-02d4a67ce878))
     (pin "2" (uuid 33cb0b46-c6a1-4041-9ae3-12dfddf7d95d))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R6") (unit 1)
         )
@@ -5380,7 +5425,7 @@
     (pin "1" (uuid 7f6c7e4c-480e-4fc8-ad57-1805ef90ed00))
     (pin "2" (uuid 6b7ba913-c2be-4a8c-b807-b71509039610))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R9") (unit 1)
         )
@@ -5405,7 +5450,7 @@
     )
     (pin "1" (uuid 702dd57c-366e-4a4b-94ec-8c4822d2180b))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR01") (unit 1)
         )
@@ -5430,7 +5475,7 @@
     )
     (pin "1" (uuid 6759fd31-3ff0-482e-ab23-e1c68e6a2f34))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR020") (unit 1)
         )
@@ -5456,7 +5501,7 @@
     (pin "1" (uuid 6aedf7f0-169e-4582-a828-460d6119ee25))
     (pin "2" (uuid 7a1f91a5-b994-41c2-a76a-70a58df94d94))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C13") (unit 1)
         )
@@ -5481,7 +5526,7 @@
     )
     (pin "1" (uuid 05739138-f0c6-4b80-ad76-803c1157e923))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR015") (unit 1)
         )
@@ -5506,7 +5551,7 @@
     )
     (pin "1" (uuid 1be226f4-71f0-4069-901a-0decf34dfb4e))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR035") (unit 1)
         )
@@ -5531,7 +5576,7 @@
     )
     (pin "1" (uuid 8a9a998b-c121-4530-9ac9-0abfdedfd717))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR014") (unit 1)
         )
@@ -5557,7 +5602,7 @@
     (pin "2" (uuid 4b00f0ac-8b71-4153-9156-210c52e70586))
     (pin "1" (uuid 40ac0f6f-b4e4-43f1-9eff-e65f11a6386e))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "L1") (unit 1)
         )
@@ -5582,7 +5627,7 @@
     )
     (pin "1" (uuid d54d1518-2eed-40ff-bfa1-7698195071ec))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR026") (unit 1)
         )
@@ -5608,7 +5653,7 @@
     (pin "1" (uuid 3bb18287-346a-4a3d-adf8-ac7b58e003a8))
     (pin "2" (uuid 32b2c4ce-9607-47a0-880a-59042ba4edcb))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "D3") (unit 1)
         )
@@ -5633,7 +5678,7 @@
     )
     (pin "1" (uuid a217de56-06b9-4a58-b9b0-46520139e4c2))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR042") (unit 1)
         )
@@ -5694,7 +5739,7 @@
     (pin "2" (uuid 1ff9c090-a7fc-4e2d-bd0b-8fd77f11066c))
     (pin "1" (uuid c082b1c5-77f9-4068-8ae4-02f81e248cb2))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "J4") (unit 1)
         )
@@ -5719,7 +5764,7 @@
     )
     (pin "1" (uuid aa267e93-78e1-42d3-be2f-aaa074309c8c))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR034") (unit 1)
         )
@@ -5744,7 +5789,7 @@
     )
     (pin "1" (uuid fc1396bf-fb09-4dde-88c3-fb7e9b24fd26))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR019") (unit 1)
         )
@@ -5770,7 +5815,7 @@
     (pin "1" (uuid 72c8b452-c8a6-4dca-81e6-7558b4c81045))
     (pin "2" (uuid db6947ec-5d0b-42cd-a05f-99919a6fb871))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "TP3") (unit 1)
         )
@@ -5795,7 +5840,7 @@
     )
     (pin "1" (uuid 3e2cff57-42e6-4f6d-b14c-99ca8d49c29f))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR041") (unit 1)
         )
@@ -5821,7 +5866,7 @@
     (pin "1" (uuid 8e61ce65-f600-485a-b06a-29e18450a131))
     (pin "2" (uuid 7d1be761-636a-457c-a79d-1f3a2da6433c))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C16") (unit 1)
         )
@@ -5847,7 +5892,7 @@
     (pin "1" (uuid 99cf1943-a341-42fd-b764-d1b68fdd5147))
     (pin "2" (uuid 5507fd47-68c6-4512-b905-110eeed7d258))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C12") (unit 1)
         )
@@ -5872,7 +5917,7 @@
     )
     (pin "1" (uuid cef89945-8d05-4fc8-b63f-374598c9126d))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "H1") (unit 1)
         )
@@ -5897,7 +5942,7 @@
     )
     (pin "1" (uuid 51d11d3f-a491-4eb7-bbc1-40ce86902b3c))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#FLG03") (unit 1)
         )
@@ -5923,7 +5968,7 @@
     (pin "1" (uuid ed42d841-7fe5-4d13-8d60-abf19daaae8c))
     (pin "2" (uuid bb04f183-e718-4cab-b96b-9506ddb803df))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "TP2") (unit 1)
         )
@@ -5949,7 +5994,7 @@
     (pin "1" (uuid 421a71c7-1cfa-450a-ac7f-1852e87f2691))
     (pin "2" (uuid 1aac6ae8-026a-44f6-835f-ee866a11ad8f))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "D2") (unit 1)
         )
@@ -5957,7 +6002,7 @@
     )
   )
 
-  (symbol (lib_id "2024-03-24_02-17-59:RF2-04A-T-00-50-G") (at 33.274 158.75 180) (unit 1)
+  (symbol (lib_id "2024-03-24_02-17-59:RF2-04A-T-00-50-G") (at 33.274 158.75 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 9be883b8-da13-4628-933c-bd614d2d0c3c)
     (property "Reference" "J2" (at 21.844 154.94 0)
@@ -5966,15 +6011,19 @@
     (property "Value" "RF_IN" (at 16.51 158.75 0)
       (effects (font (size 1.524 1.524)))
     )
-    (property "Footprint" "CONN_RF2-04A-T-00-50-G_ADM" (at 30.734 152.4 0)
+    (property "Footprint" "CONN_RF2-04A-T-00-50-G_ADM" (at 30.734 165.1 0)
       (effects (font (size 1.27 1.27) italic) hide)
     )
-    (property "Datasheet" "RF2-04A-T-00-50-G" (at 23.114 163.83 0)
+    (property "Datasheet" "RF2-04A-T-00-50-G" (at 23.114 153.67 0)
       (effects (font (size 1.27 1.27) italic) hide)
     )
     (pin "1" (uuid c0a6fc06-40bb-44eb-a1b2-a159f75a9abd))
+    (pin "3" (uuid 7af47bd5-aeba-4b28-bca4-3056abb5d239))
+    (pin "4" (uuid bfe7dbf3-4d48-4ba0-90ff-698c3b8613b2))
+    (pin "5" (uuid 0ae1eb2f-af0b-45e7-816f-0ee7dde480c0))
+    (pin "2" (uuid 62666ec7-8af2-4879-93bd-c8ed811fc582))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "J2") (unit 1)
         )
@@ -5999,7 +6048,7 @@
     )
     (pin "1" (uuid 8b2f460c-8363-4942-9d4f-a3743670e9dc))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR017") (unit 1)
         )
@@ -6025,7 +6074,7 @@
     (pin "1" (uuid 0f6a720e-8d67-4ae1-a93f-3eb7b7a0c605))
     (pin "2" (uuid ffd74711-10a6-4cde-9068-e81b59630cb4))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C3") (unit 1)
         )
@@ -6051,7 +6100,7 @@
     (pin "1" (uuid ad80ba4a-c85f-47f3-8194-69e9a56a1118))
     (pin "2" (uuid 50a3644a-6b1c-44ad-94f9-451fea5d016b))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C8") (unit 1)
         )
@@ -6076,7 +6125,7 @@
     )
     (pin "1" (uuid 9c8749b9-b94d-4e1e-b1d5-62cd3f490498))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR024") (unit 1)
         )
@@ -6101,7 +6150,7 @@
     )
     (pin "1" (uuid c0210664-79ec-4e80-8ed5-933877c306a4))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR027") (unit 1)
         )
@@ -6127,7 +6176,7 @@
     (pin "1" (uuid 1cfcf022-98b7-4e2d-938b-cda67c6c4f9a))
     (pin "2" (uuid ab3acec6-43ab-4ca6-b2f1-5aaf9c920cf0))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R3") (unit 1)
         )
@@ -6156,7 +6205,7 @@
     (pin "4" (uuid 9445cceb-c5cc-479a-ad14-4175d8a06993))
     (pin "5" (uuid 99a09abf-c2d9-4adf-a9f4-ef48d65b4360))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "J5") (unit 1)
         )
@@ -6181,7 +6230,7 @@
     )
     (pin "1" (uuid a9368af5-5d11-47a3-a360-5eb74e804350))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR022") (unit 1)
         )
@@ -6260,7 +6309,7 @@
     (pin "J4_8" (uuid b5654b05-362c-4ab5-a5fa-edf8f33fab29))
     (pin "J4_9" (uuid 36e478bf-3609-4082-863c-0c8c7ecfb582))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "U2") (unit 1)
         )
@@ -6290,7 +6339,7 @@
     (pin "1" (uuid 374c92cf-9567-47f0-9281-404cbfb9792c))
     (pin "3" (uuid 366f2be0-ab3b-44c3-b61f-8687992becc0))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "SW5") (unit 2)
         )
@@ -6315,7 +6364,7 @@
     )
     (pin "1" (uuid deed9451-3074-48ef-8543-7864eda1e5e8))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#FLG04") (unit 1)
         )
@@ -6360,7 +6409,7 @@
     (pin "1" (uuid 5fe6ebd2-9963-4472-acd1-5e599a3eda6d))
     (pin "16" (uuid 13c11183-e5fc-4fbe-911c-e8db35c2b111))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "U1") (unit 1)
         )
@@ -6386,7 +6435,7 @@
     (pin "1" (uuid 0047b273-023b-4dad-879c-5db4c7e779ed))
     (pin "2" (uuid 1370b437-9999-4f2c-9a40-9edc4773497f))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R8") (unit 1)
         )
@@ -6411,7 +6460,7 @@
     )
     (pin "1" (uuid 4a1a3275-2087-4d02-ae9b-f41004c488b8))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR012") (unit 1)
         )
@@ -6437,7 +6486,7 @@
     (pin "1" (uuid 0ea8999b-fde3-426e-b3d1-10ad4976b68e))
     (pin "2" (uuid b498ff56-13e6-44c3-b715-151e59b5262a))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C19") (unit 1)
         )
@@ -6462,7 +6511,7 @@
     )
     (pin "1" (uuid 0b0c1cdb-0346-4f94-8787-8fa570e832b1))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR018") (unit 1)
         )
@@ -6487,7 +6536,7 @@
     )
     (pin "1" (uuid e5e6033b-fc66-40b0-8231-2bfa35c6dd36))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR016") (unit 1)
         )
@@ -6513,7 +6562,7 @@
     (pin "1" (uuid e38dba3e-4ffd-4d73-8828-555a1840e9a6))
     (pin "2" (uuid e8202d20-09ef-4743-a6cb-03ade7c1b2df))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R5") (unit 1)
         )
@@ -6538,7 +6587,7 @@
     )
     (pin "1" (uuid 2f039505-a7b7-47c7-a1bd-0e6a6cd605ad))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#FLG01") (unit 1)
         )
@@ -6563,7 +6612,7 @@
     )
     (pin "1" (uuid af58468a-1ce3-44ee-83f2-9d7e7fb53b3f))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR03") (unit 1)
         )
@@ -6588,7 +6637,7 @@
     )
     (pin "1" (uuid 47ffad95-a71a-465e-a27a-2182d76139e9))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR06") (unit 1)
         )
@@ -6614,7 +6663,7 @@
     (pin "1" (uuid 099dc884-cc51-4e7b-8481-f4414d223ee9))
     (pin "2" (uuid 9db2d033-c1f3-45f1-8c53-4dd38faa5f40))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "TP5") (unit 1)
         )
@@ -6639,7 +6688,7 @@
     )
     (pin "1" (uuid f8f3d6ee-665e-4320-bfc0-7f5b195115ca))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR025") (unit 1)
         )
@@ -6742,7 +6791,7 @@
     (pin "8" (uuid 11b618e5-66f7-4d38-846f-161f5c8cdc4a))
     (pin "9" (uuid a216ad0b-e978-46af-bd3b-943d4287bda6))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "U4") (unit 1)
         )
@@ -6767,7 +6816,7 @@
     )
     (pin "1" (uuid 58d3688e-fa02-4d35-a684-6a05067c3144))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR037") (unit 1)
         )
@@ -6792,7 +6841,7 @@
     )
     (pin "1" (uuid 13d1d7fb-a497-4d5e-957d-663f6ebcd700))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR032") (unit 1)
         )
@@ -6853,7 +6902,7 @@
     (pin "7" (uuid e9a0a447-d6f5-4c6d-96f2-8af765189511))
     (pin "3" (uuid 1bf8765f-a4ed-45d1-be11-99022d1ca950))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "J3") (unit 1)
         )
@@ -6879,7 +6928,7 @@
     (pin "1" (uuid c33a596f-1ae5-4ee3-8428-9a2887bd0d01))
     (pin "2" (uuid 5d8fb584-a31a-4d02-bbb7-e0844b743ccb))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "R4") (unit 1)
         )
@@ -6905,7 +6954,7 @@
     (pin "1" (uuid 5950e7a5-97ac-40bd-9170-b39cf6339265))
     (pin "2" (uuid 0ef6c302-9df7-4b99-8c86-292977abc54e))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C7") (unit 1)
         )
@@ -6930,7 +6979,7 @@
     )
     (pin "1" (uuid 600c1f41-e42a-445c-850c-743e14b43385))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR043") (unit 1)
         )
@@ -6955,7 +7004,7 @@
     )
     (pin "1" (uuid ba58033c-2ccf-49a8-a311-9c0ff6dfd8be))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR05") (unit 1)
         )
@@ -6981,7 +7030,7 @@
     (pin "1" (uuid 10e09fec-89a9-4e7c-8cd1-365a6c75ea03))
     (pin "2" (uuid abce82fe-647b-4745-81cc-696c3d297ede))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "TP4") (unit 1)
         )
@@ -7007,7 +7056,7 @@
     (pin "1" (uuid 0c404060-3127-46ad-9d15-d5ea91439428))
     (pin "2" (uuid 21ef6646-67f8-403b-b6e1-811817d24491))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "SW1") (unit 1)
         )
@@ -7033,7 +7082,7 @@
     (pin "1" (uuid 1e78620d-74bb-43a0-9ffa-29f810dc0b84))
     (pin "2" (uuid c1729b25-35e0-48a8-ad87-851ccda2d560))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C17") (unit 1)
         )
@@ -7058,7 +7107,7 @@
     )
     (pin "1" (uuid 04ab9e1c-6dd8-4219-8723-01efd4289506))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR028") (unit 1)
         )
@@ -7084,7 +7133,7 @@
     (pin "1" (uuid f06b8e9a-d029-41b6-a5d1-0cad45354dbb))
     (pin "2" (uuid fc6ee724-2ba5-4c7a-ae89-b47f9f0a3e82))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "C5") (unit 1)
         )
@@ -7109,7 +7158,7 @@
     )
     (pin "1" (uuid f4e5ca00-406c-4b82-9eaa-4870e27a2e2f))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "H2") (unit 1)
         )
@@ -7134,7 +7183,7 @@
     )
     (pin "1" (uuid dcd76269-855c-452a-afff-ea66e4eb5fcb))
     (instances
-      (project "FinalProject-sp24-cc-cmr-jjm-pm"
+      (project "adsb_receiver"
         (path "/69b823fd-c065-40ff-9bb9-c5835555f3eb"
           (reference "#PWR021") (unit 1)
         )

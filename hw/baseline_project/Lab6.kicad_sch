@@ -3340,7 +3340,11 @@
     (uuid f93be947-b91f-44cc-b3c3-5fc9a6749cd7)
   )
 
+<<<<<<< HEAD
+  (text "Jimmy Mahone\n\nPierce M\n" (at 30.48 21.59 0)
+=======
   (text "Jimmy Mahon\njm\n\nPierce Mannikarote\n" (at 30.48 21.59 0)
+>>>>>>> 09fabdb7cb6806a1b0d2a0f4695e1447b3dab65d
     (effects (font (size 1 1) (thickness 0.6) bold) (justify left bottom))
     (uuid 32d3fd12-0094-4f78-ad17-367182f61976)
   )

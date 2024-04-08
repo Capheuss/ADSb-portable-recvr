@@ -1,6 +1,6 @@
 {
   "board": {
-    "active_layer": 0,
+    "active_layer": 31,
     "active_layer_preset": "",
     "auto_track_width": true,
     "hidden_netclasses": [
@@ -49,6 +49,7 @@
       9,
       10,
       11,
+      12,
       13,
       15,
       16,
@@ -78,7 +79,7 @@
     "zone_display_mode": 0
   },
   "meta": {
-    "filename": "FinalProject-sp24-cc-cmr-jjm-pm.kicad_prl",
+    "filename": "adsb_receiver.kicad_prl",
     "version": 3
   },
   "project": {

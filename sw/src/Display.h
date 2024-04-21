@@ -3,6 +3,6 @@
 #include <stdbool.h>
 #include "encoder.c"
 #include "./inc/ST7735.h"
-void FlightPage(int index, struct FlightInformation flights[]);
+void FlightPage(int index, flight_t flights[]);
 void LoadingPage(int i);
 void ClearScreen(void);

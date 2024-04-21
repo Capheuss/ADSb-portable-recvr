@@ -460,11 +460,6 @@
               <FilePath>.\Display.c</FilePath>
             </File>
             <File>
-              <FileName>Display.h</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Display.h</FilePath>
-            </File>
-            <File>
               <FileName>lab.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\lab.c</FilePath>
@@ -484,25 +479,30 @@
               <FileType>1</FileType>
               <FilePath>.\si4362.h</FilePath>
             </File>
+            <File>
+              <FileName>HC12.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\HC12.c</FilePath>
+            </File>
+            <File>
+              <FileName>encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\encoder.c</FilePath>
+            </File>
+            <File>
+              <FileName>encoder.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\encoder.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
           <GroupName>inc</GroupName>
           <Files>
             <File>
-              <FileName>PLL.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\inc\PLL.h</FilePath>
-            </File>
-            <File>
               <FileName>PLL.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\inc\PLL.c</FilePath>
-            </File>
-            <File>
-              <FileName>tm4c123gh6pm.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\inc\tm4c123gh6pm.h</FilePath>
             </File>
             <File>
               <FileName>Unified_Port_Init.c</FileName>
@@ -510,24 +510,9 @@
               <FilePath>..\inc\Unified_Port_Init.c</FilePath>
             </File>
             <File>
-              <FileName>UART.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\inc\UART.h</FilePath>
-            </File>
-            <File>
               <FileName>UART.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\inc\UART.c</FilePath>
-            </File>
-            <File>
-              <FileName>Unified_Port_Init.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\inc\Unified_Port_Init.h</FilePath>
-            </File>
-            <File>
-              <FileName>ST7735.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\inc\ST7735.h</FilePath>
             </File>
             <File>
               <FileName>startup.s</FileName>
@@ -545,24 +530,9 @@
               <FilePath>..\lib\RGB\RGB.c</FilePath>
             </File>
             <File>
-              <FileName>RGB.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\lib\RGB\RGB.h</FilePath>
-            </File>
-            <File>
-              <FileName>Timer0A.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\inc\Timer0A.h</FilePath>
-            </File>
-            <File>
               <FileName>Timer0A.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\inc\Timer0A.c</FilePath>
-            </File>
-            <File>
-              <FileName>LED.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\inc\LED.h</FilePath>
             </File>
             <File>
               <FileName>LED.c</FileName>

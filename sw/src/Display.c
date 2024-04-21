@@ -3,66 +3,21 @@
 #include <stdbool.h>
 #include "./inc/ST7735.h"
 #include "Display.h"
+#include "encoder.h"
 #include "math.h"
 
-#define SCREEN_WIDTH 127
-#define SCREEN_HEIGHT 63
-#define RADIUS 10
-#define M_PI 3.14159
-
-void FlightPage(int index, flight_t flights[]);
-void LoadingPage(int i);
-void ClearScreen(void);
-
-//Shows Flight#, Destination, Speed, and Altitude for the specified index
-//Call again with a new index to cycle through pages
-
-/*
-	struct FlightInformation{
-	uint32_t num;
-	char* destination;
-	uint32_t gNSSpeed;
-	uint32_t gEWSpeed;
-	uint32_t vSpeed;
-	uint32_t longitude;
-	uint32_t latitude;
-	uint32_t altitude;
-	uint32_t icao; //must be 24 bits
-};
-*/
 void FlightPage(int index, flight_t flights[]){
+	Output_Clear();
 	ST7735_SetCursor(0,0);
-	ST7735_OutString("Flight #");
-	ST7735_OutUDec(flights[index].num);
-	ST7735_SetCursor(0,1);
-	ST7735_OutString("To: ");
-	ST7735_OutString(flights[index].destination);
-	ST7735_SetCursor(0,2);
-	ST7735_OutString("Ground Speed: ");
-	ST7735_OutUDec(flights[index].gNSSpeed);
-	ST7735_OutString("MPH (N-S), ");
-	ST7735_OutUDec(flights[index].gEWSpeed);
-	ST7735_OutString("MPH (E-W)");
-	ST7735_SetCursor(0,3);
-	ST7735_OutString("Vertical Speed: ");
-	ST7735_OutUDec(flights[index].vSpeed);
-	ST7735_OutString("MPH");
-	ST7735_SetCursor(0,4);
-	ST7735_OutString("Longitude: ");
-	ST7735_uBinOut6(flights[index].longitude);
-	ST7735_OutString("°");
-	ST7735_SetCursor(0,5);
-	ST7735_OutString("Latitude: ");
-	ST7735_uBinOut6(flights[index].latitude);
-	ST7735_OutString("°");
-	ST7735_SetCursor(0,6);
-	ST7735_OutString("Altitude: ");
-	ST7735_uBinOut6(flights[index].altitude);
-	ST7735_OutString("Miles");
-	ST7735_SetCursor(0,15);
-	ST7735_OutString("Page: ");
-	ST7735_OutUDec(index);
-	ST7735_OutString("/10");
+	ST7735_OutString("Callsign: "); ST7735_OutString(flights[index].callsign); 	ST7735_OutString("\n\r");
+	ST7735_OutString("To: "); ST7735_OutString(flights[index].destination); ST7735_OutString("\n\r");
+	ST7735_OutString("Ground Speed(NS): "); ST7735_OutUDec(flights[index].gNSSpeed); ST7735_OutString("MPH\n\r ");
+	ST7735_OutString("Ground Speed(EW): "); ST7735_OutUDec(flights[index].gEWSpeed); ST7735_OutString("MPH\n\r");
+	ST7735_OutString("Vertical Speed: "); ST7735_OutUDec(flights[index].vSpeed); ST7735_OutString("MPH\n\r");
+	ST7735_OutString("Longitude: "); ST7735_uBinOut6(flights[index].longitude); ST7735_OutString("°\n\r");
+	ST7735_OutString("Latitude: "); ST7735_uBinOut6(flights[index].latitude); ST7735_OutString("°\n\r");
+	ST7735_OutString("Altitude: "); ST7735_uBinOut6(flights[index].altitude); ST7735_OutString("Miles\n\r");
+	ST7735_OutString("Page: "); ST7735_OutUDec(index); ST7735_OutString("/10\n\r");
 }
 
 //displays one section of the loading circle
@@ -99,8 +54,4 @@ void LoadingPage(int i){
 
 	ST7735_DrawPixel((int) x, (int) y, ST7735_WHITE);
 	ST7735_DrawPixel((int) oldX, (int) oldY, ST7735_BLACK);
-}
-
-void ClearScreen(void){
-	ST7735_FillScreen(0);
 }

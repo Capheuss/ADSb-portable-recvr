@@ -42,11 +42,18 @@
 /* ST7735 display. */
 #include "../inc/ST7735.h"
 #include "si4362.h"
+#include "HC12.h"
+#include "encoder.h"
+#include "Buttons.h"
 
 /* Add whatever else you need here! */
 #include "../lib/RGB/RGB.h"
 void Pause(void);
 void DelayWait10ms(uint32_t n);
+void RefreshData(void);
+void NextPage (void);
+void PrevPage(void);
+void ChangeFreq(void);
 
 int main(void) {
     /* Disable interrupts for initialization. */
@@ -89,6 +96,8 @@ int main(void) {
 
 		DisableInterrupts();
 		si4362_Init();
+		HC12_Init();
+		Buttons_Init(&ChangeFreq, &RefreshData, &NextPage, &PrevPage);
 		EnableInterrupts();
 		
 		
@@ -119,3 +128,11 @@ void Pause(void) {
         DelayWait10ms(10);
     }
 }
+
+void RefreshData(void){}
+	
+void NextPage (void){}
+	
+void PrevPage(void){}
+	
+void ChangeFreq(void){}

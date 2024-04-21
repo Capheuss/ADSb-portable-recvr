@@ -52,8 +52,8 @@ void UART2_Init(void) {
   UART2_CTL_R                   &= ~UART_CTL_UARTEN;  // Disable UART2 during config  
   
   // Setting Baud rate to 115200   
-  UART2_IBRD_R                   = 43;                // IBRD = int(80,000,000 / (16 * 115,200)) = int(43.403)
-  UART2_FBRD_R                   = 26;                // FBRD = round(0.4028 * 64 ) = 26
+  UART2_IBRD_R                   = 520;                // IBRD = int(80,000,000 / (16 * 9600)) = int(520.833)
+  UART2_FBRD_R                   = 53;                // FBRD = round(0.8333 * 64 ) = 53
 
   UART2_LCRH_R                   = (UART_LCRH_WLEN_8 
                                 |   UART_LCRH_FEN);   // 8 bit word length, 1 stop, no parity, FIFUART2 enabled

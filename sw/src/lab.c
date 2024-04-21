@@ -73,10 +73,7 @@ int main(void) {
     ST7735_SetCursor(0, 0);
     ST7735_OutString(
         "ECE445L Final lab.\n"
-        "Press SW1 to start.\n");
-    UART_OutString(
-        "ECE445L Final lab.\r\n"
-        "Press SW1 to start.\r\n");
+        "Press Prev. Page to start.\n");
     Pause();
 
     /* Stop RGB and turn off any on LEDs. */
@@ -89,17 +86,10 @@ int main(void) {
     ST7735_FillScreen(ST7735_BLACK);
     ST7735_SetCursor(0, 0);
     ST7735_OutString("Starting...\n");
-    UART_OutString("Starting...\r\n");
 
 		DisableInterrupts();
 		si4362_Init();
 		EnableInterrupts();
-		
-		si4362_CheckCurState();
-		uint8_t curState = si4362_ReceiveData();
-		UART_OutString("Current State: ");
-		UART_OutUHex(curState);
-		UART_OutString("\r\n");
 		
 		
 		while(1){
@@ -122,10 +112,10 @@ void DelayWait10ms(uint32_t n) {
 
 
 void Pause(void) {
-    while (PF4 == 0x00) {
+    while (PC7 == 0x00) {
         DelayWait10ms(10);
     }
-    while (PF4 == 0x10) {
+    while (PC7 == 0x10) {
         DelayWait10ms(10);
     }
 }

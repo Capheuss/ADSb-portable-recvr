@@ -5,6 +5,7 @@
 #include "./inc/ST7735.h"
 #include "Display.h"
 #include "math.h"
+
 #define SCREEN_WIDTH 127
 #define SCREEN_HEIGHT 63
 #define RADIUS 10

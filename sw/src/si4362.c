@@ -84,7 +84,7 @@ void si4362_StartRx(void){
 	si4362_WaitForCTS();
 }
 
-void si4362_Standby(void){
+void si4236_Standby(void){
 
 	uint8_t cmd[] = {RF_CHANGE_STATE_STANDBY};
 

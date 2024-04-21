@@ -475,11 +475,6 @@
               <FilePath>.\si4362.c</FilePath>
             </File>
             <File>
-              <FileName>si4362.h</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\si4362.h</FilePath>
-            </File>
-            <File>
               <FileName>HC12.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\HC12.c</FilePath>
@@ -490,9 +485,9 @@
               <FilePath>.\encoder.c</FilePath>
             </File>
             <File>
-              <FileName>encoder.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\encoder.h</FilePath>
+              <FileName>Buttons.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Buttons.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -543,6 +538,11 @@
               <FileName>UART2.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\inc\UART2.c</FilePath>
+            </File>
+            <File>
+              <FileName>Timer5A.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\inc\Timer5A.c</FilePath>
             </File>
           </Files>
         </Group>

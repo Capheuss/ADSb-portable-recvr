@@ -10,7 +10,7 @@
 #define RADIUS 10
 #define M_PI 3.14159
 
-void FlightPage(int index, struct FlightInformation flights[]);
+void FlightPage(int index, flight_t flights[]);
 void LoadingPage(int i);
 void ClearScreen(void);
 
@@ -18,19 +18,19 @@ void ClearScreen(void);
 //Call again with a new index to cycle through pages
 
 /*
-	//this needs to be a global struct or somehow accessible in the reciever handler
-	Struct FlightInformation
-		int num
-		String destination
-		int gSpeed
-		int vSpeed
-		
-		//these need to be in the format of 1234 = 12.34 (fixed point with 2 decimals)
-		int longitutde
-		int latitude
-		int altitude
+	struct FlightInformation{
+	uint32_t num;
+	char* destination;
+	uint32_t gNSSpeed;
+	uint32_t gEWSpeed;
+	uint32_t vSpeed;
+	uint32_t longitude;
+	uint32_t latitude;
+	uint32_t altitude;
+	uint32_t icao; //must be 24 bits
+};
 */
-void FlightPage(int index, struct FlightInformation flights[]){
+void FlightPage(int index, flight_t flights[]){
 	ST7735_SetCursor(0,0);
 	ST7735_OutString("Flight #");
 	ST7735_OutUDec(flights[index].num);

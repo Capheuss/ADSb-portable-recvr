@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -10,7 +9,7 @@
 #define RADIUS 10
 #define M_PI 3.14159
 
-void FlightPage(int index);
+void FlightPage(int index, struct FlightInformation flights[]);
 void LoadingPage(int i);
 void ClearScreen(void);
 
@@ -30,7 +29,7 @@ void ClearScreen(void);
 		int latitude
 		int altitude
 */
-void FlightPage(int index, FlightInformation[] flights){
+void FlightPage(int index, struct FlightInformation flights[]){
 	ST7735_SetCursor(0,0);
 	ST7735_OutString("Flight #");
 	ST7735_OutUDec(flights[index].num);
@@ -39,8 +38,10 @@ void FlightPage(int index, FlightInformation[] flights){
 	ST7735_OutString(flights[index].destination);
 	ST7735_SetCursor(0,2);
 	ST7735_OutString("Ground Speed: ");
-	ST7735_OutUDec(flights[index].gSpeed);
-	ST7735_OutString("MPH");
+	ST7735_OutUDec(flights[index].gNSSpeed);
+	ST7735_OutString("MPH (N-S), ");
+	ST7735_OutUDec(flights[index].gEWSpeed);
+	ST7735_OutString("MPH (E-W)");
 	ST7735_SetCursor(0,3);
 	ST7735_OutString("Vertical Speed: ");
 	ST7735_OutUDec(flights[index].vSpeed);

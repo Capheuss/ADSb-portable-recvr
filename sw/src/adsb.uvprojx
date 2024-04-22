@@ -460,9 +460,9 @@
               <FilePath>.\Display.c</FilePath>
             </File>
             <File>
-              <FileName>lab.c</FileName>
+              <FileName>main.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\lab.c</FilePath>
+              <FilePath>.\main.c</FilePath>
             </File>
             <File>
               <FileName>radio_config_Si4362.h</FileName>
@@ -488,6 +488,21 @@
               <FileName>Buttons.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Buttons.c</FilePath>
+            </File>
+            <File>
+              <FileName>adsb.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\adsb.c</FilePath>
+            </File>
+            <File>
+              <FileName>ADSBTestData.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\ADSBTestData.h</FilePath>
+            </File>
+            <File>
+              <FileName>adsbDecoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\adsbDecoder.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -543,6 +558,11 @@
               <FileName>Timer5A.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\inc\Timer5A.c</FilePath>
+            </File>
+            <File>
+              <FileName>ADCSWTrigger.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\inc\ADCSWTrigger.c</FilePath>
             </File>
           </Files>
         </Group>

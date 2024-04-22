@@ -2,22 +2,29 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "./inc/ST7735.h"
+#include "adsb.h"
 #include "Display.h"
 #include "encoder.h"
 #include "math.h"
 
-void FlightPage(int index, flight_t flights[]){
+flight_t *flights[10];
+
+void FlightPage(int index){
 	Output_Clear();
 	ST7735_SetCursor(0,0);
-	ST7735_OutString("Callsign: "); ST7735_OutString(flights[index].callsign); 	ST7735_OutString("\n\r");
-	ST7735_OutString("To: "); ST7735_OutString(flights[index].destination); ST7735_OutString("\n\r");
-	ST7735_OutString("Ground Speed(NS): "); ST7735_OutUDec(flights[index].gNSSpeed); ST7735_OutString("MPH\n\r ");
-	ST7735_OutString("Ground Speed(EW): "); ST7735_OutUDec(flights[index].gEWSpeed); ST7735_OutString("MPH\n\r");
-	ST7735_OutString("Vertical Speed: "); ST7735_OutUDec(flights[index].vSpeed); ST7735_OutString("MPH\n\r");
-	ST7735_OutString("Longitude: "); ST7735_uBinOut6(flights[index].longitude); ST7735_OutString("°\n\r");
-	ST7735_OutString("Latitude: "); ST7735_uBinOut6(flights[index].latitude); ST7735_OutString("°\n\r");
-	ST7735_OutString("Altitude: "); ST7735_uBinOut6(flights[index].altitude); ST7735_OutString("Miles\n\r");
-	ST7735_OutString("Page: "); ST7735_OutUDec(index); ST7735_OutString("/10\n\r");
+	
+	if(flights[index]->icao == NULL) ST7735_OutString("Flight Data Unavailable");
+	else{
+		ST7735_OutString("Callsign: "); ST7735_OutString(flights[index]->callsign); 	ST7735_OutString("\n\r");
+		ST7735_OutString("To: "); ST7735_OutString(flights[index]->destination); ST7735_OutString("\n\r");
+		ST7735_OutString("Ground Speed(NS): "); ST7735_OutUDec(flights[index]->gNSSpeed); ST7735_OutString("MPH\n\r ");
+		ST7735_OutString("Ground Speed(EW): "); ST7735_OutUDec(flights[index]->gEWSpeed); ST7735_OutString("MPH\n\r");
+		ST7735_OutString("Vertical Speed: "); ST7735_OutUDec(flights[index]->vSpeed); ST7735_OutString("MPH\n\r");
+		ST7735_OutString("Longitude: "); ST7735_uBinOut6(flights[index]->longitude); ST7735_OutString("°\n\r");
+		ST7735_OutString("Latitude: "); ST7735_uBinOut6(flights[index]->latitude); ST7735_OutString("°\n\r");
+		ST7735_OutString("Altitude: "); ST7735_uBinOut6(flights[index]->altitude); ST7735_OutString("Miles\n\r");
+		ST7735_OutString("Page: "); ST7735_OutUDec(index + 1); ST7735_OutString("/10\n\r");
+	}
 }
 
 //displays one section of the loading circle
@@ -54,4 +61,9 @@ void LoadingPage(int i){
 
 	ST7735_DrawPixel((int) x, (int) y, ST7735_WHITE);
 	ST7735_DrawPixel((int) oldX, (int) oldY, ST7735_BLACK);
+}
+
+void DisplayInit(flight_t flightData[]){
+
+	*flights = flightData;
 }

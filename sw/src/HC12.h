@@ -1,11 +1,9 @@
 #ifndef HC12_H
 #define HC12_H
 
-#include "../inc/tm4c123gh6pm.h"
-#include "../inc/Unified_Port_Init.h"
-#include "../inc/UART2.h"
 #include <stdio.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 #define SET 	PB2
 
@@ -26,6 +24,11 @@ void HC12_EnterConfig(void);
  * @brief Exits configuration mode for the HC12 module.
  */
 void HC12_ExitConfig(void);
+
+/**
+ * @brief Send new line to the HC12 module.
+ */
+void HC12_EndCmd(void);
 
 /**
  * @brief Sends data to the HC12 module.

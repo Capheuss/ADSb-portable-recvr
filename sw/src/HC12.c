@@ -26,6 +26,11 @@ void HC12_ExitConfig(void){
 	SET = (1 << 2);
 }
 
+void HC12_EndCmd(void){
+
+	UART2_Out_CRLF();
+}
+
 void HC12_Out(char *data){
 	
 	UART2_OutString(data);

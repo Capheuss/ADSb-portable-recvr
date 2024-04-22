@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "./inc/ST7735.h"
+#include "adsb.h"
 #include "encoder.h"
 #include "math.h"
 
@@ -18,12 +19,14 @@
  * @param index Index of the flight to be displayed.
  * @param flights Array of flight data.
  */
-void FlightPage(int index, flight_t flights[]);
+void FlightPage(int index);
 
 /**
  * @brief Displays one section of the loading circle.
  * @param i The section of the loading circle to be displayed (from 1 to 100).
  */
 void LoadingPage(int i);
+
+void DisplayInit(flight_t flightData[]);
 
 #endif /* DISPLAY_H */

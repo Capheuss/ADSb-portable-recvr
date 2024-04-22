@@ -1,24 +1,9 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
+
+#include "adsb.h"
 #include "encoder.h"
-
-
-//MSB transmitted first
-#define ADSB_SYNC_CODE 0b111010101100110111011010010011100010 //0xEACDDA4E2
-
-//HEADER
-#define ADSB_HEADER 0b00000000
-//#define PAYLOAD_TYPE_CODE 0b00000
-//#define ADDRESS_QUALIFIER 0b000
-//#define ICAO_ADDRESS 0b000000000000000000000000
-
-//Test struct
-const flight_t testFlightData[] = {
-	{0, "Austin", 1,2,3,4,5,6,0x000007},
-};
-
-
 
 /*
 	Gives the ADSB_STATE_VECTOR values for the flight at index in testFlightData

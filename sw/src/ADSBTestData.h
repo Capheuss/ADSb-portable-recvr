@@ -28,3 +28,5 @@ const flight_t testFlightData[20] = {
     {"000002", "DAL1107", "KSJC", 125, 235, 52, 36, 47, 1600},
     {"000001", "UAL1002", "KDEN", 105, 215, 48, 29, 39, 1300},
 };
+
+#define SOT 	0x05

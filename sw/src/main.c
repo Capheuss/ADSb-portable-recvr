@@ -96,7 +96,7 @@ flight_t transmitFlights[10];
 
 #define ADSB_TRANSMITTER 	0
 #define ADSB_RECIEVER 	1
-#define ADSB_MODE  ADSB_TRANSMITTER
+#define ADSB_MODE  ADSB_RECIEVER
 
 int main(void) {
     /* Disable interrupts for initialization. */
@@ -159,7 +159,12 @@ int main(void) {
 			
 			AutoRefresh();
 			
-			adsb_HC12_parser(storedFlights);
+			while(1){
+			
+				while(HC12_InChar() != SOT){}
+				
+				adsb_HC12_parser(storedFlights);
+			}
 		
 		#elif ADSB_MODE == ADSB_TRANSMITTER
 		
@@ -190,78 +195,58 @@ int main(void) {
 			while(1){
 				
 				for(uint8_t i = 0; i < 10; i++){
+					
+					HC12_OutChar(SOT);
+					UART_OutChar(SOT);
+					HC12_OutString(" ");
+					UART_OutString(" ");
 				
 					HC12_OutString(transmitFlights[i].icao);
 					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" callsign ");
-					UART_OutString(" callsign ");
+					HC12_OutString(" ");
+					UART_OutString(" ");
+					
 					HC12_OutString(transmitFlights[i].callsign);
 					UART_OutString(transmitFlights[i].callsign);
-					HC12_EndCmd();
-					UART_OutString("\n\r");
+					HC12_OutString(" ");
+					UART_OutString(" ");
 					
-					HC12_OutString(transmitFlights[i].icao);
-					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" dest ");
-					UART_OutString(" dest ");
 					HC12_OutString(transmitFlights[i].destination);
 					UART_OutString(transmitFlights[i].destination);
-					HC12_EndCmd();
-					UART_OutString("\n\r");
-					
-					HC12_OutString(transmitFlights[i].icao);
-					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" nss ");
-					UART_OutString(" nss ");
+					HC12_OutString(" ");
+					UART_OutString(" ");
+
 					HC12_OutUDec(transmitFlights[i].gNSSpeed);
 					UART_OutUDec(transmitFlights[i].gNSSpeed);
-					HC12_EndCmd();
-					UART_OutString("\n\r");
+					HC12_OutString(" ");
+					UART_OutString(" ");
 					
-					HC12_OutString(transmitFlights[i].icao);
-					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" ews ");
-					UART_OutString(" ews ");
 					HC12_OutUDec(transmitFlights[i].gEWSpeed);
 					UART_OutUDec(transmitFlights[i].gEWSpeed);
-					HC12_EndCmd();
-					UART_OutString("\n\r");
+					HC12_OutString(" ");
+					UART_OutString(" ");
 					
-					HC12_OutString(transmitFlights[i].icao);
-					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" vspeed ");
-					UART_OutString(" vspeed ");
 					HC12_OutUDec(transmitFlights[i].vSpeed);
 					UART_OutUDec(transmitFlights[i].vSpeed);
-					HC12_EndCmd();
-					UART_OutString("\n\r");
+					HC12_OutString(" ");
+					UART_OutString(" ");
 					
-					HC12_OutString(transmitFlights[i].icao);
-					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" lat ");
-					UART_OutString(" lat ");
-					HC12_OutUDec(transmitFlights[i].latitude);
-					UART_OutUDec(transmitFlights[i].latitude);
-					HC12_EndCmd();
-					UART_OutString("\n\r");
-					
-					HC12_OutString(transmitFlights[i].icao);
-					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" long ");
-					UART_OutString(" long ");
 					HC12_OutUDec(transmitFlights[i].longitude);
 					UART_OutUDec(transmitFlights[i].longitude);
-					HC12_EndCmd();
-					UART_OutString("\n\r");
+					HC12_OutString(" ");
+					UART_OutString(" ");
+
+					HC12_OutUDec(transmitFlights[i].latitude);
+					UART_OutUDec(transmitFlights[i].latitude);
+					HC12_OutString(" ");
+					UART_OutString(" ");
 					
-					HC12_OutString(transmitFlights[i].icao);
-					UART_OutString(transmitFlights[i].icao);
-					HC12_OutString(" alt ");
-					UART_OutString(" alt ");
 					HC12_OutUDec(transmitFlights[i].altitude);
 					UART_OutUDec(transmitFlights[i].altitude);
 					HC12_EndCmd();
-					UART_OutString("\n\r");				
+					UART_OutString("\n\r");
+
+					HC12_Delay10ms(2000);
 				}
 			}
 		

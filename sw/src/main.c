@@ -56,6 +56,7 @@
 #include "../inc/Unified_Port_Init.h"
 /* Talking to PC via UART. */
 #include "../inc/UART.h"
+#include "../inc/UART2.h"
 /* ST7735 display. */
 #include "../inc/ST7735.h"
 
@@ -76,7 +77,8 @@
 #include "../lib/RGB/RGB.h"
 
 
-void Pause(void);
+void RPause(void);
+void TPause(void);
 void DelayWait10ms(uint32_t n);
 void RefreshData(void);
 void NextPage (void);
@@ -89,7 +91,7 @@ void changeTestFlights(void);
 int8_t pageIndex = 0;
 int refreshTime = 0;
 bool enable433 = true;
-flight_t storedFlights [10];
+flight_t storedFlights  [10];
 flight_t transmitFlights[10];
 
 #define ADSB_TRANSMITTER 	0
@@ -108,6 +110,12 @@ int main(void) {
 
     /* Start RGB flashing. WARNING! BRIGHT FLASHING COLORS. DO NOT RUN IF YOU HAVE EPILEPSY. */
     RGBInit();
+	
+		ST7735_InitR(INITR_REDTAB);
+	
+		UART_Init();
+	
+		UART2_Init();
 
     /* Allows any enabled timers to begin running. */
     EnableInterrupts();
@@ -115,126 +123,151 @@ int main(void) {
     /* Print starting message to the PC and the ST7735. */
     ST7735_FillScreen(ST7735_BLACK);
     ST7735_SetCursor(0, 0);
-    ST7735_OutString(
-        "ECE445L Final lab.\n"
-        "Press Prev. Page to start.\n");
-    Pause();
-
-    /* Stop RGB and turn off any on LEDs. */
-    RGBStop();
-    PF1 = 0;
-    PF2 = 0;
-    PF3 = 0;
-
-    /* Reset screen. */
-    ST7735_FillScreen(ST7735_BLACK);
-    ST7735_SetCursor(0, 0);
-    ST7735_OutString("Starting...\n");
 		
 		#if ADSB_MODE == ADSB_RECIEVER
+		
+			ST7735_OutString(
+        "ECE445L Final lab.\n"
+        "Press Prev. Page\n"
+				"to start.\n");
+				
+			RPause();
 
-			DisableInterrupts();
-			//si4362_Init();
-			HC12_Init();
-			Buttons_Init(&ChangeFreq, &RefreshData, &NextPage, &PrevPage);
-			Timer0A_Init(&AutoRefresh, BUSCLOCKFREQ, 4);
+			/* Stop RGB and turn off any on LEDs. */
+			RGBStop();
+					
+			PF1 = 1<<1;
+			PF2 = 1<<2;
+			PF3 = 1<<3;
+
+			/* Reset screen. */
+			ST7735_FillScreen(ST7735_BLACK);
+			ST7735_SetCursor(0, 0);
+			ST7735_OutString("Starting...\n\r");
 			
 			for (uint8_t i = 0; i < 10; i++){
-				storedFlights[i].icao = NULL;
+				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
 			}
 			
 			DisplayInit(storedFlights);
-			EnableInterrupts();
+			
+			//si4362_Init();
+			HC12_Init();
+			
+			Buttons_Init(&ChangeFreq, &RefreshData, &NextPage, &PrevPage);
+			Timer0A_Init(&AutoRefresh, BUSCLOCKFREQ, 4);
+			
+			AutoRefresh();
 			
 			adsb_HC12_parser(storedFlights);
 		
 		#elif ADSB_MODE == ADSB_TRANSMITTER
 		
+			UART_OutString(
+        "ECE445L Final lab.\n\r"
+        "Press SW2 to start.\n\r");
+				
+			TPause();
+
+			/* Stop RGB and turn off any on LEDs. */
+			RGBStop();
+			
+			PF1 = 0<<1;
+			PF2 = 0<<2;
+			PF3 = 0<<3;
+			
+			UART_OutString("Starting...\n\r");
+			
 			DisableInterrupts();
-			UART_Init();
-			HC12_Init();
 			ADC0_InitSWTriggerSeq3(10);
 			Timer0A_Init(&changeTestFlights, BUSCLOCKFREQ, 4);
 			EnableInterrupts();
 			
-			char *param;
+			HC12_Init();
+			
 			changeTestFlights();
 			
 			while(1){
 				
 				for(uint8_t i = 0; i < 10; i++){
-					param = "\0";
 				
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" callsign ");
-					HC12_Out(transmitFlights[i].callsign);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" callsign ");
+					UART_OutString(" callsign ");
+					HC12_OutString(transmitFlights[i].callsign);
+					UART_OutString(transmitFlights[i].callsign);
 					HC12_EndCmd();
+					UART_OutString("\n\r");
 					
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" dest ");
-					HC12_Out(transmitFlights[i].destination);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" dest ");
+					UART_OutString(" dest ");
+					HC12_OutString(transmitFlights[i].destination);
+					UART_OutString(transmitFlights[i].destination);
 					HC12_EndCmd();
+					UART_OutString("\n\r");
 					
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" nss ");
-					Uint32ToString(param, transmitFlights[i].gNSSpeed);
-					HC12_Out(param);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" nss ");
+					UART_OutString(" nss ");
+					HC12_OutUDec(transmitFlights[i].gNSSpeed);
+					UART_OutUDec(transmitFlights[i].gNSSpeed);
 					HC12_EndCmd();
-					param = "\0";
+					UART_OutString("\n\r");
 					
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" ews ");
-					Uint32ToString(param, transmitFlights[i].gEWSpeed);
-					HC12_Out(param);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" ews ");
+					UART_OutString(" ews ");
+					HC12_OutUDec(transmitFlights[i].gEWSpeed);
+					UART_OutUDec(transmitFlights[i].gEWSpeed);
 					HC12_EndCmd();
-					param = "\0";
+					UART_OutString("\n\r");
 					
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" vspeed ");
-					Uint32ToString(param, transmitFlights[i].vSpeed);
-					HC12_Out(param);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" vspeed ");
+					UART_OutString(" vspeed ");
+					HC12_OutUDec(transmitFlights[i].vSpeed);
+					UART_OutUDec(transmitFlights[i].vSpeed);
 					HC12_EndCmd();
-					param = "\0";
+					UART_OutString("\n\r");
 					
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" lat ");
-					Uint32ToString(param, transmitFlights[i].latitude);
-					HC12_Out(param);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" lat ");
+					UART_OutString(" lat ");
+					HC12_OutUDec(transmitFlights[i].latitude);
+					UART_OutUDec(transmitFlights[i].latitude);
 					HC12_EndCmd();
-					param = "\0";
+					UART_OutString("\n\r");
 					
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" long ");
-					Uint32ToString(param, transmitFlights[i].longitude);
-					HC12_Out(param);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" long ");
+					UART_OutString(" long ");
+					HC12_OutUDec(transmitFlights[i].longitude);
+					UART_OutUDec(transmitFlights[i].longitude);
 					HC12_EndCmd();
-					param = "\0";
+					UART_OutString("\n\r");
 					
-					HC12_Out(transmitFlights[i].icao);
-					HC12_Out(" alt ");
-					Uint32ToString(param, transmitFlights[i].altitude);
-					HC12_Out(param);
+					HC12_OutString(transmitFlights[i].icao);
+					UART_OutString(transmitFlights[i].icao);
+					HC12_OutString(" alt ");
+					UART_OutString(" alt ");
+					HC12_OutUDec(transmitFlights[i].altitude);
+					UART_OutUDec(transmitFlights[i].altitude);
 					HC12_EndCmd();
-					param = "\0";				
+					UART_OutString("\n\r");				
 				}
 			}
 		
 		#endif
 		
 		return 1;
-}
-
-void Uint32ToString(char *s, uint32_t n){
-
-	if(n >= 10){
-    Uint32ToString(s, n/10);
-    n = n%10;
-  }
-	
-	/* n is between 0 and 9 */
-	char newN = '0' + n;
-	char newS[2] = {newN, '\0'};
-  strcat(s,newS);
 }
 
 /** Function Implementations. */
@@ -250,12 +283,22 @@ void DelayWait10ms(uint32_t n) {
     }
 }
 
-void Pause(void) {
+void RPause(void) {
 	
     while (PC7 == 0x00) {
         DelayWait10ms(10);
     }
-    while (PC7 == 0x10) {
+    while (PC7 == 0x80) {
+        DelayWait10ms(10);
+    }
+}
+
+void TPause(void) {
+	
+    while (PF0 == 0x00) {
+        DelayWait10ms(10);
+    }
+    while (PF0 == 0x01) {
         DelayWait10ms(10);
     }
 }
@@ -290,14 +333,14 @@ void RefreshData(void){
 	
 void NextPage (void){
 
-	pageIndex = (pageIndex) % 10;
+	pageIndex = (pageIndex + 1) % 10;
 	RefreshData();
 }
 	
 void PrevPage(void){
 
 	pageIndex--;
-	pageIndex = (pageIndex < 0 )? pageIndex : 9;
+	pageIndex = (pageIndex < 0 )? 9 : pageIndex;
 	RefreshData();
 }
 	
@@ -308,20 +351,22 @@ void ChangeFreq(void){
 	
 		Output_Clear();
 		ST7735_SetCursor(0,0);
-		ST7735_OutString("Frequnecy set to 433 MHz\n\r");
+		ST7735_OutString("Frequnecy set to:\n" 
+										 "433 MHz\n\r");
 	} else {
 	
 		Output_Clear();
 		ST7735_SetCursor(0,0);
-		ST7735_OutString("Frequnecy set to 978 MHz\n\r");
+		ST7735_OutString("Frequnecy set to:\n"
+										 "978 MHz\n\r");
 	}
 	
-	DelayWait10ms(100);
+	DelayWait10ms(500);
 	RefreshData();
 }
 	
 void AutoRefresh(void){
 	
-	refreshTime = (refreshTime + 1) % 120;
 	if (!refreshTime) RefreshData();
+	refreshTime = (refreshTime + 1) % 120;
 }

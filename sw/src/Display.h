@@ -19,7 +19,7 @@
  * @param index Index of the flight to be displayed.
  * @param flights Array of flight data.
  */
-void FlightPage(int index);
+void FlightPage(uint8_t index);
 
 /**
  * @brief Displays one section of the loading circle.

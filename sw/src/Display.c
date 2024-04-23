@@ -9,21 +9,23 @@
 
 flight_t *flights[10];
 
-void FlightPage(int index){
+void FlightPage(uint8_t index){
 	Output_Clear();
 	ST7735_SetCursor(0,0);
 	
-	if(flights[index]->icao == NULL) ST7735_OutString("Flight Data Unavailable");
+	if(flights[index]->icao == NULL) ST7735_OutString("Flight Data\n" 
+																										"Unavailable\n");
 	else{
-		ST7735_OutString("Callsign: "); ST7735_OutString(flights[index]->callsign); 	ST7735_OutString("\n\r");
-		ST7735_OutString("To: "); ST7735_OutString(flights[index]->destination); ST7735_OutString("\n\r");
-		ST7735_OutString("Ground Speed(NS): "); ST7735_OutUDec(flights[index]->gNSSpeed); ST7735_OutString("MPH\n\r ");
-		ST7735_OutString("Ground Speed(EW): "); ST7735_OutUDec(flights[index]->gEWSpeed); ST7735_OutString("MPH\n\r");
-		ST7735_OutString("Vertical Speed: "); ST7735_OutUDec(flights[index]->vSpeed); ST7735_OutString("MPH\n\r");
-		ST7735_OutString("Longitude: "); ST7735_uBinOut6(flights[index]->longitude); ST7735_OutString("°\n\r");
-		ST7735_OutString("Latitude: "); ST7735_uBinOut6(flights[index]->latitude); ST7735_OutString("°\n\r");
-		ST7735_OutString("Altitude: "); ST7735_uBinOut6(flights[index]->altitude); ST7735_OutString("Miles\n\r");
-		ST7735_OutString("Page: "); ST7735_OutUDec(index + 1); ST7735_OutString("/10\n\r");
+		ST7735_OutString("ICAO: "); 	  		ST7735_OutString(flights[index]->icao); 	 		 ST7735_OutString("\n\r");
+		ST7735_OutString("Callsign: "); 	  ST7735_OutString(flights[index]->callsign); 	 ST7735_OutString("\n");
+		ST7735_OutString("Dest: "); 				ST7735_OutString(flights[index]->destination); ST7735_OutString("\n\r");
+		ST7735_OutString("NSS: ");    			ST7735_OutUDec(flights[index]->gNSSpeed);      ST7735_OutString(" MPH\n");
+		ST7735_OutString("EWS: "); 					ST7735_OutUDec(flights[index]->gEWSpeed); 	   ST7735_OutString(" MPH\n");
+		ST7735_OutString("VSpeed: "); 			ST7735_OutUDec(flights[index]->vSpeed);    		 ST7735_OutString(" MPH\n");
+		ST7735_OutString("Long: "); 				ST7735_OutUDec(flights[index]->longitude);   	 ST7735_OutString("\n");
+		ST7735_OutString("Lat: "); 					ST7735_OutUDec(flights[index]->latitude);    	 ST7735_OutString("\n");
+		ST7735_OutString("Alt: "); 					ST7735_OutUDec(flights[index]->altitude);      ST7735_OutString(" Mi\n");
+		ST7735_OutString("Pg: "); 					ST7735_OutUDec(index + 1); 									   ST7735_OutString("/10\n\r");
 	}
 }
 

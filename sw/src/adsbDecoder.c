@@ -21,8 +21,10 @@
 
 #include "./inc/CortexM.h"
 #include "./inc/UART2.h"
+#include "./inc/Unified_Port_Init.h"
+#include "HC12.h"
 
-#define MAX_CMD_SIZE 20     // max size for a parser command
+#define MAX_CMD_SIZE 50     // max size for a parser command
 
 // uart buffer to store characters
 static char uart_buffer[MAX_CMD_SIZE + 2] = {0};
@@ -72,16 +74,16 @@ void adsb_HC12_parser(flight_t flights[]) {
 				flight_t *curFlight = NULL;
         do {
             // get a character from the input
-            character = UART2_InChar();
+            character = HC12_InChar();
             // delete an input character
             if ((character == DEL || character == BS) && uart_buffer_index) {
                 --uart_buffer_index;
-                UART2_OutChar(DEL);
+                //UART2_OutChar(DEL);
             }
             // add a character to buffer
             else if (uart_buffer_index < MAX_CMD_SIZE) {
                 uart_buffer[uart_buffer_index++] = character;
-                UART2_OutChar(character);
+                //UART2_OutChar(character);
             }
         } while (character != CR);
         // null terminate the command
@@ -137,12 +139,15 @@ void adsb_HC12_parser(flight_t flights[]) {
 				for (uint8_t i = 0; i < 10; i++){
 				
 					if(str_equals(flights[i].icao, icao_buffer)){
+						PF2 ^= 1 << 2;
 						curFlight = &flights[i];
 						break;
 					}
 				}
 				
 				if (curFlight == NULL){
+					
+					PF1 ^= 1 << 1;
 				
 					curFlight = &flights[flightsSize];
 					flightsSize = (flightsSize + 1) % 10;

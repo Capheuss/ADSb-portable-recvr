@@ -5,6 +5,10 @@
 
 #define TRANSMIT_SIZE 	53
 
+#include <stdint.h>
+#include <stdio.h>
+#include <stdbool.h>
+
 /**
  * @brief Delays execution for a given number of 10 milliseconds.
  * 
@@ -29,8 +33,9 @@ void HC12_EndCmd(void);
 
 /**
  * @brief Checks for incoming UART data and stores it in a buffer.
+ * @return false if error occurs
  */
-void HC12_CmdCheck(void);
+bool HC12_CmdCheck(void);
 
 /**
  * @brief Sends a single character over UART.
@@ -60,6 +65,9 @@ void HC12_OutUDec(uint32_t n);
  * @param max Maximum number of characters to receive.
  */
 void HC12_InString(char *bufPt, uint16_t max);
+
+//Sorry - Burak
+char ECC_321(char a, char b, char c);
 
 /**
  * @brief Receives a single character over UART.

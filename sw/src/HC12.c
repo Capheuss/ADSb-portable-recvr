@@ -6,6 +6,8 @@
 #include "HC12.h"
 #include <stdio.h>
 #include <stdint.h>
+#include <string.h>
+#include <stdbool.h>
 
 void HC12_Delay10ms(uint32_t n) {
     uint32_t volatile time;
@@ -19,17 +21,25 @@ void HC12_Delay10ms(uint32_t n) {
 }
 
 void HC12_EnterConfig(void){
+	
+	Output_Clear();
+	ST7735_SetCursor(0,0);
+	ST7735_OutString("Entering HC12\n\r" 
+									 "Configuration Mode\n\r");
+	UART_OutString("Entering HC12\n\r" 
+									 "Configuration Mode\n\r");
 
 	SET = (0 << 2);
-	PF2 = (1 << 2);
-	HC12_Delay10ms(5);
+	HC12_Delay10ms(50);
 }
 
 void HC12_ExitConfig(void){
+	
+	ST7735_OutString("Exiting config\n mode...\n\r");
+	UART_OutString("Exiting config mode...\n\r");
 
 	SET = (1 << 2);
-	PF2 = (0 << 2);
-	HC12_Delay10ms(10);
+	HC12_Delay10ms(50);
 }
 
 void HC12_EndCmd(void){
@@ -38,7 +48,7 @@ void HC12_EndCmd(void){
 	HC12_OutChar(LF);
 }
 
-void HC12_CmdCheck(void){
+bool HC12_CmdCheck(void){
 
 	char temp[TRANSMIT_SIZE];
 	int length = 0;
@@ -56,23 +66,23 @@ void HC12_CmdCheck(void){
 	UART_OutString(temp);
 	UART_OutString("\n\r");
 	
-	Output_Clear();
-	ST7735_SetCursor(0,0);
 	ST7735_OutString(temp);
 	ST7735_OutString("\n\r");
+	
+	HC12_Delay10ms(50);
+	
+	if(strcasecmp(temp, "ERROR") == 0){ return false;}
+	return true;
 }
 
 void HC12_OutChar(char c){
-	
 	UART2_OutChar(c);
-	HC12_Delay10ms(10);
+	HC12_Delay10ms(20);
 }
 
 void HC12_OutString(char *data){
 	
 	while(*data){
-    HC12_OutChar(*data);
-		HC12_OutChar(*data);
 		HC12_OutChar(*data);
     data++;
   }
@@ -103,12 +113,7 @@ char character;
   *bufPt = 0;
 }
 
-char HC12_InChar(void){
-
-	char a = UART2_InChar();
-	char b = UART2_InChar();
-	char c = UART2_InChar();
-	
+char ECC_321(char a, char b, char c){
 	char d = 0;
 	
 	for(uint8_t i = 0; i < 8; i++){
@@ -121,19 +126,30 @@ char HC12_InChar(void){
 	return d;
 }
 
+char HC12_InChar(){
+	
+	return UART2_InChar();
+}
+
 void HC12_Sleep(void){
 
 	HC12_EnterConfig();
-	HC12_OutString("AT+SLEEP\r");
-	HC12_CmdCheck();
+	UART2_OutString("AT+SLEEP\n");
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+SLEEP\n");
+	}
 	HC12_ExitConfig();
 }
 	
 void HC12_Standby(void){
 
 	HC12_EnterConfig();
-	HC12_OutString("AT\r");
-	HC12_CmdCheck();
+	UART2_OutString("AT\n");
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT\n");
+	}
 	HC12_ExitConfig();
 }
 
@@ -141,8 +157,47 @@ void HC12_Init(void){
 	
 	HC12_EnterConfig();
 	
-	UART2_OutString("AT+DEFAULT\r");
-	HC12_CmdCheck();
+	UART2_OutString("AT+B9600\n");
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+B9600\n");
+	}
+	
+	UART2_OutString("AT+C010\n");
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+C10\n");
+	}
+	
+	UART2_OutString("AT+P8\n");
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+P8\n");
+	}
+	
+	UART2_OutString("AT+FU3\n");
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+FU3\n");
+	}
+	
+	UART2_OutString("AT+RX\n");
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+RX\n");
+	}
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+RX\n");
+	}
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+RX\n");
+	}
+	while(!HC12_CmdCheck()){
+	
+		UART2_OutString("AT+RX\n");
+	}
 	
 	HC12_ExitConfig();
 }

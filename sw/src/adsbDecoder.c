@@ -70,11 +70,13 @@ uint32_t str_to_uint(char* str) {
 
 uint8_t flightsSize = 0;
 
-void adsb_HC12_parser(flight_t flights[]) {
+flight_t adsb_HC12_parser(void) {
+	
+			PF3 = 0 << 3;
 
 			// spin and wait for UART inputs
 			char character;
-			flight_t *curFlight = NULL;
+			flight_t curFlight = {0,0,0,0,0,0,0,0};
 
 			do {
 				// get a character from the input
@@ -213,31 +215,11 @@ void adsb_HC12_parser(flight_t flights[]) {
 			alt_buffer[alt_index] = '\0';
 
 			// update flight params accordingly
-			//find icao
-			for (uint8_t i = 0; i < 10; i++){
 			
-				if(str_equals(flights[i].icao, icao_buffer)){
-					PF2 ^= 1 << 2;
-					curFlight = &flights[i];
-					break;
-				}
-			}
+			curFlight = ADSB_Flight_Init(icao_buffer, callsign_buffer, dest_buffer, str_to_uint(gnss_buffer), str_to_uint(gews_buffer),
+																	 str_to_uint(vspeed_buffer), str_to_uint(long_buffer), str_to_uint(lat_buffer), str_to_uint(alt_buffer));
+
+			PF3 = 1 << 3;
 			
-			if (curFlight == NULL){
-				
-				PF1 ^= 1 << 1;
-			
-				curFlight = &flights[flightsSize];
-				strcpy(curFlight->icao, icao_buffer);
-				flightsSize = (flightsSize + 1) % 10;
-			}
-			
-			strcpy(curFlight->callsign, callsign_buffer);
-			strcpy(curFlight->destination, dest_buffer);
-			curFlight->gNSSpeed = str_to_uint(gnss_buffer);
-			curFlight->gEWSpeed = str_to_uint(gews_buffer);
-			curFlight->vSpeed = str_to_uint(vspeed_buffer);
-			curFlight->longitude = str_to_uint(long_buffer);
-			curFlight->latitude = str_to_uint(lat_buffer);
-			curFlight->altitude = str_to_uint(alt_buffer);
+			return curFlight;
 	}

@@ -149,22 +149,42 @@ int main(void) {
 				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
 			}
 			
-			DisplayInit(storedFlights);
-			
 			//si4362_Init();
+			PF2 = 0<<2;
 			HC12_Init();
+			PF2 = 1<<2;
 			
 			Buttons_Init(&ChangeFreq, &RefreshData, &NextPage, &PrevPage);
 			Timer0A_Init(&AutoRefresh, BUSCLOCKFREQ, 4);
 			
 			AutoRefresh();
 			
-			while(1){
+			uint8_t flightSizeidx = 0;
 			
-				while(HC12_InChar() != SOT){}
+			while(1){
 				
-				adsb_HC12_parser(storedFlights);
+				while(UART2_InChar() != SOT){}
+				
+				flight_t tempFlight = adsb_HC12_parser();
+				
+				uint8_t flightCheckidx = 0;
+				while ( flightCheckidx < 10){
+				
+					if(str_equals(storedFlights[flightCheckidx].icao, tempFlight.icao)){
+						Flight_tcpy(&storedFlights[flightCheckidx], &tempFlight);
+						flightCheckidx = 0;
+						break;
+				}
+					flightCheckidx++;
 			}
+				
+			if(flightCheckidx == 10){
+			
+				Flight_tcpy(&storedFlights[flightSizeidx], &tempFlight);
+				
+				flightSizeidx = (flightSizeidx + 1) % 10;
+			}
+		}
 		
 		#elif ADSB_MODE == ADSB_TRANSMITTER
 		
@@ -177,9 +197,9 @@ int main(void) {
 			/* Stop RGB and turn off any on LEDs. */
 			RGBStop();
 			
-			PF1 = 0<<1;
-			PF2 = 0<<2;
-			PF3 = 0<<3;
+			PF1 = 0 << 1;
+			PF2 = 0 << 2;
+			PF3 = 0 << 3;
 			
 			UART_OutString("Starting...\n\r");
 			
@@ -188,7 +208,9 @@ int main(void) {
 			Timer0A_Init(&changeTestFlights, BUSCLOCKFREQ, 4);
 			EnableInterrupts();
 			
+			PF2 = 1 << 2;
 			HC12_Init();
+			PF2 = 0 << 2;
 			
 			changeTestFlights();
 			
@@ -196,7 +218,9 @@ int main(void) {
 				
 				for(uint8_t i = 0; i < 10; i++){
 					
-					HC12_OutChar(SOT);
+					PF1 = 1<<1;
+					
+					UART2_OutChar(SOT);
 					UART_OutChar(SOT);
 					HC12_OutString(" ");
 					UART_OutString(" ");
@@ -245,8 +269,10 @@ int main(void) {
 					UART_OutUDec(transmitFlights[i].altitude);
 					HC12_EndCmd();
 					UART_OutString("\n\r");
+					
+					PF1 = 0 << 1;
 
-					HC12_Delay10ms(2000);
+					HC12_Delay10ms(1000);
 				}
 			}
 		
@@ -313,7 +339,7 @@ void changeTestFlights(void){
 
 void RefreshData(void){
 
-	FlightPage(pageIndex);
+	FlightPage(&storedFlights[pageIndex], pageIndex);
 }
 	
 void NextPage (void){

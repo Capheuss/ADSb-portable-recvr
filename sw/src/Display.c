@@ -4,28 +4,31 @@
 #include "./inc/ST7735.h"
 #include "adsb.h"
 #include "Display.h"
-#include "encoder.h"
 #include "math.h"
+#include "adsbDecoder.h"
 
-flight_t *flights[10];
-
-void FlightPage(uint8_t index){
+void FlightPage(flight_t *flight, uint8_t index){
 	Output_Clear();
 	ST7735_SetCursor(0,0);
 	
-	if(flights[index]->icao == NULL) ST7735_OutString("Flight Data\n" 
-																										"Unavailable\n");
+	if(str_equals(flight->icao, NULL)) {
+				
+		ST7735_OutString("Flight: "); ST7735_OutUDec(index + 1); ST7735_OutString("/10\n\r");
+		ST7735_OutString("Flight Data\nUnavailable\n");
+	} 
+	
 	else{
-		ST7735_OutString("ICAO: "); 	  		ST7735_OutString(flights[index]->icao); 	 		 ST7735_OutString("\n\r");
-		ST7735_OutString("Callsign: "); 	  ST7735_OutString(flights[index]->callsign); 	 ST7735_OutString("\n");
-		ST7735_OutString("Dest: "); 				ST7735_OutString(flights[index]->destination); ST7735_OutString("\n\r");
-		ST7735_OutString("NSS: ");    			ST7735_OutUDec(flights[index]->gNSSpeed);      ST7735_OutString(" MPH\n");
-		ST7735_OutString("EWS: "); 					ST7735_OutUDec(flights[index]->gEWSpeed); 	   ST7735_OutString(" MPH\n");
-		ST7735_OutString("VSpeed: "); 			ST7735_OutUDec(flights[index]->vSpeed);    		 ST7735_OutString(" MPH\n");
-		ST7735_OutString("Long: "); 				ST7735_OutUDec(flights[index]->longitude);   	 ST7735_OutString("\n");
-		ST7735_OutString("Lat: "); 					ST7735_OutUDec(flights[index]->latitude);    	 ST7735_OutString("\n");
-		ST7735_OutString("Alt: "); 					ST7735_OutUDec(flights[index]->altitude);      ST7735_OutString(" Mi\n");
-		ST7735_OutString("Pg: "); 					ST7735_OutUDec(index + 1); 									   ST7735_OutString("/10\n\r");
+				
+		ST7735_OutString("Flight:   "); 			  ST7735_OutUDec(index + 1); 						 ST7735_OutString("/10\n\r");
+		ST7735_OutString("ICAO:     "); 	  		ST7735_OutString(flight->icao); 	 		 ST7735_OutString("\n\r");
+		ST7735_OutString("Callsign: "); 	      ST7735_OutString(flight->callsign); 	 ST7735_OutString("\n");
+		ST7735_OutString("Dest:     "); 				ST7735_OutString(flight->destination); ST7735_OutString("\n");
+		ST7735_OutString("NSS:      ");    			ST7735_OutUDec(flight->gNSSpeed);      ST7735_OutString(" MPH\n");
+		ST7735_OutString("EWS:      "); 				ST7735_OutUDec(flight->gEWSpeed); 	   ST7735_OutString(" MPH\n");
+		ST7735_OutString("VSpeed:   "); 			  ST7735_OutUDec(flight->vSpeed);    		 ST7735_OutString(" MPH\n");
+		ST7735_OutString("Long:     "); 				ST7735_OutUDec(flight->longitude);   	 ST7735_OutString("\n");
+		ST7735_OutString("Lat:      "); 			  ST7735_OutUDec(flight->latitude);    	 ST7735_OutString("\n");
+		ST7735_OutString("Alt:      "); 				ST7735_OutUDec(flight->altitude);      ST7735_OutString(" Mi\n\r");
 	}
 }
 
@@ -65,7 +68,4 @@ void LoadingPage(int i){
 	ST7735_DrawPixel((int) oldX, (int) oldY, ST7735_BLACK);
 }
 
-void DisplayInit(flight_t flightData[]){
-
-	*flights = flightData;
-}
+void DisplayInit(flight_t flightData[]){}

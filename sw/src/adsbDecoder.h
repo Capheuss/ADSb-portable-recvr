@@ -25,6 +25,6 @@ uint32_t str_to_uint(char* str);
  * @brief Parses input from UART and updates flight information accordingly.
  * @param flights Array of flight structures.
  */
-void adsb_HC12_parser(flight_t flights[]);
+flight_t adsb_HC12_parser(void);
 
 #endif /* ADSBDECODER_H */

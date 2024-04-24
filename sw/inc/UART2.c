@@ -18,6 +18,7 @@
 #include <stdint.h>
 #include "UART2.h"
 #include "inc/tm4c123gh6pm.h"
+#include "inc/Timer1A.h"
 
 #define UART2_FR_TXFF            0x00000020  // UART Transmit FIFO Full
 #define UART2_FR_RXFE            0x00000010  // UART Receive FIFO Empty
@@ -25,10 +26,57 @@
 #define UART2_LCRH_FEN           0x00000010  // UART Enable FIFOs
 #define UART2_CTL_UARTEN         0x00000001  // UART Enable
 
+#define UART2_FREQUENCY					80000000/20000
+
+#define FIFOSIZE   1024       // size of the FIFOs (must be power of 2)
+#define FIFOSUCCESS 1        // return value on success
+#define FIFOFAIL    0        // return value on failure
+uint32_t RxPutI;      // should be 0 to SIZE-1
+uint32_t RxGetI;      // should be 0 to SIZE-1 
+uint32_t RxFifoLost;  // should be 0 
+uint8_t RxFIFO[FIFOSIZE];
+
+void RxFifo_Init(void){
+  RxPutI = RxGetI = 0;                      // empty
+  RxFifoLost = 0; // occurs on overflow
+}
+
+int RxFifo_Put(uint8_t data){
+  if(((RxPutI+1)&(FIFOSIZE-1)) == RxGetI){
+    RxFifoLost++;
+    return FIFOFAIL; // fail if full  
+  }    
+  RxFIFO[RxPutI] = data;                    // save in FIFO
+  RxPutI = (RxPutI+1)&(FIFOSIZE-1);         // next place to put
+  return FIFOSUCCESS;
+}
+
+int RxFifo_Get(uint8_t *datapt){ 
+  if(RxPutI == RxGetI) return 0;            // fail if empty
+  *datapt = RxFIFO[RxGetI];                 // retrieve data
+  RxGetI = (RxGetI+1)&(FIFOSIZE-1);         // next place to get
+  return FIFOSUCCESS; 
+}
+
+//------------UART2_InStatus------------
+// Returns how much data available for reading
+// Input: none
+// Output: number of elements in receive FIFO
+uint32_t UART2_InStatus(void){  
+ return ((RxPutI - RxGetI)&(FIFOSIZE-1));  
+}
+
+void static copyHardwareToSoftware(void){
+  uint8_t letter;
+  while(((UART2_FR_R&UART_FR_RXFE) == 0) && (UART2_InStatus() < (FIFOSIZE - 1))){
+    letter = UART2_DR_R;
+    RxFifo_Put(letter);
+  }
+}
 
 
 //-------------------   UART2_Init  -------------------
-// Configure UART2 for serial full duplex operation
+// Configure UART2 for serial full duplex operation, uses Timer 1 to add data to SW buffer 20,000 times/sec
 // Inputs: none
 // Outputs: none
 
@@ -38,7 +86,9 @@ void UART2_Init(void) {
   while((SYSCTL_PRUART_R&0x04)==0){};                 // Wait
     
   SYSCTL_RCGCGPIO_R             |= 0x08;              // Enable PORT D clock gating
-  while((SYSCTL_PRGPIO_R&0x08)==0){}; 
+  while((SYSCTL_PRGPIO_R&0x08)==0){};
+
+	RxFifo_Init();
   
   GPIO_PORTD_LOCK_R              = 0x4C4F434B;        // unlock REQUIRED for PD7
   GPIO_PORTD_CR_R               |= 0xC0;              // commit PD6, PD7
@@ -65,9 +115,10 @@ void UART2_Init(void) {
   //NVIC_PRI12_R = (NVIC_PRI12_R&0xFFFF00FF)|(5<<13); //priority 5 (lowest priority higher than systick)
   //NVIC_EN1_R |= 1<<1;               	// enable IRQ 33 in NVIC
   
-  UART2_CTL_R                   |= UART_CTL_UARTEN;      // Set UART2 enable bit  
-}
+  UART2_CTL_R                   |= UART_CTL_UARTEN;      // Set UART2 enable bit
 
+	Timer1A_Init(&copyHardwareToSoftware, UART2_FREQUENCY, 3);
+}
 
 
 //-----------------  UART2_InChar    ------------
@@ -77,8 +128,12 @@ void UART2_Init(void) {
 //
 
 char UART2_InChar(void){
-  while((UART2_FR_R&UART2_FR_RXFE) != 0);
-  return((char)(UART2_DR_R & 0xFF));
+//  while((UART2_FR_R&UART2_FR_RXFE) != 0);
+//  return((char)(UART2_DR_R & 0xFF));
+	
+	uint8_t letter;
+  while(RxFifo_Get(&letter) == FIFOFAIL){};
+  return(letter);
 }
 
 

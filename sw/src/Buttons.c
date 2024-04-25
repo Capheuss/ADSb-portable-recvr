@@ -27,7 +27,7 @@ void Buttons(void){
 	if(!(PC7&0x80)){
 		Button4Task();
 	}
-
+	
 }
 
 void Buttons_Init(void(*task1)(void), void(*task2)(void), void(*task3)(void), void (*task4)(void)){

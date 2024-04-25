@@ -19,6 +19,7 @@
 #include "UART2.h"
 #include "inc/tm4c123gh6pm.h"
 #include "inc/Timer1A.h"
+#include "Unified_Port_Init.h"
 
 #define UART2_FR_TXFF            0x00000020  // UART Transmit FIFO Full
 #define UART2_FR_RXFE            0x00000010  // UART Receive FIFO Empty
@@ -65,7 +66,8 @@ uint32_t UART2_InStatus(void){
 }
 
 void copyHardwareToSoftware(void){
-  uint8_t letter;
+
+	uint8_t letter;
   while(((UART2_FR_R&UART_FR_RXFE) == 0) && (UART2_InStatus() < (FIFOSIZE - 1))){
     letter = UART2_DR_R;
     RxFifo_Put(letter);

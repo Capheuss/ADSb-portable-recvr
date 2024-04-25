@@ -24,7 +24,7 @@ void HC12_EnterConfig(void){
 	
 	Output_Clear();
 	ST7735_SetCursor(0,0);
-	ST7735_OutString("Entering HC12\n\r" 
+	ST7735_OutString("Entering HC12\n" 
 									 "Configuration Mode\n\r");
 	UART_OutString("Entering HC12\n\r" 
 									 "Configuration Mode\n\r");
@@ -35,7 +35,7 @@ void HC12_EnterConfig(void){
 
 void HC12_ExitConfig(void){
 	
-	ST7735_OutString("Exiting config\n mode...\n\r");
+	ST7735_OutString("Exiting config\nmode...\n\r");
 	UART_OutString("Exiting config mode...\n\r");
 
 	SET = (1 << 2);

@@ -127,6 +127,8 @@ int main(void) {
     ST7735_FillScreen(ST7735_BLACK);
     ST7735_SetCursor(0, 0);
 		
+		//#define POWER_TESTING 	1
+		
 		#if ADSB_MODE == ADSB_RECIEVER
 		
 			ST7735_OutString(
@@ -156,6 +158,11 @@ int main(void) {
 			PF2 = 0<<2;
 			HC12_Init();
 			PF2 = 1<<2;
+			
+			#ifdef POWER_TESTING
+			HC12_Sleep();
+			while(1) WaitForInterrupt();
+			#endif
 			
 			Buttons_Init(&ChangeFreq, &RefreshData, &NextPage, &PrevPage);
 			Timer0A_Init(&AutoRefresh, BUSCLOCKFREQ, 4);

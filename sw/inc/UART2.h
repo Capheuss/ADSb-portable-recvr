@@ -21,9 +21,14 @@
 #define SP   0x20
 #define DEL  0x7F
 
+#define UART2_FREQUENCY					80000000/20000
+
 // initialize index FIFO
 
 void UART2_Fifo_Init(uint32_t size);
+
+//sample UART buffer and add data to software fifo
+void copyHardwareToSoftware(void);
 	
 
 //------------------- UART2_Init-------------------

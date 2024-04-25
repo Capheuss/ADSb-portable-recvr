@@ -26,8 +26,6 @@
 #define UART2_LCRH_FEN           0x00000010  // UART Enable FIFOs
 #define UART2_CTL_UARTEN         0x00000001  // UART Enable
 
-#define UART2_FREQUENCY					80000000/20000
-
 #define FIFOSIZE   1024       // size of the FIFOs (must be power of 2)
 #define FIFOSUCCESS 1        // return value on success
 #define FIFOFAIL    0        // return value on failure
@@ -66,7 +64,7 @@ uint32_t UART2_InStatus(void){
  return ((RxPutI - RxGetI)&(FIFOSIZE-1));  
 }
 
-void static copyHardwareToSoftware(void){
+void copyHardwareToSoftware(void){
   uint8_t letter;
   while(((UART2_FR_R&UART_FR_RXFE) == 0) && (UART2_InStatus() < (FIFOSIZE - 1))){
     letter = UART2_DR_R;
@@ -116,8 +114,6 @@ void UART2_Init(void) {
   //NVIC_EN1_R |= 1<<1;               	// enable IRQ 33 in NVIC
   
   UART2_CTL_R                   |= UART_CTL_UARTEN;      // Set UART2 enable bit
-
-	Timer1A_Init(&copyHardwareToSoftware, UART2_FREQUENCY, 3);
 }
 
 

@@ -77,7 +77,7 @@ bool HC12_CmdCheck(void){
 
 void HC12_OutChar(char c){
 	UART2_OutChar(c);
-	HC12_Delay10ms(20);
+	HC12_Delay10ms(18);
 }
 
 void HC12_OutString(char *data){

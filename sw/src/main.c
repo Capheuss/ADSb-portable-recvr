@@ -61,6 +61,7 @@
 #include "../inc/ST7735.h"
 
 #include "../inc/Timer0A.h"
+#include "../inc/Timer1A.h"
 #include "../inc/ADCSWTrigger.h"
 
 
@@ -116,6 +117,8 @@ int main(void) {
 		UART_Init();
 	
 		UART2_Init();
+	
+		Timer1A_Init(&copyHardwareToSoftware, UART2_FREQUENCY, 3);
 
     /* Allows any enabled timers to begin running. */
     EnableInterrupts();
@@ -162,10 +165,18 @@ int main(void) {
 			uint8_t flightSizeidx = 0;
 			
 			while(1){
+				flight_t tempFlight;
 				
-				while(UART2_InChar() != SOT){}
+				if(enable433){
+					while(UART2_InChar() != SOT){}
 				
-				flight_t tempFlight = adsb_HC12_parser();
+					tempFlight = adsb_HC12_parser();		
+				} 
+				
+				else {
+				
+					tempFlight = adsb_si4362_parser();
+				}
 				
 				uint8_t flightCheckidx = 0;
 				while ( flightCheckidx < 10){
@@ -218,7 +229,7 @@ int main(void) {
 				
 				for(uint8_t i = 0; i < 10; i++){
 					
-					PF1 = 1<<1;
+					PF1 = 1 << 1;
 					
 					UART2_OutChar(SOT);
 					UART_OutChar(SOT);
@@ -272,7 +283,7 @@ int main(void) {
 					
 					PF1 = 0 << 1;
 
-					HC12_Delay10ms(1000);
+					HC12_Delay10ms(500);
 				}
 			}
 		
@@ -314,8 +325,34 @@ void TPause(void) {
     }
 }
 
+uint32_t tfIndex[10];
+void random10(uint32_t seed) {
+    int values[TFSIZE];
+    int i;
+
+    // Initialize array with values 0 to 19
+    for (i = 0; i < TFSIZE; i++) {
+        values[i] = i;
+    }
+
+    // Fisher-Yates shuffle algorithm
+    for (i = TFSIZE-1; i > 0; i--) {
+        int j = seed % (i + 1);
+        int temp = values[i];
+        values[i] = values[j];
+        values[j] = temp;
+        seed = seed * 1103515245 + 12345; // Update seed
+    }
+
+    // Select the first 10 values after shuffling
+    for (i = 0; i < 10; i++) {
+        tfIndex[i] = values[i];
+    }
+}
+
 uint32_t seconds = 0;
-uint32_t sample1, sample2, sample3, tfIndex;
+uint32_t sample1, sample2, sample3, tfSeed;
+
 void changeTestFlights(void){
 
 	if (!seconds){
@@ -324,16 +361,16 @@ void changeTestFlights(void){
 		sample2 = ADC0_InSeq3();
 		sample3 = ADC0_InSeq3();
 		
-		tfIndex = ((sample1 * sample2 * sample3) >> 3) % 20;
+		tfSeed = (sample1 * sample2 * sample3);
+		random10(tfSeed);
 		
 		for(uint8_t i = 0; i < 10; i++){
 		
-			transmitFlights[i] = testFlightData[tfIndex];
-			tfIndex = (tfIndex + 1) % 20;
+			transmitFlights[i] = testFlightData[tfIndex[i]];
 		}
 	}
 	
-	seconds = (seconds + 1) % 240;
+	seconds = (seconds + 1) % 180;
 }
 
 
@@ -345,6 +382,7 @@ void RefreshData(void){
 void NextPage (void){
 
 	pageIndex = (pageIndex + 1) % 10;
+	refreshTime = 1;
 	RefreshData();
 }
 	
@@ -352,6 +390,7 @@ void PrevPage(void){
 
 	pageIndex--;
 	pageIndex = (pageIndex < 0 )? 9 : pageIndex;
+	refreshTime = 1;
 	RefreshData();
 }
 	
@@ -364,15 +403,32 @@ void ChangeFreq(void){
 		ST7735_SetCursor(0,0);
 		ST7735_OutString("Frequnecy set to:\n" 
 										 "433 MHz\n\r");
+		
+		for (uint8_t i = 0; i < 10; i++){
+				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
+		}
+
+		Timer1A_Init(&copyHardwareToSoftware, UART2_FREQUENCY, 3);		
+		pageIndex = 0;
+		
 	} else {
+		
+		Timer1A_Stop();
 	
 		Output_Clear();
 		ST7735_SetCursor(0,0);
 		ST7735_OutString("Frequnecy set to:\n"
 										 "978 MHz\n\r");
+		
+		for (uint8_t i = 0; i < 10; i++){
+				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
+		}
+		
+		pageIndex = 0;
 	}
 	
 	DelayWait10ms(500);
+	refreshTime = 1;
 	RefreshData();
 }
 	

@@ -27,4 +27,6 @@ uint32_t str_to_uint(char* str);
  */
 flight_t adsb_HC12_parser(void);
 
+flight_t adsb_si4362_parser(void);
+
 #endif /* ADSBDECODER_H */

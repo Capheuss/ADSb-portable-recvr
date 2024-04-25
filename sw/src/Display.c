@@ -19,16 +19,16 @@ void FlightPage(flight_t *flight, uint8_t index){
 	
 	else{
 				
-		ST7735_OutString("Flight:   "); 			  ST7735_OutUDec(index + 1); 						 ST7735_OutString("/10\n\r");
-		ST7735_OutString("ICAO:     "); 	  		ST7735_OutString(flight->icao); 	 		 ST7735_OutString("\n\r");
-		ST7735_OutString("Callsign: "); 	      ST7735_OutString(flight->callsign); 	 ST7735_OutString("\n");
-		ST7735_OutString("Dest:     "); 				ST7735_OutString(flight->destination); ST7735_OutString("\n");
-		ST7735_OutString("NSS:      ");    			ST7735_OutUDec(flight->gNSSpeed);      ST7735_OutString(" MPH\n");
-		ST7735_OutString("EWS:      "); 				ST7735_OutUDec(flight->gEWSpeed); 	   ST7735_OutString(" MPH\n");
-		ST7735_OutString("VSpeed:   "); 			  ST7735_OutUDec(flight->vSpeed);    		 ST7735_OutString(" MPH\n");
-		ST7735_OutString("Long:     "); 				ST7735_OutUDec(flight->longitude);   	 ST7735_OutString("\n");
-		ST7735_OutString("Lat:      "); 			  ST7735_OutUDec(flight->latitude);    	 ST7735_OutString("\n");
-		ST7735_OutString("Alt:      "); 				ST7735_OutUDec(flight->altitude);      ST7735_OutString(" Mi\n\r");
+		ST7735_OutString("Flight:   "); 			  ST7735_OutUDec(index + 1); 						  ST7735_OutString("/10\n\r");
+		ST7735_OutString("ICAO:     "); 	  		ST7735_OutString(flight->icao); 	 		  ST7735_OutString("\n\r");
+		ST7735_OutString("Callsign: "); 	      ST7735_OutString(flight->callsign); 	  ST7735_OutString("\n");
+		ST7735_OutString("Dest:     "); 				ST7735_OutString(flight->destination);  ST7735_OutString("\n");
+		ST7735_OutString("NSS:      ");    			ST7735_OutUDec(flight->gNSSpeed);       ST7735_OutString(" MPH\n");
+		ST7735_OutString("EWS:      "); 				ST7735_OutUDec(flight->gEWSpeed); 	    ST7735_OutString(" MPH\n");
+		ST7735_OutString("VSpeed:   "); 			  ST7735_OutUDec(flight->vSpeed);    		  ST7735_OutString(" MPH\n");
+		ST7735_OutString("Long:   "); 				  ST7735_sDecOut2(flight->longitude*100); ST7735_OutString(" N\n");
+		ST7735_OutString("Lat:    "); 			    ST7735_sDecOut2(flight->latitude*100);  ST7735_OutString(" W\n");
+		ST7735_OutString("Alt:      "); 				ST7735_OutUDec(flight->altitude);       ST7735_OutString(" Mi\n\r");
 	}
 }
 

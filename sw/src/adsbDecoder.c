@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
+#include <stdlib.h>
 
 #include "adsb.h"
 #include "adsbDecoder.h"
@@ -21,11 +22,14 @@
 #include "./inc/UART2.h"
 #include "./inc/Unified_Port_Init.h"
 #include "HC12.h"
+#include "si4362.h"
 
 #define MAX_CMD_SIZE 200     // max size for a parser command
 
 // uart buffer to store characters
 static char uart_buffer[MAX_CMD_SIZE + 2] = {0};
+static char spi_buffer[MAX_CMD_SIZE + 2] = {0};
+static uint32_t spi_buffer_index =0;
 static uint32_t uart_buffer_index = 0;
 static char icao_buffer[MAX_CMD_SIZE + 2] = {0};
 static char callsign_buffer[MAX_CMD_SIZE + 2] = {0};
@@ -217,9 +221,37 @@ flight_t adsb_HC12_parser(void) {
 			// update flight params accordingly
 			
 			curFlight = ADSB_Flight_Init(icao_buffer, callsign_buffer, dest_buffer, str_to_uint(gnss_buffer), str_to_uint(gews_buffer),
-																	 str_to_uint(vspeed_buffer), str_to_uint(long_buffer), str_to_uint(lat_buffer), str_to_uint(alt_buffer));
+																	 str_to_uint(vspeed_buffer), atoi(long_buffer), atoi(lat_buffer), str_to_uint(alt_buffer));
 
 			PF3 = 1 << 3;
 			
 			return curFlight;
 	}
+
+flight_t adsb_si4362_parser(void){
+			PF3 = 0 << 3;
+			
+			flight_t curFlight;	
+
+			spi_buffer_index =0;
+
+			uint32_t i = 0;
+			uint32_t icao_index = 0;
+			uint32_t callsign_index = 0;
+			uint32_t dest_index = 0;
+			uint32_t gnss_index = 0;
+			uint32_t gews_index = 0;
+			uint32_t vspeed_index = 0;
+			uint32_t long_index = 0;
+			uint32_t lat_index = 0;
+			uint32_t alt_index = 0;
+			
+			//Implement SPI read and data parsing
+		
+			PF3 = 1 << 3;
+		
+			return curFlight = ADSB_Flight_Init(0,0,0,0,0,0,0,0,0);
+		
+//		return curFlight = ADSB_Flight_Init(icao_buffer, callsign_buffer, dest_buffer, str_to_uint(gnss_buffer), str_to_uint(gews_buffer),
+//																	 			str_to_uint(vspeed_buffer), str_to_uint(long_buffer), str_to_uint(lat_buffer), str_to_uint(alt_buffer));
+}

@@ -153,7 +153,7 @@ int main(void) {
 			ST7735_OutString("Starting...\n\r");
 			
 			for (uint8_t i = 0; i < 10; i++){
-				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
+				storedFlights[i] = Flight_Empty();
 			}
 			
 			uat_Init();
@@ -194,6 +194,11 @@ int main(void) {
 					if(!si4362Ready || !adsb_si4362_parser(&tempFlight, &tempFields)){
 						continue;
 					}
+				}
+				
+				// A message with no address can't be matched to a flight; drop it.
+				if(Flight_IsEmpty(&tempFlight)){
+					continue;
 				}
 				
 				uint8_t flightCheckidx = 0;
@@ -423,7 +428,7 @@ void ChangeFreq(void){
 										 "433 MHz\n\r");
 		
 		for (uint8_t i = 0; i < 10; i++){
-				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
+				storedFlights[i] = Flight_Empty();
 		}
 
 		Timer1A_Init(&copyHardwareToSoftware, UART2_FREQUENCY, 3);		
@@ -442,7 +447,7 @@ void ChangeFreq(void){
 		}
 		
 		for (uint8_t i = 0; i < 10; i++){
-				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
+				storedFlights[i] = Flight_Empty();
 		}
 		
 		pageIndex = 0;

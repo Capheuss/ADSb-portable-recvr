@@ -41,6 +41,9 @@ static char lat_buffer[MAX_CMD_SIZE + 2] = {0};
 static char alt_buffer[MAX_CMD_SIZE + 2] = {0};
 
 bool str_equals(char* a, char* b) {
+    if (a == NULL || b == NULL) {
+        return a == b;
+    }
     while (*a != '\0' && *b != '\0') {
         if (*a != *b) {
             return false;

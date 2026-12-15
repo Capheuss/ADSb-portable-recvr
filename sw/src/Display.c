@@ -32,7 +32,7 @@ void FlightPage(flight_t *flight, uint8_t index){
 	Output_Clear();
 	ST7735_SetCursor(0,0);
 	
-	if(str_equals(flight->icao, NULL)) {
+	if(Flight_IsEmpty(flight)) {
 				
 		ST7735_OutString("Flight: "); ST7735_OutUDec(index + 1); ST7735_OutString("/10\n\r");
 		ST7735_OutString("Flight Data\nUnavailable\n");

@@ -161,7 +161,7 @@ bool si4362_StartRx(void){
 		SI4362_CMD_START_RX,
 		RADIO_CONFIGURATION_DATA_CHANNEL_NUMBER,
 		0x00,                                        // start now
-		0x00, RADIO_CONFIGURATION_DATA_RADIO_PACKET_LENGTH,
+		0x00, SI4362_RX_PACKET_BYTES,                 // RX_LEN overrides the WDS field lengths
 		0x00,                                        // timeout: no change
 		SI4362_STATE_READY,                          // valid packet: READY
 		SI4362_STATE_RX                              // invalid packet: stay in RX

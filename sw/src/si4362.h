@@ -7,6 +7,13 @@
 // NOTE: radio_config_Si4362.h was generated in Silicon Labs WDS for 434 MHz,
 // 120 ksps 2GFSK. Generate it again in WDS before trying to receive 978 MHz UAT.
 
+// Bytes captured per packet: one Long UAT frame (34 data + 14 parity).
+// A Basic frame is only 30 bytes; the decoder ignores the rest.
+// For UAT, set the sync word in WDS to the low 32 bits of the 36-bit ADS-B
+// sync, 0xACDDA4E2, MSB first, with the packet handler's CRC turned off
+// (UAT uses Reed-Solomon, which uat.c checks).
+#define SI4362_RX_PACKET_BYTES 48
+
 // Radio states for CHANGE_STATE / START_RX next-state bytes.
 #define SI4362_STATE_NOCHANGE 0x00
 #define SI4362_STATE_SLEEP    0x01

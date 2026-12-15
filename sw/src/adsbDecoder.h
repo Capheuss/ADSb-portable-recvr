@@ -27,6 +27,13 @@ uint32_t str_to_uint(char* str);
  */
 flight_t adsb_HC12_parser(void);
 
-flight_t adsb_si4362_parser(void);
+/**
+ * @brief Checks the Si4362 for a 978 MHz UAT ADS-B frame and decodes it.
+ *        Does not block: returns false right away if no valid frame is waiting.
+ * @param flight Filled in with the decoded flight on success.
+ * @param fields Set to the FLIGHT_HAS_* fields the frame carried.
+ * @return true if a frame passed error correction and was decoded.
+ */
+bool adsb_si4362_parser(flight_t *flight, uint8_t *fields);
 
 #endif /* ADSBDECODER_H */

@@ -73,6 +73,7 @@
 #include "Display.h"
 #include "ADSBTestData.h"
 #include "adsbDecoder.h"
+#include "uat.h"
 
 /* Add whatever else you need here! */
 #include "../lib/RGB/RGB.h"
@@ -92,6 +93,7 @@ void changeTestFlights(void);
 int8_t pageIndex = 0;
 int refreshTime = 0;
 bool enable433 = true;
+bool si4362Ready = false;	// set if the 978 MHz receiver answered at startup
 flight_t storedFlights  [10];
 flight_t transmitFlights[10];
 
@@ -154,7 +156,12 @@ int main(void) {
 				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);
 			}
 			
-			//si4362_Init();
+			uat_Init();
+			si4362Ready = si4362_Init();
+			if(!si4362Ready){
+				ST7735_OutString("978 MHz radio\n\rnot responding\n\r");
+				DelayWait10ms(200);
+			}
 			PF2 = 0<<2;
 			HC12_Init();
 			PF2 = 1<<2;
@@ -173,6 +180,7 @@ int main(void) {
 			
 			while(1){
 				flight_t tempFlight;
+				uint8_t tempFields = FLIGHT_HAS_ALL;	// fields this update carries
 				
 				if(enable433){
 					while(UART2_InChar() != SOT){}
@@ -182,14 +190,17 @@ int main(void) {
 				
 				else {
 				
-					tempFlight = adsb_si4362_parser();
+					// Non-blocking: go round again until a valid UAT frame arrives.
+					if(!si4362Ready || !adsb_si4362_parser(&tempFlight, &tempFields)){
+						continue;
+					}
 				}
 				
 				uint8_t flightCheckidx = 0;
 				while ( flightCheckidx < 10){
 				
 					if(str_equals(storedFlights[flightCheckidx].icao, tempFlight.icao)){
-						Flight_tcpy(&storedFlights[flightCheckidx], &tempFlight);
+						Flight_Merge(&storedFlights[flightCheckidx], &tempFlight, tempFields);
 						flightCheckidx = 0;
 						break;
 				}
@@ -426,6 +437,9 @@ void ChangeFreq(void){
 		ST7735_SetCursor(0,0);
 		ST7735_OutString("Frequnecy set to:\n"
 										 "978 MHz\n\r");
+		if(!si4362Ready){
+			ST7735_OutString("Radio not responding\n\r");
+		}
 		
 		for (uint8_t i = 0; i < 10; i++){
 				storedFlights[i] = ADSB_Flight_Init(NULL, NULL, NULL, 0, 0, 0, 0, 0, 0);

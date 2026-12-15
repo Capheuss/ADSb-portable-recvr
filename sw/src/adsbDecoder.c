@@ -23,13 +23,12 @@
 #include "./inc/Unified_Port_Init.h"
 #include "HC12.h"
 #include "si4362.h"
+#include "uat.h"
 
 #define MAX_CMD_SIZE 200     // max size for a parser command
 
 // uart buffer to store characters
 static char uart_buffer[MAX_CMD_SIZE + 2] = {0};
-static char spi_buffer[MAX_CMD_SIZE + 2] = {0};
-static uint32_t spi_buffer_index =0;
 static uint32_t uart_buffer_index = 0;
 static char icao_buffer[MAX_CMD_SIZE + 2] = {0};
 static char callsign_buffer[MAX_CMD_SIZE + 2] = {0};
@@ -220,38 +219,90 @@ flight_t adsb_HC12_parser(void) {
 
 			// update flight params accordingly
 			
-			curFlight = ADSB_Flight_Init(icao_buffer, callsign_buffer, dest_buffer, str_to_uint(gnss_buffer), str_to_uint(gews_buffer),
-																	 str_to_uint(vspeed_buffer), atoi(long_buffer), atoi(lat_buffer), str_to_uint(alt_buffer));
+			// The test link sends whole degrees; flight_t stores 1/100 degree.
+			curFlight = ADSB_Flight_Init(icao_buffer, callsign_buffer, dest_buffer, atoi(gnss_buffer), atoi(gews_buffer),
+																	 atoi(vspeed_buffer), atoi(long_buffer) * 100, atoi(lat_buffer) * 100, atoi(alt_buffer));
 
 			PF3 = 1 << 3;
 			
 			return curFlight;
 	}
 
-flight_t adsb_si4362_parser(void){
-			PF3 = 0 << 3;
-			
-			flight_t curFlight;	
+// Rounds a value in 1/10000 degree to 1/100 degree.
+static int32_t TenThousandthsToHundredths(int32_t v){
+	return (v >= 0) ? (v + 50) / 100 : -((-v + 50) / 100);
+}
 
-			spi_buffer_index =0;
+// Knots to mph, rounded (1 kt = 1.15078 mph).
+static int32_t KnotsToMph(int32_t kt){
+	return (kt >= 0) ? (kt * 1151 + 500) / 1000 : -((-kt * 1151 + 500) / 1000);
+}
 
-			uint32_t i = 0;
-			uint32_t icao_index = 0;
-			uint32_t callsign_index = 0;
-			uint32_t dest_index = 0;
-			uint32_t gnss_index = 0;
-			uint32_t gews_index = 0;
-			uint32_t vspeed_index = 0;
-			uint32_t long_index = 0;
-			uint32_t lat_index = 0;
-			uint32_t alt_index = 0;
-			
-			//Implement SPI read and data parsing
-		
-			PF3 = 1 << 3;
-		
-			return curFlight = ADSB_Flight_Init(0,0,0,0,0,0,0,0,0);
-		
-//		return curFlight = ADSB_Flight_Init(icao_buffer, callsign_buffer, dest_buffer, str_to_uint(gnss_buffer), str_to_uint(gews_buffer),
-//																	 			str_to_uint(vspeed_buffer), str_to_uint(long_buffer), str_to_uint(lat_buffer), str_to_uint(alt_buffer));
+// Writes a 24-bit address as 6 upper-case hex digits.
+static void AddressToHex(uint32_t address, char *out){
+	static const char hex[] = "0123456789ABCDEF";
+	for(int8_t i = 5; i >= 0; i--){
+		out[i] = hex[address & 0x0F];
+		address >>= 4;
+	}
+	out[6] = '\0';
+}
+
+// Copies a decoded UAT message into a flight_t and reports which fields it set.
+static void UatToFlight(const uat_adsb_t *msg, flight_t *flight, uint8_t *fields){
+	*fields = 0;
+	*flight = (flight_t){0};
+
+	AddressToHex(msg->address, flight->icao);
+	strcpy(flight->destination, "N/A");	// UAT ADS-B does not carry a destination
+
+	if(msg->hasCallsign){
+		if(msg->callsignIsSquawk){
+			strcpy(flight->callsign, "SQ");
+			strncat(flight->callsign, msg->callsign, sizeof(flight->callsign) - 3);
+		} else {
+			strncpy(flight->callsign, msg->callsign, sizeof(flight->callsign) - 1);
+		}
+		*fields |= FLIGHT_HAS_CALLSIGN;
+	}
+	if(msg->nsVelocityValid && msg->ewVelocityValid){
+		flight->gNSSpeed = KnotsToMph(msg->nsVelocity);
+		flight->gEWSpeed = KnotsToMph(msg->ewVelocity);
+		*fields |= FLIGHT_HAS_VELOCITY;
+	}
+	if(msg->verticalRateValid){
+		flight->vSpeed = msg->verticalRate;
+		*fields |= FLIGHT_HAS_VSPEED;
+	}
+	if(msg->positionValid){
+		flight->latitude  = TenThousandthsToHundredths(msg->latitude);
+		flight->longitude = TenThousandthsToHundredths(msg->longitude);
+		*fields |= FLIGHT_HAS_POSITION;
+	}
+	if(msg->altitudeValid){
+		flight->altitude = msg->altitude;
+		*fields |= FLIGHT_HAS_ALTITUDE;
+	}
+}
+
+bool adsb_si4362_parser(flight_t *flight, uint8_t *fields){
+	uint8_t frame[UAT_LONG_FRAME_BYTES];
+	uat_adsb_t msg;
+
+	if(!si4362_PacketReceived()) return false;
+
+	PF3 = 0 << 3;
+	si4362_ReadRxFifo(frame, sizeof(frame));
+	si4362_StartRx();	// radio drops to READY after a packet; listen again
+
+	if(uat_CorrectFrame(frame, NULL) == UAT_FRAME_INVALID){
+		PF3 = 1 << 3;
+		return false;
+	}
+
+	uat_Decode(frame, &msg);
+	UatToFlight(&msg, flight, fields);
+
+	PF3 = 1 << 3;
+	return true;
 }

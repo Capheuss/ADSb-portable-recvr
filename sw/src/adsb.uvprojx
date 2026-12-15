@@ -504,6 +504,16 @@
               <FileType>1</FileType>
               <FilePath>.\adsbDecoder.c</FilePath>
             </File>
+            <File>
+              <FileName>uat.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\uat.c</FilePath>
+            </File>
+            <File>
+              <FileName>uat.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\uat.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

@@ -17,10 +17,12 @@ per page. Buttons switch between pages and refresh the data.
 - **978 MHz UAT receive (unfinished):** the PCB has a Silicon Labs Si4362 receiver for
   real UAT ADS-B broadcasts. The SPI driver is in `sw/src/si4362.c`. It was rewritten
   after the course to fix the SPI handling, but it has only been tested against a
-  simulated radio, not on the board. `si4362_Init()` is still commented out in
-  `main.c`, and `adsb_si4362_parser()` is a stub. The radio settings in
-  `sw/src/radio_config_Si4362.h` were generated for 434 MHz and must be generated
-  again in Silicon Labs WDS for 978 MHz.
+  simulated radio, not on the board. `sw/src/uat.c` decodes UAT ADS-B frames
+  (RTCA DO-282B): it applies Reed-Solomon error correction and reads the address,
+  position, altitude, velocities and callsign. The 978 MHz button switches the
+  receiver to this path. The radio settings in `sw/src/radio_config_Si4362.h` were
+  generated for 434 MHz and must be generated again in Silicon Labs WDS for 978 MHz
+  before real frames can arrive (see the notes in `sw/src/si4362.h`).
 
 Set `ADSB_MODE` in `sw/src/main.c` to `ADSB_TRANSMITTER` or `ADSB_RECIEVER` to choose
 which role a board runs.

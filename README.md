@@ -1,51 +1,59 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-24ddc0f5d75046c5622901739e7c5dd533143b0c8e959d652212380cedb1ea36.svg)](https://classroom.github.com/a/83gqoQ2Z)
-# ECE445L Final Lab
+# ADS-B Portable Receiver
 
-## Deliverables
+A handheld receiver that shows nearby flights. It was the final project for ECE 445L
+(Embedded Systems Design Lab) at UT Austin in spring 2024. It runs on a TI TM4C123
+(Cortex-M4) microcontroller, uses a custom KiCad PCB, and has a 1.8" ST7735 TFT screen.
 
-The deliverables folder should contain documentation about your project as
-outlined in the lab documents.
+The device collects ADS-B style flight data (ICAO address, callsign, destination,
+position, altitude and speeds), keeps the 10 most recent flights, and shows them one
+per page. Buttons switch between pages and refresh the data.
 
-## HW
+## How it works
 
-The hw folder should contain your schematic and board files for your PCB or
-circuits. In labs 3-11, you will be creating schematics for your circuit
-in EAGLE. A setup tutorial can be found
-[here](https://www.shawnvictor.net/autodesk-eagle.html).
+- **433 MHz link (working):** two boards with HC-12 transceiver modules. One board runs
+  as a transmitter and sends encoded test flight data
+  (`sw/src/ADSBTestData.h`, `sw/src/encoder.c`). The other board receives it, decodes it
+  (`sw/src/adsbDecoder.c`) and displays it (`sw/src/Display.c`).
+- **978 MHz UAT receive (unfinished):** the PCB has a Silicon Labs Si4362 receiver for
+  real UAT ADS-B broadcasts. The SPI driver and radio configuration are in
+  `sw/src/si4362.c` and `sw/src/radio_config_Si4362.h`. Live reception was never
+  finished. The code marks where future work would go.
 
-## SW
+Set `ADSB_MODE` in `sw/src/main.c` to `ADSB_TRANSMITTER` or `ADSB_RECIEVER` to choose
+which role a board runs.
 
-The sw folder should contain your application firmware and software written for
-the lab. The sw/inc folder contains firmware drivers written for you by
-Professor Valvano. Feel free to write your own (in fact, in some labs, you may
-be required to write your own).
+## Hardware
 
-You can place any other source files in the sw/ folder. TAs will look at the
-files you create and/or modify for software quality and for running your
-project.
+| Part | Connection |
+| --- | --- |
+| ST7735 TFT | SSI0: PA2 SCLK, PA3 CS, PA5 MOSI, PA6 D/C, PA7 RESET, PB0 SD CS |
+| HC-12 (433 MHz) | UART2: PD6 RX, PD7 TX, PB2 SET |
+| Si4362 (978 MHz) | SSI1: PD0 CLK, PB3 nSEL, PD2 SDO, PD3 SDI; PE0–PE3 GPIO, PE4 SDN, PE5 nIRQ |
+| Buttons | PC4–PC7, each with a 10k pull-up |
+| Debug LEDs | PF1–PF3 |
 
-## Resources
+The pin list is also in `Used Pins.txt`, and the full list is in the header comment of
+`sw/src/main.c`.
 
-A couple files are provided in the Resources folder so you don't have to keep
-searching for that one TI document. Some of them are immediately useful, like
-the TM4C datasheet. Others may be useful for your final project, like the
-TM4C_System_Design_Guidelines page.
+- `hw/adsb_receiver/` has the final KiCad schematic and PCB, plus Gerber and
+  pick-and-place outputs in `production/`.
+- `hw/baseline_project/` is the course's baseline board, which the design started from.
+- `deliverables/` has the bill of materials and the datasheet list.
 
-## Git and Github
+## Software layout
 
-We will extensively use Git and Github for managing lab projects. This makes it
-easier for TAs to grade and help debug the project by allowing the students to
-see commit histories, maintain a common project structure, collaborate with
-partners, merge different codebases, and to debug work.
+```
+sw/src/   application code: main, HC-12 and Si4362 drivers, ADS-B encoder/decoder, display, buttons
+sw/inc/   TM4C driver library provided by the course (J. Valvano)
+sw/lib/   small helper libraries (filters, RGB LED)
+```
 
-Two common ways of using Git and Github are [Github Desktop](https://desktop.github.com/) and the [command line](https://git-scm.com/downloads). [Tutorials](https://dev.to/mollynem/git-github--workflow-fundamentals-5496) are also abundant on the net for you to peruse. We've provided a cheatsheet for git in the Resources folder.
+## Building
 
-It is highly recommended to make the most out of Git, even if you've never used
-it before. Version control will save you a lot of suffering, and tools like Git
-or SVN are ubiquitous in the industry.
+Open `sw/src/adsb.uvprojx` in Keil uVision 5, with the TM4C123GH6PM device pack
+installed. Then build and flash it to the board or to an EK-TM4C123GXL LaunchPad.
 
-## Lab Report
+## Team
 
-Following the lab doc provided at the root of this project, the TAs request you
-submit a lab report in Microsoft Word (or Pages, if you're a Mac user). Please
-name it `EID_lab_LAB_NUMBER_report.pdf`. Templates are provided in the root dir.
+Christopher Rodolph, Jimmy Mahon, Pierce Mannikarote and Chieh-An Chen. The course
+drivers in `sw/inc` are by Jonathan Valvano and the ECE 445L staff.

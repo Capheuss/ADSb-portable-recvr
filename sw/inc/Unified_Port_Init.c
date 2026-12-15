@@ -245,12 +245,12 @@ void Port_D_Init(void){
 // ----------------    PORT E Initialization   --------------------------------
 // ----------------------------------------------------------------------------
 //
-// PE5 = U5TX
-// PE4 = U5RX
-// PE3 = Heartbeat LED
-// PE2 = AIN_1 (DAC_OUT Monitor)
-// PE1 = RSTB_8266
-// PE0 = 8266_ GPIO_2 
+// PE5 = Si4362 nIRQ   (input, driven by the radio)
+// PE4 = Si4362 SDN    (output)
+// PE3 = Si4362 GPIO3  (input)
+// PE2 = Si4362 GPIO2  (input)
+// PE1 = Si4362 GPIO1  (input, CTS by default)
+// PE0 = Si4362 GPIO0  (input, POR by default)
 
 void Port_E_Init(void){
 
@@ -269,11 +269,13 @@ void Port_E_Init(void){
 
  // ---------------  Initialize PE0-5 as GPIO  ---------------------------------  
 
-  GPIO_PORTE_DIR_R      |=  0x3E;           // output digital I/O on PE3,1
-  GPIO_PORTE_DIR_R      &= ~0x01;           // input digital I/O on PE0
-  GPIO_PORTE_AMSEL_R    &= ~0x3F;           // disable analog functionality on PE3,1,0
-  GPIO_PORTE_AFSEL_R    &= ~0x3F;           // disable alt funct on PE3,1,0
-  GPIO_PORTE_DEN_R      |=  0x3F;           // enable digital I/O on PE3,1,0
+  // Only SDN (PE4) is driven by the MCU. The radio drives GPIO0-3 and nIRQ,
+  // so those pins must be inputs or both chips fight over the same lines.
+  GPIO_PORTE_DIR_R      |=  0x10;           // output digital I/O on PE4 (SDN)
+  GPIO_PORTE_DIR_R      &= ~0x2F;           // input digital I/O on PE5,3-0
+  GPIO_PORTE_AMSEL_R    &= ~0x3F;           // disable analog functionality on PE5-0
+  GPIO_PORTE_AFSEL_R    &= ~0x3F;           // disable alt funct on PE5-0
+  GPIO_PORTE_DEN_R      |=  0x3F;           // enable digital I/O on PE5-0
   
   GPIO_PORTE_PCTL_R      = (GPIO_PORTE_PCTL_R 
                          & 0xFF000000);

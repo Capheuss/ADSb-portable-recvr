@@ -15,9 +15,12 @@ per page. Buttons switch between pages and refresh the data.
   (`sw/src/ADSBTestData.h`, `sw/src/encoder.c`). The other board receives it, decodes it
   (`sw/src/adsbDecoder.c`) and displays it (`sw/src/Display.c`).
 - **978 MHz UAT receive (unfinished):** the PCB has a Silicon Labs Si4362 receiver for
-  real UAT ADS-B broadcasts. The SPI driver and radio configuration are in
-  `sw/src/si4362.c` and `sw/src/radio_config_Si4362.h`. Live reception was never
-  finished. The code marks where future work would go.
+  real UAT ADS-B broadcasts. The SPI driver is in `sw/src/si4362.c`. It was rewritten
+  after the course to fix the SPI handling, but it has only been tested against a
+  simulated radio, not on the board. `si4362_Init()` is still commented out in
+  `main.c`, and `adsb_si4362_parser()` is a stub. The radio settings in
+  `sw/src/radio_config_Si4362.h` were generated for 434 MHz and must be generated
+  again in Silicon Labs WDS for 978 MHz.
 
 Set `ADSB_MODE` in `sw/src/main.c` to `ADSB_TRANSMITTER` or `ADSB_RECIEVER` to choose
 which role a board runs.

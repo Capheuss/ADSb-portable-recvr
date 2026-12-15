@@ -53,6 +53,16 @@ sw/inc/   TM4C driver library provided by the course (J. Valvano)
 sw/lib/   small helper libraries (filters, RGB LED)
 ```
 
+## Next step: CC1312R radio
+
+The Si4362 tops out at 1 Mbps with an 850 kHz receive filter, while UAT runs at
+1.04 Mbps and needs about 1.6 MHz of bandwidth. The most promising fix is a TI
+CC1312R as a radio coprocessor: it covers 978 MHz, its receive filter is wide enough
+for UAT, and it has its own Arm core to run the radio. The TM4C would keep the display,
+buttons, HC-12 link and flight list, and read finished frames from the CC1312R over the
+same SPI pins the Si4362 uses now. The plan, wiring and open questions are in
+[docs/cc1312r-next-step.md](docs/cc1312r-next-step.md).
+
 ## Building
 
 Open `sw/src/adsb.uvprojx` in Keil uVision 5, with the TM4C123GH6PM device pack

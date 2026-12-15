@@ -45,9 +45,10 @@ questions").
                   |
            +-------------+        SPI (SSI1) + 2 GPIOs        +---------------------+
            |  CC1312R    | <--------------------------------> |  TM4C123            |
-           |  radio      |   48-byte UAT frames + RSSI        |  display, buttons,  |
-           |  coprocessor|                                    |  HC-12, flight list,|
-           +-------------+                                    |  uat.c decode       |
+           |  radio +    |   corrected UAT frames + RSSI      |  display, buttons,  |
+           |  error      |                                    |  HC-12, flight list,|
+           |  correction |                                    |  field decoding     |
+           +-------------+                                    |                     |
                                                               +---------------------+
 ```
 
@@ -58,17 +59,21 @@ questions").
 2. Sync word: the low 32 bits of the 36-bit ADS-B sync, `0xACDDA4E2`, MSB first.
 3. Fixed packet length of 48 bytes (one Long frame; Basic frames use the first 30),
    with the radio's CRC turned off, since UAT uses Reed-Solomon instead.
-4. On each received packet, queue the 48 bytes plus RSSI and raise the data-ready line.
-5. Optional: run `uat_CorrectFrame()` from `sw/src/uat.c` on the CC1312R and forward
-   only frames that pass. The file is plain C with no TM4C dependencies, so it ports
-   as is. This cuts SPI traffic to valid frames only.
+4. On each received packet, run Reed-Solomon error correction with
+   `uat_CorrectFrame()` from `sw/src/uat.c`. The file is plain C with no TM4C
+   dependencies, so it ports as is. Drop frames it cannot correct.
+5. Queue each corrected frame (its data bytes, frame type, bytes corrected and RSSI)
+   and raise the data-ready line. Only valid frames cross the link, and the TM4C no
+   longer spends time on error correction.
 
 **TM4C side (mostly reuse):**
 
-- Keep `uat.c`, the parser, `Flight_Merge`, the display and the buttons unchanged.
-- Replace `sw/src/si4362.c` with a small link driver (`cc1312.c`) that reads frames
-  over SPI when the data-ready line goes low, and feeds them to
-  `adsb_si4362_parser()` (renamed to something like `adsb_uat_parser()`).
+- Keep the field decoding (`uat_Decode()`), `Flight_Merge`, the display and the
+  buttons unchanged. The error-correction half of `uat.c` moves to the CC1312R.
+- Replace `sw/src/si4362.c` with a small link driver (`cc1312.c`) that reads corrected
+  frames over SPI when the data-ready line goes low.
+- Change `adsb_si4362_parser()` (renamed to something like `adsb_uat_parser()`) to call
+  `uat_Decode()` directly instead of `uat_CorrectFrame()` first.
 
 **Wiring: reuse the Si4362 pins**, so the TM4C side of the PCB barely changes:
 
@@ -86,7 +91,10 @@ A UART link would also work: the TM4C has spare UARTs, and it needs fewer wires.
 is suggested because the pins and the TM4C driver structure already exist.
 
 **Link protocol (suggested):** each message from the CC1312R is
-`0xA5, length, 48 frame bytes, RSSI (signed dBm), checksum`. The TM4C reads it in one
+`0xA5, frame type (1 = Basic, 2 = Long), length (18 or 34), data bytes, bytes corrected,
+RSSI (signed dBm), checksum`. Only the data bytes are sent, since the parity bytes are
+no longer needed once the frame is corrected. The bytes-corrected count and RSSI give
+the TM4C a measure of link quality to show or log. The TM4C reads each message in one
 SPI transaction while holding chip select low. A command channel the other way (TM4C
 to CC1312R) can carry "start RX", "stop RX" and "report status".
 
@@ -100,7 +108,8 @@ to CC1312R) can carry "start RX", "stop RX" and "report status".
    check whether packets arrive near an airport or from a UAT test source. If a
    software radio (RTL-SDR plus dump978) is available, run it next to the LaunchPad and
    compare frames.
-3. **Write the CC1312R firmware** to forward frames over SPI.
+3. **Write the CC1312R firmware** to correct frames and forward them over SPI. The host
+   test that checks `uat.c` against dump978 can be reused to check the port.
 4. **Swap the TM4C driver** from `si4362.c` to `cc1312.c`. The rest of the receive path
    stays.
 5. **New PCB revision:** replace the Si4362 with a CC1312R (or a TI CC1312 module), with
